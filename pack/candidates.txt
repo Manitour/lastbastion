@@ -1,0 +1,95 @@
+# Launch mod candidates: Modrinth slugs or search words, one per line.
+# tools/modrinth-check.ps1 skips lines starting with #. Lines starting with "#?" are open questions for the researcher.
+
+## Core and libraries
+create
+kubejs
+rhino
+architectury-api
+ftb-library-forge
+ftb-teams-forge
+ftb-quests-forge
+ftb-chunks-forge
+#? FTB mods on NeoForge 1.21.1 may use other slugs; resolve them
+progressive-stages
+#? Progressive Stages 3.1.x: Modrinth or CurseForge only?
+gateways-to-eternity
+placebo
+lootr
+geckolib
+smartbrainlib
+terrablender
+patchouli
+
+## Combat
+epic-fight
+#? Epic Fight 21.x for NeoForge 1.21.1: Modrinth or CurseForge only?
+punchy
+#? Find "Epic Fight X Punchy! Neo" (the user tested Epic Fight with Punchy)
+
+## RPG
+tensura-reincarnated
+tensura-mysticism
+#? Mysticism: can single races be disabled? Only Direwolf, Lesser Spirit and Forgotten are wanted
+tensura-ascensions
+#? Ascension (CurseForge?): needed for its mob-stat config; can its races and the Hyperbolic Chamber be disabled?
+irons-spells-n-spellbooks
+apotheosis
+apothic-attributes
+#? Are Apothic Enchanting and Apothic Spawners required dependencies of Apotheosis 8.x? We want them out
+
+## Dimensions, bosses, dungeons
+the-twilight-forest
+the-undergarden
+aether
+mowzies-mobs
+l_enders-cataclysm
+#? Cataclysm is CC BY-NC-ND: fine as a referenced mod in a pack? Confirm
+bosses-of-mass-destruction
+bossesrise
+idas
+integrated-api
+when-dungeons-arise
+quark
+zeta
+supplementaries
+moonlight
+mutant-monsters
+structurify
+
+## World
+chunky
+serene-seasons
+
+## Castle and side activities
+waystones
+balm
+gravestone-mod
+stardew-fishing
+#? Or starcatcher: pick one, check compatibility with Serene Seasons
+exposure
+simple-voice-chat
+charta
+#? Charta casino add-on (Blackjack, Texas Hold'em): find slug and NeoForge 1.21.1 version
+easy-npc
+farmers-delight
+
+## Quality of life
+emi
+jade
+xaeros-minimap
+xaeros-world-map
+#? EMI or JEI, not both. EMI preferred unless a mod needs JEI
+
+## Performance
+modernfix
+ferrite-core
+entityculling
+spark
+#? Client: Sodium for NeoForge and Iris? Check them with Epic Fight first-person and shaders
+
+## Dev only (not in the pack)
+#? WorldEdit for NeoForge 1.21.1, to place the castle
+
+## After launch (don't add yet)
+#? create-aeronautics, sable

@@ -1,0 +1,29 @@
+{
+  "model": "claude-opus-5-5",
+  "effortLevel": "xhigh",
+  "permissions": {
+    "allow": [
+      "Edit",
+      "WebSearch",
+      "WebFetch(domain:api.modrinth.com)",
+      "WebFetch(domain:modrinth.com)",
+      "WebFetch(domain:www.curseforge.com)",
+      "WebFetch(domain:docs.neoforged.net)",
+      "WebFetch(domain:kubejs.com)",
+      "WebFetch(domain:packwiz.infra.link)",
+      "WebFetch(domain:github.com)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push origin main)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File tools/*)",
+      "Bash(tools/bin/packwiz.exe *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  }
+}

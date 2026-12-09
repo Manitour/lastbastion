@@ -1,0 +1,6 @@
+server/
+exports/
+tools/bin/*
+!tools/bin/README.txt
+*.log
+.claude/settings.local.json
