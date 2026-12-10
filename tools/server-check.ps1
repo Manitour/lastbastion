@@ -27,8 +27,16 @@ if (-not (Test-Path -LiteralPath $eula) -or -not (Select-String -LiteralPath $eu
   exit 2
 }
 
-$java = 'java'
+# Java lookup: JAVA_HOME, then PATH, then the default Temurin/JDK install folders (PATH can be stale in old shells).
+$java = $null
 if ($env:JAVA_HOME -and (Test-Path -LiteralPath (Join-Path $env:JAVA_HOME 'bin/java.exe'))) { $java = Join-Path $env:JAVA_HOME 'bin/java.exe' }
+if (-not $java) { $cmd = Get-Command java.exe -ErrorAction SilentlyContinue; if ($cmd) { $java = $cmd.Source } }
+if (-not $java) {
+  $found = @(Get-ChildItem -Path 'C:\Program Files\Eclipse Adoptium\jdk-21*\bin\java.exe', 'C:\Program Files\Java\jdk-21*\bin\java.exe' -ErrorAction SilentlyContinue |
+    Sort-Object FullName -Descending)
+  if ($found.Count -gt 0) { $java = $found[0].FullName }
+}
+if (-not $java) { Write-Output 'Java 21 not found (JAVA_HOME, PATH and C:\Program Files\Eclipse Adoptium)'; exit 2 }
 
 $log = Join-Path $root 'logs/latest.log'
 if (Test-Path -LiteralPath $log) { Remove-Item -LiteralPath $log -Force }

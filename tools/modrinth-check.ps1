@@ -45,7 +45,7 @@ foreach ($raw in (Get-Content -LiteralPath $List)) {
   $license = $project.license.id
   $versions = @()
   try {
-    $versions = @(Invoke-RestMethod -Uri ($api + '/project/' + $slug + '/version?loaders=' + $loaders + '&game_versions=' + $games) -Headers $headers)
+    $versions = @(Invoke-RestMethod -Uri ($api + '/project/' + $slug + '/version?loaders=' + $loaders + '&game_versions=' + $games) -Headers $headers | ForEach-Object { $_ })
   } catch { $versions = @() }
 
   if ($versions.Count -eq 0) {
