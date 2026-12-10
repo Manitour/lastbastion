@@ -1,0 +1,6 @@
+# Notes and working files: not part of the pack
+MODLIST.md
+candidates.txt
+*.md
+*.txt.bak
+notes/

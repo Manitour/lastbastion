@@ -1,0 +1,13 @@
+name = "Tensura: Ascension"
+filename = "ascension-3.0.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uGBBy1Cl/versions/xAuGlrx9/ascension-3.0.1.jar"
+hash-format = "sha512"
+hash = "c98ada36ae433cfa0630aa0f3dffb34f89aa79a181df571aa9c3a04399110b0a03e118cbbaf219480329a94c0034bf8ec1300be082cc2d03dd5645a52b4ece84"
+
+[update]
+[update.modrinth]
+mod-id = "uGBBy1Cl"
+version = "xAuGlrx9"

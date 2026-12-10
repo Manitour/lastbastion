@@ -62,8 +62,8 @@ while (((Get-Date) - $start).TotalSeconds -lt $TimeoutSec) {
   Start-Sleep -Seconds 3
   if ($proc.HasExited) { $state = 'exited early'; break }
   if (Test-Path -LiteralPath $log) {
-    $tail = @(Get-Content -LiteralPath $log -Tail 40 -ErrorAction SilentlyContinue)
-    if (($tail -match 'Done \(').Count -gt 0) { $state = 'started'; break }
+    # Search the whole log: big packs can write more than a few dozen lines between two polls after "Done".
+    if (Select-String -LiteralPath $log -Pattern 'Done \(' -Quiet -ErrorAction SilentlyContinue) { $state = 'started'; break }
   }
 }
 $secs = [int]((Get-Date) - $start).TotalSeconds

@@ -34,10 +34,10 @@ CF = CurseForge only (no Modrinth NeoForge 1.21.1 build). Licenses are Modrinth 
 | KubeJS | kubejs | GDXCpKlp (2101.7.2-build.381) | both opt | Modrinth | needs Rhino, Better Advanced Tooltips |
 | Rhino | rhino | SqkDvOLG (2101.2.8-build.91) | both opt | Modrinth | beta |
 | Architectury API | architectury-api | xGfBrBzj (13.0.12+neoforge) | req/req | Modrinth | needed by FTB |
-| FTB Library | ftb-library-forge | CF (2101.1.41 seen) | both | CF only | https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge ; ARR |
-| FTB Teams | ftb-teams-forge | UNVERIFIED | both | CF only | not on Modrinth; version UNVERIFIED |
-| FTB Quests | ftb-quests-forge | CF (2101.1.33 seen) | both | CF only | https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge |
-| FTB Chunks | ftb-chunks-forge | UNVERIFIED | both | CF only | not on Modrinth; version UNVERIFIED |
+| FTB Library | ftb-library-forge | CF file 10116940 (2101.1.41) | both | CF only | https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge ; ARR |
+| FTB Teams | ftb-teams-forge | CF file 9434081 (2101.1.12) | both | CF only | not on Modrinth; required by FTB Quests |
+| FTB Quests | ftb-quests-forge | CF file 10134835 (2101.1.41) | both | CF only | https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge |
+| FTB Chunks | ftb-chunks-forge | CF file 10122163 (2101.1.25) | both | CF only | not on Modrinth |
 | ProgressiveStages | progressivestages | pdUKI7Vh (3.1.1) | req/req | Modrinth | ARR; Modrinth, not CF only |
 | Gateways to Eternity | gateways-to-eternity | FNtkt80G (1.21.1-5.1.0) | req/req | Modrinth | needs Placebo, Apothic Attributes |
 | Placebo | placebo | B5zbSVlT (1.21.1-9.9.4) | opt/opt | Modrinth | MIT |
@@ -52,7 +52,7 @@ CF = CurseForge only (no Modrinth NeoForge 1.21.1 build). Licenses are Modrinth 
 |---|---|---|---|---|---|
 | Epic Fight | epic-fight | 8HHhJt6i (21.17.3.1) | req/req | Modrinth | GPL-3.0+, not CF only |
 | Punchy! | punchy-fpa | UdhuOSin (3.2c) | req/unsup | Modrinth | ARR, client only |
-| Epic Fight X Punchy! Neo | epic-fight-x-punchy-neo | CF (punchy_epicfight_neoforge.jar) | client | CF only | https://www.curseforge.com/minecraft/mc-mods/epic-fight-x-punchy-neo ; ARR |
+| Epic Fight X Punchy! Neo | epic-fight-x-punchy-neo | CF file 7789794 (punchy_epicfight_neoforge.jar) | client | CF only | https://www.curseforge.com/minecraft/mc-mods/epic-fight-x-punchy-neo ; ARR |
 
 ## RPG
 | name | slug | version id | side | source | notes |
@@ -99,13 +99,13 @@ CF = CurseForge only (no Modrinth NeoForge 1.21.1 build). Licenses are Modrinth 
 | Balm | balm | b9HO7oBA (21.0.68+neoforge-1.21.1) | opt/opt | Modrinth | |
 | Gravestone Mod | gravestone-mod | rMGJpjaM (neoforge-1.21.1-1.0.40) | req/req | Modrinth | |
 | Stardew Fishing | stardew-fishing | O7sS0wbs (3.8) | req/req | Modrinth | MIT; see decision 10 |
-| Starcatcher (alternative) | starcatcher | RUmcTvmP (4.4-NEOFORGE-1.21.1) | req/req | Modrinth | pick one; needs libtooltips, wds-selling-bin, fancytabsections |
+| Starcatcher (alternative) | starcatcher | RUmcTvmP (4.4-NEOFORGE-1.21.1) | req/req | Modrinth | NOT in pack (S02 used Stardew Fishing per recommendation); pick one; needs libtooltips, wds-selling-bin, fancytabsections |
 | Exposure | exposure | tjX0GpFW (1.9.21) | req/req | Modrinth | MIT |
 | Simple Voice Chat | simple-voice-chat | iR08ksVF (neoforge-1.21.1-2.6.27) | opt/opt | Modrinth | beta |
 | Charta | charta | cuOxTn8V (1.2.5) | req/req | Modrinth | MPL-2.0 |
 | Charta: Casino | charta-casino | Ymx4kHax (1.0.1) | req/req | Modrinth | Blackjack/Hold'em add-on |
 | Easy NPC | easy-npc | T75MtLkM (7.22.2) | req/req | Modrinth | needs easy-npc-core, easy-npc-config-ui |
-| Farmer's Delight | farmers-delight | XOLTOvXD (1.21.1-1.3.4) | req/req | Modrinth | MIT |
+| Farmer's Delight | farmers-delight | XTVZDOol (1.21.1-1.3.4) | req/req | Modrinth | MIT |
 
 ## Quality of life
 | name | slug | version id | side | source | notes |
@@ -141,8 +141,10 @@ CF = CurseForge only (no Modrinth NeoForge 1.21.1 build). Licenses are Modrinth 
 | GlitchCore | glitchcore | S2TfWrZR (2.1.0.2) | req/req | Modrinth | Serene Seasons (beta) |
 | Easy NPC Core | easy-npc-core | a2kHLUMF (7.22.2) | req/req | Modrinth | Easy NPC |
 | Easy NPC Config UI | easy-npc-config-ui | 2dV9SxLU (7.22.2) | req/req | Modrinth | Easy NPC |
+| playerAnimator | playeranimator | HJZB6bmA (2.0.4+1.21.1-forge) | req/req | Modrinth | Iron's Spells (hard dep found by S02 server boot; beta; not listed on Modrinth) |
+| Iron's Lib | irons-lib | 26w23ufT (1.21.1-2.4.0) | req/req | Modrinth | Iron's Spells (hard dep >=2 <3, found by S02 server boot) |
 | (Starcatcher only) libtooltips / wds-selling-bin / fancytabsections | libtooltips, wds-selling-bin, fancytabsections | iWg5mSSM / lJNLVw8K / Nfh3zmbE | any | Modrinth | only if Starcatcher is chosen |
-| FTB XMod Compat | ftb-xmod-compat | UNVERIFIED | both | CF (likely) | FTB Quests (per CF changelog) |
+| FTB XMod Compat | ftb-xmod-compat | not added | both | CF | optional for FTB Quests (not a required CF dependency; S02); not in pack |
 
 ## Dev only / after launch
 | name | slug | version id | side | source | notes |
