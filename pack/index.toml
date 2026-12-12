@@ -126,6 +126,18 @@ file = "kubejs/data/apotheosis/affixes/melee/attribute/vampiric.json"
 hash = "3b2d95bcc9fa352a3fe9a4bc547cfa8987faad1c893d7aa1e3c5a332ee719734"
 
 [[files]]
+file = "kubejs/data/apotheosis/gems/core/guardian.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/overworld/royalty.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/the_nether/blood_lord.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
 file = "kubejs/data/apothic_enchanting/loot_modifiers/warden_tendril.json"
 hash = "641811cbb946b1c8e57855d1d1048e139b8df0a76460f203956e70a4e75c73a5"
 

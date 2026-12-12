@@ -43,11 +43,11 @@ Each story arena is a protected zone the ledger knows by coordinates.
 - Tensura: Mysticism: only Direwolf, Lesser Spirit, Forgotten. If races can't be disabled one by one, leave Mysticism out at launch.
 - Tensura: Ascension: wanted for its config that gives other mods' bosses Tensura stats. Its races Frog, Monkey, Gazer and the Hyperbolic Chamber stay off. If they can't be disabled, leave it out.
 - Not in the pack: Elite Tensura, Tensura: Origins, TR Addon (for now).
-- Gate the final evolutions with infinite regeneration by locking their evolution items until late rings.
+- Final evolutions with infinite regeneration are blocked by script until late rings (stage `lastbastion:late_ring`). Their items stay free, because normal evolutions need them too.
 
 ## 7. Gear and loot at launch
 - Apotheosis (adventure module) and Apothic Attributes. Apotheosis requires Apothic Spawners and Apothic Enchanting, so both are in the pack with their features disabled by config.
-- Affix blacklist: lifesteal (vampiric), berserking.
+- Affix blacklist: lifesteal (vampiric), berserking. Gems with life steal or overheal are out for now.
 - World tiers follow the rings: Haven = ring 1, Frontier = ring 2, Ascent = ring 3.
 - Apotheosis stations (reforging, salvaging, gem cutting, augmenting) can't be crafted and exist only in the castle Forge Hall, several of each.
 - Lootr: per-player chests, refreshed weekly in dungeons.
