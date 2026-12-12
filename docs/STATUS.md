@@ -19,8 +19,11 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S04: ask the user whether teams or single players own land claims (Open Parties and Claims `partyOwnedClaims`, now false)
 - Tensura Ascension and Mysticism stay only if unwanted races can be switched off (S04)
 - S12 closed test: every modded armour set and Tensura size in battle mode, Fresh Animations on zombies/skeletons/piglins, Tensura skills still hurt mobs inside the castle claim
+- S03b: the atlas finds no tiles for 63 modded biomes (Twilight Forest, Undergarden, Aether, Tensura, Mysticism); fix if the user sees missing tiles
+- Atlas key M clashes with voice chat mute; set a free default key for new players (S13 at the latest)
 
 ## Decisions
+- Antique Transport stays, with tracks, trains and stations switched off (they ignore exploration; a player can turn them on in his own config); user, 2026-12-12
 - Distribution: Prism + packwiz auto-update (pack hosted in a public GitHub repo). No .mrpack. Players get a Prism instance zip without mods inside
 - Mod list: the user's approval list of 2026-12-12 is binding (details in `slices/S02b-modswap.md`); libraries an approved mod requires need no extra approval
 - Mowzie's Mobs 1.8.2 stays although two attack animations are broken in the mod itself (Umvuthi "supernova", Elokosa "attack_single"); user, 2026-12-12
