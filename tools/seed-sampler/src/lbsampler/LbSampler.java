@@ -32,7 +32,7 @@ public class LbSampler {
     static final double COAST = -0.19;
     static final int STEP = 250, R = 15000, N = 2 * R / STEP + 1, C = N / 2;
 
-    public LbSampler() { NeoForge.EVENT_BUS.addListener(LbSampler::commands); }
+    public LbSampler() { NeoForge.EVENT_BUS.addListener(LbSampler::commands); NeoForge.EVENT_BUS.addListener(LbTerrain::commands); }
 
     static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("lbsample").requires(s -> s.hasPermission(4))

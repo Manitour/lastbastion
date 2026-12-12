@@ -87,7 +87,7 @@ hash = "504f7976a9447ed52b816e90206b019684832d71ee056be0e6601e7fdf88d709"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "b53f96325e2bbc4584856721277dde2e3e98407d73e2a5ab917b8df8e7c86e07"
+hash = "256b1ec3f3cfa177c786fe88cde4b3bd193f694914d74054d853e239c28cf98a"
 
 [[files]]
 file = "config/tensura/ability/skill/unique_config.toml"
@@ -115,7 +115,7 @@ hash = "c6c4345315fd1371c2ba9e795afc1270dea426c38801fc014642fc59d27e38a4"
 
 [[files]]
 file = "config/terrablender.toml"
-hash = "c47a5d816443265ecf2257364b0a8509c91489a23f06368bce4c76a0022043fa"
+hash = "386b0318404124fc17b67fc7e5b19407aa8fbe6d20f414d1d2a417b2f7893ac2"
 
 [[files]]
 file = "kubejs/assets/antique_transport/lang/en_us.json"
@@ -340,6 +340,58 @@ hash = "faa9fd1a64c9dd61261829266ee5ffb3d0a76abba1be15adfc52fc77b0e45a59"
 [[files]]
 file = "kubejs/data/quark/loot_table/entities/wraith.json"
 hash = "76b5ebf6f34093ddaf7f60859f48df4be8de88091c3bfce8454cf34cda618485"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/noise/continent/erosion.json"
+hash = "f011ffd778d0102db29584925e3781bcc5dd1d0cc7ed415b0d613546a65f37e8"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/noise/continent/ridges.json"
+hash = "103ae30aa41655aa618d74cfabbc125f09fa4dfb613d7a5cfc84f08543446d25"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/club.json"
+hash = "c1e0e0469124e4715cd5dc0cf17b6554c6a916879a1780a0f795792b3d912f30"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/club/double_valley_spline.json"
+hash = "af82404c3dc1e088e4616129bf5fdf62399e6a478e60d3c95cb08d4254ff614e"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/club/plateau_spline.json"
+hash = "f8b4a4a9e6a22cc58521264e110279fee4ddeb599a82d734a08d5ff6c80a557c"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/club/single_valley_spline.json"
+hash = "19ee3d4b75d0026178c9359d065d8c9e41c5ebb9942b0014d65420442a532cd9"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/club_weak.json"
+hash = "6c9d69fdc13f3f4f80fa48f884e9b0c60183d5ac7b65f50ed3733a8a5172fcee"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/diamond.json"
+hash = "1d9f6e9011fd06d7083d14039b35a84bca7499fde3453b2b2c59c3f64d333aab"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/heart.json"
+hash = "5c5142b23aecb0cf555a482b6ad75416e08859c4acf474fdaf00f16a7e79376e"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/spade.json"
+hash = "a1a463463c6bae2b1d64beee0eaa491c5d26245e064cb5461590751a062aa597"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/region/spade_weak.json"
+hash = "56dd7621359769ee3e85160d199d55f1f3c68ee35658f9baed19f08486906886"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/terrain_spline/offset/regions.json"
+hash = "c06cd646ecb81e6339bc9cb661cae18db8776ed8d16768c9eed5c2011691d38a"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/terrain_spline/offset/regions_weak.json"
+hash = "8bdf58133853f947ec252aa5b5134300c5dd25499002e7b07b0dc0076939d538"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/adamantite_great_sword.json"

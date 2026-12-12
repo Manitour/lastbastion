@@ -1,5 +1,5 @@
 # Status
-Current: S05 World (run 2 done, user tests the terrain with seed 21116; brief `slices/S05-world.md`)
+Current: S05 World (run 2b done (more water, hills, gentler plateaus), user compares the maps in `exports/maps/` and flies again; brief `slices/S05-world.md`)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 

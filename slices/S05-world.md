@@ -4,15 +4,20 @@ Goal: a fresh world with grand terrain, the castle at 0,0 in the middle of a con
 ## Run 1: done (details in `pack/WORLDGEN.md`)
 269 structures sorted with Structurify, IDAS loot repaired, locators removed, dimension locks, spawn script, `tools/server-check.ps1` (`-Commands`, `-World`, `-Seed`), `tools/structure-rings.ps1` (`-Check`). Distances still use the old ring width of 3,000.
 
-## Run 2: terrain test (builder, now)
-1. **Mods** (approved by the user on 2026-12-12): Tectonic 3.0.28, Terralith 2.6.2, Biomes O' Plenty 21.1.0.14 and the libraries they require. Through packwiz, pinned, both sides, listed in `pack/MODLIST.md`. Earlier test data: `slices/S05-terrain.md`.
-2. **Sampler:** a local tool, never in the pack, that judges a seed without generating chunks: build the noise for a seed (`RandomState` with the overworld noise settings of the running server) and sample continentalness on a coarse grid. Output per seed: land share within 5,000 and 15,000, distance from 0,0 to the nearest ocean. Many seeds per server start. Measure seeds per minute. Check two seeds against really generated chunks.
-3. **Tectonic config** (option names from its source: `ocean_offset` default -0.8, above -0.45 no deep oceans, above -0.2 none; `continents_scale` default 0.13, higher = smaller continents and seas; temperature and vegetation scale: lower = larger biomes, preset Large Biomes 0.06; islands noise). The user wants: grand mountains, seas and bays that fit in but no long empty sailing, large biomes of about twice the normal size. Choose the values with the sampler over at least 200 seeds: on average about 70 to 80% land, sea crossings mostly under 1,500 blocks. Terralith's Skylands need deep oceans: say whether they survive.
-4. **Test seed:** the best one from the sampler, with 0,0 well inside a continent.
-5. `packwiz refresh`, `tools/sync-server.ps1`, boot to "Done". Check with `/locate biome` that Tensura's Ancient Forest and at least one biome each of Terralith and Biomes O' Plenty exist within 5,000. Chunky speed for 50 x 50 chunks.
+## Run 2: done (values and sampler data in `pack/WORLDGEN.md`)
+Tectonic, Terralith, Biomes O' Plenty in the pack, `tools/seed-sampler/` built, test seed 21116. The user flew around.
 
-## User test after run 2 (creative single player, so that Distant Horizons shows the far terrain)
-Create a world with the test seed, fly around, judge water, mountains, biome size and FPS. The user can change Tectonic's values himself in its config screen. Repeat until he likes it.
+## Run 2b: tuning (builder, now, 45 minutes)
+User's verdict: mountains are right in height and jaggedness, the even ground is nice. Change:
+1. **More water on land:** more rivers, plus more lakes, bays or wetlands (`ridge_scale` up, `ocean_offset` slightly down, Tectonic's wetland region). No long sea crossings inside the continent.
+2. **A little fewer mountains, and less flat land:** more rolling hills in place of plains and plateaus (`erosion_scale`, `flat_terrain_skew`, region selector). Peak height and jaggedness stay.
+3. **Slightly smaller biomes:** the plain at spawn filled the whole view. Temperature and vegetation scale from 0.12 to about 0.15, TerraBlender region size from 5 to 4.
+4. **Plateaus rise more gently,** only plateaus, not mountains. In Tectonic's data the steep step is in `density_function/region/club/plateau_spline.json` (ridges 0.3 to 0.4 and the mirrored side) and the tiers in `region/spade/`. Override the files in `pack/kubejs/data/tectonic/...`, spread the step over about twice the distance, and confirm that the override wins over Tectonic's and Terralith's overlays.
+5. **Measure, same 200 seeds, old against new:** share of rivers and lakes within 5,000, mountains, flat land, plateau area, steepest plateau slope, peak height, connected land within 15,000 (at least 2% of seeds must still reach 85%).
+6. **Maps:** let the sampler draw PNG maps (10,000 x 10,000 around 0,0, height shading, water, biome colours with a legend) of seed 21116, old and new values, into `exports/maps/`.
+7. `packwiz refresh`, `tools/sync-server.ps1`, boot to Done. Pick a new test seed if 21116 no longer has connected land and a mountain next to 0,0.
+
+Then the user flies again. Repeat until he likes it.
 
 ## Run 3: world rules and seed (builder, only after the user likes the terrain)
 1. Ring width 5,000. First ring distances: 400, 5,000, 10,000, 15,000. Nether divided by 8, ring 4 from 1,875. Sorting stays. Add the structures of the new mods (`-Check`).

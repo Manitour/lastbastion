@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "tectonic:__constants/noise/ridge",
+      "points": [
+        {
+          "location": -0.25,
+          "value": -0.25,
+          "derivative": 1
+        },
+        {
+          "location": -0.1,
+          "value": -0.078,
+          "derivative": 0.8
+        },
+        {
+          "location": 0.1,
+          "value": 0.078,
+          "derivative": 0.8
+        },
+        {
+          "location": 0.25,
+          "value": 0.25,
+          "derivative": 1
+        }
+      ]
+    }
+  }
+}

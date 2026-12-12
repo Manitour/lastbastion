@@ -1,0 +1,88 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "tectonic:noise/continent/erosion",
+        "points": [
+          {
+            "location": -0.06,
+            "value": {
+              "coordinate": "tectonic:noise/region_selector",
+              "points": [
+                {
+                  "location": -0.12,
+                  "value": {
+                    "coordinate": "tectonic:region/club",
+                    "points": [
+                      {
+                        "location": 0,
+                        "value": 0,
+                        "derivative": 1
+                      }
+                    ]
+                  },
+                  "derivative": 0
+                },
+                {
+                  "location": 0.12,
+                  "value": {
+                    "coordinate": "tectonic:region/heart",
+                    "points": [
+                      {
+                        "location": 0,
+                        "value": 0,
+                        "derivative": 1
+                      }
+                    ]
+                  },
+                  "derivative": 0
+                }
+              ]
+            },
+            "derivative": 0
+          },
+          {
+            "location": 0.08,
+            "value": {
+              "coordinate": "tectonic:noise/region_selector",
+              "points": [
+                {
+                  "location": -0.1,
+                  "value": {
+                    "coordinate": "tectonic:region/spade",
+                    "points": [
+                      {
+                        "location": 0,
+                        "value": 0,
+                        "derivative": 1
+                      }
+                    ]
+                  },
+                  "derivative": 0
+                },
+                {
+                  "location": 0.12,
+                  "value": {
+                    "coordinate": "tectonic:region/diamond",
+                    "points": [
+                      {
+                        "location": 0,
+                        "value": 0,
+                        "derivative": 1
+                      }
+                    ]
+                  },
+                  "derivative": 0
+                }
+              ]
+            },
+            "derivative": 0
+          }
+        ]
+      }
+    }
+  }
+}
