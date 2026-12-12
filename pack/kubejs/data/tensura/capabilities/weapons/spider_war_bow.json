@@ -1,0 +1,9 @@
+ {
+    "type": "epicfight:bow",
+    "attributes": {
+        "common": {
+            "armor_negation": 15.0,
+                "impact": 2.3
+        }
+    }
+ }

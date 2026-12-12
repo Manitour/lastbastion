@@ -1,5 +1,5 @@
 # Status
-Current: S02 Pack (not started)
+Current: S02 Pack + S02b Mod swap (both pushed, waiting for one combined user test)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -11,11 +11,17 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
 - Empty `pack/` subfolders are not in git (no files yet)
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
-- 6 CurseForge-only mods (FTB ×4, Twilight Forest, Epic Fight X Punchy! Neo): S02 must check packwiz download and .mrpack export
-- MODLIST items marked UNVERIFIED (FTB Teams/Chunks/XMod versions, Sodium+Iris with Epic Fight) get checked in S02/S03
+- S13: check whether a CurseForge app export is possible for players
+- S03 client test: Sodium + Iris + Distant Horizons with Epic Fight; Shoulder Surfing, 3D Skin Layers, Not Enough Animations, Auto Combat and Fresh Animations in battle mode; Iron's Spells client config may need showFirstPersonArms and showFirstPersonItems = false
+- S04: ask the user whether teams or single players own land claims (Open Parties and Claims `partyOwnedClaims`, now false)
+- Tensura Ascension and Mysticism stay only if unwanted races can be switched off (S04)
+- S12 closed test: every modded armour set and Tensura size in battle mode, Fresh Animations on zombies/skeletons/piglins, Tensura skills still hurt mobs inside the castle claim
 
 ## Decisions
-- Distribution: Prism + packwiz auto-update (pack hosted in a public GitHub repo), plus a Modrinth .mrpack export
+- Distribution: Prism + packwiz auto-update (pack hosted in a public GitHub repo). No .mrpack. Players get a Prism instance zip without mods inside
+- Mod list: the user's approval list of 2026-12-12 is binding (details in `slices/S02b-modswap.md`); libraries an approved mod requires need no extra approval
+- Claims: Open Parties and Claims instead of FTB Chunks. No Waystones, no Xaero maps, no seasons. Fishing: Starcatcher
+- Later chapters: Create Aeronautics + Sable, Deeper and Darker, Eternal Starlight
 - Workers: the manager picks the model per slice (builder Opus by default, Sonnet for simple config work; researcher Sonnet)
 - Test server: local and private; join with `127.0.0.1:25565` (`localhost` gets refused)
 - NeoForge version: 21.1.268 (server and Prism instance "LB-dev")

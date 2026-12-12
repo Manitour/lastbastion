@@ -1,0 +1,3 @@
+# S02b: FTB Teams is the party system for claims. Missing keys are filled with the mod's defaults on first start.
+[serverConfig]
+	primaryPartySystem = "ftb_teams"

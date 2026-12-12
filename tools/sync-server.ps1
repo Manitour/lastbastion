@@ -2,6 +2,7 @@
 .SYNOPSIS
   Installs the server-side mods and configs from pack/ into server/ with packwiz-installer,
   then removes any mod jar in server/mods that is not a server-side mod of the pack.
+  Dev-only mods ($devMods below: WorldEdit) are installed into server/mods as well; they never go into pack/.
   Uses a file URI to pack/pack.toml, so no packwiz serve process is needed (none is started).
   Exit code 0 = synced. 1 = installer failed. 2 = missing tool or folder.
 .EXAMPLE
@@ -12,6 +13,15 @@ param(
   [string]$PackDir = 'pack'
 )
 $ErrorActionPreference = 'Stop'
+
+# Dev only: local test server, never in the player pack or on the live server.
+$devMods = @(
+  @{
+    File   = 'worldedit-mod-7.3.8.jar'
+    Url    = 'https://cdn.modrinth.com/data/1u6JkXh5/versions/WTAFvuRx/worldedit-mod-7.3.8.jar'
+    Sha512 = 'e039492df0b486e7ce76d0eaf8cb11eadad2e78220600b8498ab8eef4642a29e310a6bcb4378257553b3639c6d0bc1ebf0f73df3a7a677c6af6baf86716b0bc7'
+  }
+)
 
 $repo = Split-Path -Parent $PSScriptRoot
 Push-Location $repo
@@ -63,8 +73,29 @@ try {
     $side = if ($text -match '(?m)^side\s*=\s*"([^"]+)"') { $Matches[1] } else { 'both' }
     if ($side -ne 'client' -and $text -match '(?m)^filename\s*=\s*"([^"]+)"') { $keep[$Matches[1]] = $true }
   }
-  $removed = 0
+  $packCount = $keep.Count
   $modsDir = Join-Path $server 'mods'
+
+  # Install or repair the dev-only mods and keep them out of the clean-up below.
+  if (-not (Test-Path -LiteralPath $modsDir)) { New-Item -ItemType Directory -Path $modsDir | Out-Null }
+  foreach ($dev in $devMods) {
+    $target = Join-Path $modsDir $dev.File
+    if (-not (Test-Path -LiteralPath $target) -or (Get-FileHash -LiteralPath $target -Algorithm SHA512).Hash -ne $dev.Sha512) {
+      $tmp = "$target.download"
+      [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+      $oldProgress = $ProgressPreference; $ProgressPreference = 'SilentlyContinue'
+      try { Invoke-WebRequest -Uri $dev.Url -OutFile $tmp -UseBasicParsing } finally { $ProgressPreference = $oldProgress }
+      if ((Get-FileHash -LiteralPath $tmp -Algorithm SHA512).Hash -ne $dev.Sha512) {
+        Remove-Item -LiteralPath $tmp -Force
+        Write-Output "Hash mismatch for $($dev.File)"; exit 1
+      }
+      Move-Item -LiteralPath $tmp -Destination $target -Force
+      Write-Output "Dev only: installed $($dev.File)"
+    }
+    $keep[$dev.File] = $true
+  }
+
+  $removed = 0
   if (Test-Path -LiteralPath $modsDir) {
     Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' -File | Where-Object { -not $keep.ContainsKey($_.Name) } | ForEach-Object {
       Remove-Item -LiteralPath $_.FullName -Force
@@ -73,7 +104,7 @@ try {
     }
     $count = @(Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' -File).Count
   } else { $count = 0 }
-  Write-Output "Synced: $count mod jars in server/mods ($($keep.Count) server-side in pack, $removed removed)"
+  Write-Output "Synced: $count mod jars in server/mods ($packCount server-side in pack, $($devMods.Count) dev only, $removed removed)"
   if ($count -ne $keep.Count) { Write-Output 'Warning: server/mods count differs from the pack'; exit 1 }
   exit 0
 } finally { Pop-Location }

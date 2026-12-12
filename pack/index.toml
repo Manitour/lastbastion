@@ -1,8 +1,766 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/openpartiesandclaims-server.toml"
+hash = "0f41a136b6f44bcd787dec53921157dc0322d6a7b63bed728b0d36f0e76ac1c8"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/adamantite_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/ant_crossbow.json"
+hash = "5e133b3686caa192a727f2191cd70e8df38911542918f43bf1f10ab8739c78b9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/armorsaurus_gauntlet.json"
+hash = "0d800ecc0343ac5d57902ad5c963d1f62f1843b18ea01f40835acee26a164e73"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/beast_horn_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/blade_tiger_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/centipede_dagger.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/dead_end_rainbow.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_great_sword.json"
+hash = "4047f4425e0b6429f08f02054bc3646332f80173c0603bc22b62d636f26a2657"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_katana.json"
+hash = "9903ab49503a207ed3a3aaf07ff9b252580e4f07fb6c5f9f77a2d9808c03d037"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_kodachi.json"
+hash = "6a6df483dc008d82db7f5673b00a958722be74001083afc550bd6d7385cb477d"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_long_sword.json"
+hash = "3d77d23b5a6c90a942c8d9599b40bd3bcce3c7050948ee0d5ba7ebe3a743eff4"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_odachi.json"
+hash = "4047f4425e0b6429f08f02054bc3646332f80173c0603bc22b62d636f26a2657"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_scythe.json"
+hash = "ed307491543ee980b5dd285347e69ce4230227ca0ff3a17c8648dc8b8622717b"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_short_sword.json"
+hash = "6a6df483dc008d82db7f5673b00a958722be74001083afc550bd6d7385cb477d"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_sickle.json"
+hash = "6a6df483dc008d82db7f5673b00a958722be74001083afc550bd6d7385cb477d"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_spear.json"
+hash = "cd908ed854f62984d234bcfe8cf2bfb766e7941d7f5ddac20f7261574be40741"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_sword.json"
+hash = "9903ab49503a207ed3a3aaf07ff9b252580e4f07fb6c5f9f77a2d9808c03d037"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/diamond_tachi.json"
+hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/dragon_knuckle.json"
+hash = "0d800ecc0343ac5d57902ad5c963d1f62f1843b18ea01f40835acee26a164e73"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/goblin_club.json"
+hash = "0690a062c2dc03d95e2959f742f789839f0e08c6000b06e84432463a9c962640"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_great_sword.json"
+hash = "8cad04f2173e7bc8dc97743e35bf9a5c6a2625710f0949f741a51b0bba9be530"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_katana.json"
+hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_kodachi.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_long_sword.json"
+hash = "9b23361a5e2fc0c01b36fa1608b2dfa2f7bb1ef8d6b59a36ec1c18730b58a879"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_odachi.json"
+hash = "8cad04f2173e7bc8dc97743e35bf9a5c6a2625710f0949f741a51b0bba9be530"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_scythe.json"
+hash = "5237f74068a6ba6acc79481fed8b35889628ea5df2515b09710e280991ba8b0b"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_short_sword.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_sickle.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_spear.json"
+hash = "4ee718d816982936761324f30b68c776c2ce42765daa93820c273a3dd9e541e7"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_sword.json"
+hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/golden_tachi.json"
+hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magic_staff.json"
+hash = "0c0f7aaa7a7b253cf2d788ede703f87c236f31ee6915df137bd648dd81827b95"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/high_magisteel_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/hihiirokane_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/ice_blade.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_great_sword.json"
+hash = "32d7d7ff22a2cd4b69e200b32e17e6f82aa26f1f85474d80e0f11d9f723c446e"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_katana.json"
+hash = "e1e460e3f92381818e78b0ed56b81aabfa46970e6f5fcad00607bf5e1e443859"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_kodachi.json"
+hash = "4f0fecb6123121a5f0e5e22b34676a53417aaff83e05feaba84c24db34a04152"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_long_sword.json"
+hash = "290d68a9c6f587538dde8de6b2d12c518eb79333f2b5357a8cb34d241755fe88"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_odachi.json"
+hash = "32d7d7ff22a2cd4b69e200b32e17e6f82aa26f1f85474d80e0f11d9f723c446e"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_scythe.json"
+hash = "e6a9e4930b7ae5aa75fc7c8858c6b388cc37239f24593de5a7c72e1a05d2d0c3"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_short_sword.json"
+hash = "4f0fecb6123121a5f0e5e22b34676a53417aaff83e05feaba84c24db34a04152"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_sickle.json"
+hash = "4f0fecb6123121a5f0e5e22b34676a53417aaff83e05feaba84c24db34a04152"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_spear.json"
+hash = "ffed9d19d031ac4db423bc90cfcb8cb9fe061c07321c43ed8d382f44da295579"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_sword.json"
+hash = "e1e460e3f92381818e78b0ed56b81aabfa46970e6f5fcad00607bf5e1e443859"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/iron_tachi.json"
+hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/kanabo.json"
+hash = "0690a062c2dc03d95e2959f742f789839f0e08c6000b06e84432463a9c962640"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/kunai.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/long_bow.json"
+hash = "ae84cf827fc68ab30dfc33f9146af219351922708c512d47c650e48f556fb1d0"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magic_staff.json"
+hash = "aba442809826f97d014e569941cd5bd5ab3b8ed0f2d60847bf81f40706c505f2"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/low_magisteel_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/meat_crusher.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/medium_magic_staff.json"
+hash = "bed3a3675b8bd2d1fb465eebb4174c5ecddd74d397bd4e2c51d6fc01a52a66fe"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/mithril_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/moonlight.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/netherite_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/orichalcum_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_great_sword.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_katana.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_kodachi.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_kunai.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_long_sword.json"
+hash = "f0f9883bba08560baeb46b0eee70d408ccdb79fbe8cc2d3d3549e3333ae0dafa"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_odachi.json"
+hash = "d456a32dc71bcd42c808c5bf1bb084522d7ee74053fd292b327d5de931eceed9"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_scythe.json"
+hash = "6d2c1347c8ad2886a567093b4103f9fd12d7989097f886166440529708613a32"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_short_sword.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_sickle.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/pure_magisteel_tachi.json"
+hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/short_bow.json"
+hash = "29613148b9a8465917e301181b362ab02f267c1e975fc9811e61e678cf23b1a0"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_great_sword.json"
+hash = "32d7d7ff22a2cd4b69e200b32e17e6f82aa26f1f85474d80e0f11d9f723c446e"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_katana.json"
+hash = "e1e460e3f92381818e78b0ed56b81aabfa46970e6f5fcad00607bf5e1e443859"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_kodachi.json"
+hash = "4f0fecb6123121a5f0e5e22b34676a53417aaff83e05feaba84c24db34a04152"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_long_sword.json"
+hash = "290d68a9c6f587538dde8de6b2d12c518eb79333f2b5357a8cb34d241755fe88"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_odachi.json"
+hash = "32d7d7ff22a2cd4b69e200b32e17e6f82aa26f1f85474d80e0f11d9f723c446e"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_scythe.json"
+hash = "e6a9e4930b7ae5aa75fc7c8858c6b388cc37239f24593de5a7c72e1a05d2d0c3"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_short_sword.json"
+hash = "4f0fecb6123121a5f0e5e22b34676a53417aaff83e05feaba84c24db34a04152"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_sickle.json"
+hash = "4f0fecb6123121a5f0e5e22b34676a53417aaff83e05feaba84c24db34a04152"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_spear.json"
+hash = "ffed9d19d031ac4db423bc90cfcb8cb9fe061c07321c43ed8d382f44da295579"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_sword.json"
+hash = "e1e460e3f92381818e78b0ed56b81aabfa46970e6f5fcad00607bf5e1e443859"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/silver_tachi.json"
+hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/slime_staff.json"
+hash = "bed3a3675b8bd2d1fb465eebb4174c5ecddd74d397bd4e2c51d6fc01a52a66fe"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/spatial_blade.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/spider_bow.json"
+hash = "d0581baab514a815bf4839aed55d22c87e4a4d13275efba628b8ede385ed7e02"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/spider_dagger.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/spider_long_bow.json"
+hash = "28a5afb1929ee0b648834d801e6c2c06f7489462d4e971e439b03a1e84998a35"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/spider_war_bow.json"
+hash = "73fc39da09f0a7baeddf27599cfff2447fe7aa201da38e53b8f4067d90f8559d"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/spier_short_bow.json"
+hash = "b1c2ec8ada3205ffee9093971e7de952095785bf104359e02bae96bf295cbfce"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_great_sword.json"
+hash = "8cad04f2173e7bc8dc97743e35bf9a5c6a2625710f0949f741a51b0bba9be530"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_katana.json"
+hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_kodachi.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_long_sword.json"
+hash = "9b23361a5e2fc0c01b36fa1608b2dfa2f7bb1ef8d6b59a36ec1c18730b58a879"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_odachi.json"
+hash = "8cad04f2173e7bc8dc97743e35bf9a5c6a2625710f0949f741a51b0bba9be530"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_scythe.json"
+hash = "5237f74068a6ba6acc79481fed8b35889628ea5df2515b09710e280991ba8b0b"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_short_sword.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_sickle.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_spear.json"
+hash = "4ee718d816982936761324f30b68c776c2ce42765daa93820c273a3dd9e541e7"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_sword.json"
+hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/stone_tachi.json"
+hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/tempest_scale_knife.json"
+hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/tempest_scale_sword.json"
+hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/unicorn_horn_spear.json"
+hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/vortex_spear.json"
+hash = "fd05f9883d8cf6c5c5e83a36d235ebe816791aa7a3f7e8fae9df8c5fd0764f14"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/war_bow.json"
+hash = "a572ecad4df61036668f17d48f36cac360d004b969180f5c983aa333dcce64af"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_great_sword.json"
+hash = "8cad04f2173e7bc8dc97743e35bf9a5c6a2625710f0949f741a51b0bba9be530"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_katana.json"
+hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_kodachi.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_long_sword.json"
+hash = "9b23361a5e2fc0c01b36fa1608b2dfa2f7bb1ef8d6b59a36ec1c18730b58a879"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_odachi.json"
+hash = "8cad04f2173e7bc8dc97743e35bf9a5c6a2625710f0949f741a51b0bba9be530"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_scythe.json"
+hash = "5237f74068a6ba6acc79481fed8b35889628ea5df2515b09710e280991ba8b0b"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_short_sword.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_sickle.json"
+hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_spear.json"
+hash = "4ee718d816982936761324f30b68c776c2ce42765daa93820c273a3dd9e541e7"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_sword.json"
+hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/wooden_tachi.json"
+hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
+
+[[files]]
+file = "kubejs/licenses/tensura-epic-fight-compatibility.txt"
+hash = "8b43dd2ba3cb1d2435b44df067c7dc1580c569063d53fd64bdf2a8591a8131df"
+
+[[files]]
+file = "mods/3dskinlayers.pw.toml"
+hash = "223115b512f729b12c4605178f9c5d831ef9c697d168410b31a280442f440457"
+metafile = true
+
+[[files]]
 file = "mods/aether.pw.toml"
 hash = "cc3f6e6e8f1838d16e47cce9241e32176279673efb1438ff4451ccffa9579b14"
+metafile = true
+
+[[files]]
+file = "mods/ambientsounds.pw.toml"
+hash = "b159116b52fcdcbf28f805f7200e7dab8a66e6e9c8f87c0d0f1cc7cb693aed34"
 metafile = true
 
 [[files]]
@@ -28,11 +786,6 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
-metafile = true
-
-[[files]]
-file = "mods/balm.pw.toml"
-hash = "a680f13dea4ffe89f04607877ea30ed670097500ca16ecbfaa72af8b4f547ea7"
 metafile = true
 
 [[files]]
@@ -81,8 +834,18 @@ hash = "dcaf5f2e28db0b9a127d0167456832341045ddc9aec058c3d9fcf53f618d2404"
 metafile = true
 
 [[files]]
+file = "mods/creativecore.pw.toml"
+hash = "a48d51c25cb52354a3301b43788756f919ad547d3607bd9fac2fe3ef7bfbd688"
+metafile = true
+
+[[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "891ba2b03af05a2d03a969edea12c3c868f177dc2deff8ea322dc0ce66345ae3"
 metafile = true
 
 [[files]]
@@ -106,8 +869,38 @@ hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
 metafile = true
 
 [[files]]
+file = "mods/entity-model-features.pw.toml"
+hash = "a2102d055abf9d16de0aac321ff9aada39c76d91007c846552aca16f6c3d05c0"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "d1e078300372d05e18f8e3e08b1a6cfa89f6b318a0001b2ac0025964688844c2"
+metafile = true
+
+[[files]]
+file = "mods/entitytexturefeatures.pw.toml"
+hash = "779e9bfc1649d279c4982068ee4d56c518a835eec4db140b8cb486799b182d3c"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-auto-combat.pw.toml"
+hash = "e36e7993be2ba5f139face38851c38639dae1f00bc6add490fed9cd4a3bf323b"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-mod-compat.pw.toml"
+hash = "8f37f2db270c1256e91395300d301ce0a31bb079bec24800bb476d08498b870e"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-weapons-compat.pw.toml"
+hash = "3fe7eadb7db5ba61b3f7a9c1618d2eddde006baa8e803576c27babc5c8fefb16"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-x-irons-spells-enhanced-animation.pw.toml"
+hash = "c6d9a1bb1bbb87942e7f1015c9cb0a7cb05617e876b1ded8f01ccc1f443defa5"
 metafile = true
 
 [[files]]
@@ -126,6 +919,11 @@ hash = "2c88d3eceb7be9c5964ca32c24612ca08d7326b4cb06104e98d56efa777de640"
 metafile = true
 
 [[files]]
+file = "mods/fancytabsections.pw.toml"
+hash = "5065f48cf2d1ed74d48c04a363434e5ffdf22352516f724ccad2853e4cd1375a"
+metafile = true
+
+[[files]]
 file = "mods/farmers-delight.pw.toml"
 hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
 metafile = true
@@ -133,11 +931,6 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
-metafile = true
-
-[[files]]
-file = "mods/ftb-chunks-forge.pw.toml"
-hash = "fb08c651a13d41fc8512e6cddff76ff5acc06aa8bf453930c769cdfabadf1242"
 metafile = true
 
 [[files]]
@@ -156,6 +949,11 @@ hash = "d1665d3000a0857df2d4ea5d3b3a6c5e2b0a60b0c83f8c0f30f05b5305b1878f"
 metafile = true
 
 [[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "f2849c357f9c82d017ff71c6d5e91ac8e51d6b0f2de9e7ae8d95bfb81759cd63"
+metafile = true
+
+[[files]]
 file = "mods/gateways-to-eternity.pw.toml"
 hash = "677912b683eeda568c6e81d235c2411461c1d212608b5440a79d5abbd2c5fc1d"
 metafile = true
@@ -163,11 +961,6 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
-metafile = true
-
-[[files]]
-file = "mods/glitchcore.pw.toml"
-hash = "e53646f88aeb6bd54c38db50da972abdac91e83c145a8f974107b0ca103b15bc"
 metafile = true
 
 [[files]]
@@ -206,6 +999,11 @@ hash = "0a63a47d6ca498aa5b8af8304d397f0a2a9d3d911d48e71a1b949ed9df5e14ab"
 metafile = true
 
 [[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "52be2f8af37fa9a10f817b3a676e56c9cdf33a3632048d8e922312878244b794"
+metafile = true
+
+[[files]]
 file = "mods/kubejs.pw.toml"
 hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
 metafile = true
@@ -213,6 +1011,16 @@ metafile = true
 [[files]]
 file = "mods/l_enders-cataclysm.pw.toml"
 hash = "f262b49b1038ef9f67704e0629da6aafa84cf4f760273589f5d73530ca5d74b5"
+metafile = true
+
+[[files]]
+file = "mods/lambdynamiclights.pw.toml"
+hash = "87761c7546a40d43764d7a53253267530b3be88ddc248006e173de1311e26b03"
+metafile = true
+
+[[files]]
+file = "mods/libtooltips.pw.toml"
+hash = "22837c1069a4d1efd2d15634795476346e06133621fb900d9f617dcb45326691"
 metafile = true
 
 [[files]]
@@ -251,8 +1059,28 @@ hash = "e672245ac368cb42b521a0be668fed61a5b5129d25eec7b8db7722e8f49e2292"
 metafile = true
 
 [[files]]
+file = "mods/not-enough-animations.pw.toml"
+hash = "bd9f244c4ae7f088bc66811cbacfeb8e9d75eeaf1b61e2b0f696a11d49936b85"
+metafile = true
+
+[[files]]
+file = "mods/open-parties-and-claims.pw.toml"
+hash = "a4aeeafd790acf92d91b48c7c3518b6c76100ecebc1e23e8be6dc051a3a29c32"
+metafile = true
+
+[[files]]
 file = "mods/owo-lib.pw.toml"
 hash = "6514f98b34602b789fc2dbcafe7a67468d1c94d74965a0142a79b7ab23628a9a"
+metafile = true
+
+[[files]]
+file = "mods/particle-rain.pw.toml"
+hash = "2c96e01b4d0914dc9960ea36ac38e0c8f530299f3bbaf00e95ab766939d2a11c"
+metafile = true
+
+[[files]]
+file = "mods/particular-reforged.pw.toml"
+hash = "db41a7c1468ea4b50fbcb2635c299620e4564d9cc7b363f0f1e116cc4db827ed"
 metafile = true
 
 [[files]]
@@ -296,8 +1124,8 @@ hash = "673de9cae75d2ad02796368939384de0d7238cf5c782975d71848a2187f753e7"
 metafile = true
 
 [[files]]
-file = "mods/serene-seasons.pw.toml"
-hash = "bcaac076ac981463ee57b7469430e5fb7ff99f8e2387681e7ac737ca5d22596b"
+file = "mods/shoulder-surfing-reloaded.pw.toml"
+hash = "4edefecf2873487aea092fe0e4b14af02b8d163f450f401488737c923292e8dc"
 metafile = true
 
 [[files]]
@@ -316,13 +1144,13 @@ hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
 metafile = true
 
 [[files]]
-file = "mods/sodium-extra.pw.toml"
-hash = "7a30ecc75cffce478cfc5def3a8be5beb4d1cfebab075c4639f579e530e79b24"
+file = "mods/sodium.pw.toml"
+hash = "6bc897a30555022634678322b8b27e3405005767c6f30175e27520d276ec9c5d"
 metafile = true
 
 [[files]]
-file = "mods/sodium.pw.toml"
-hash = "6bc897a30555022634678322b8b27e3405005767c6f30175e27520d276ec9c5d"
+file = "mods/sound-physics-remastered.pw.toml"
+hash = "63eeeb6266ee35ddc518c48ff10e46918e9f947ff484c73c40b529aeb0e985ee"
 metafile = true
 
 [[files]]
@@ -331,8 +1159,8 @@ hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
 metafile = true
 
 [[files]]
-file = "mods/stardew-fishing.pw.toml"
-hash = "db90dd1726b337640747b083d124ff60e79bb3145b7574855d8ddf14fc20a12a"
+file = "mods/starcatcher.pw.toml"
+hash = "58db4f5a7dbd0fe4f9b4a4ee8263b5548cb113bea8918798c6b42ee9da1a6a92"
 metafile = true
 
 [[files]]
@@ -341,8 +1169,18 @@ hash = "525721054a6788dfeb36276dee55100414b265a60b9bce655612930ad3705d15"
 metafile = true
 
 [[files]]
+file = "mods/subtle-effects.pw.toml"
+hash = "abea1aaa824128a43a6c6769e0e006e1fad8ac3b2073a5490f932d9cabe36178"
+metafile = true
+
+[[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "e9f37eb4b771b2eaf99452bfd94c1b202f2a2bc057d41bde404eea02ac76a8c4"
+metafile = true
+
+[[files]]
+file = "mods/tensura-compat-open-parties-and-claims.pw.toml"
+hash = "6f7808646ad243a7ea8ae17073074931c130ee16fdf3cf831dde9fb682dc3767"
 metafile = true
 
 [[files]]
@@ -371,23 +1209,18 @@ hash = "cf08653612ce37b29ebabf07c5dfce80c493927d4cb7760d68a361738fb54d1d"
 metafile = true
 
 [[files]]
-file = "mods/waystones.pw.toml"
-hash = "13cf7527bae1c7fee5228544367577fb7fc56cb85d2e02dd0d2afc30857e91f7"
+file = "mods/wakes-reforged.pw.toml"
+hash = "8e464c45945b7311b01d0be50a714e8a64d389dc27331f4a27d7981fd29131b9"
+metafile = true
+
+[[files]]
+file = "mods/wds-selling-bin.pw.toml"
+hash = "4c712cd874fe445c1e0943580470e018932a585a306ae0d0618a3923f1657fbd"
 metafile = true
 
 [[files]]
 file = "mods/when-dungeons-arise.pw.toml"
 hash = "485906ff55a5d6ad06070abb80663d6adadc3e4b32f8b52240d8596e7aaef9fa"
-metafile = true
-
-[[files]]
-file = "mods/xaeros-minimap.pw.toml"
-hash = "e97cb865d7a8c8310905d9140899fa55ea23c3fff2e23a17255ce2c162322ad7"
-metafile = true
-
-[[files]]
-file = "mods/xaeros-world-map.pw.toml"
-hash = "3a8e91aecdb602039ba1f7445bbf6b64cc5a46344339a3ffaf3b2e3eb2f5bcbc"
 metafile = true
 
 [[files]]
@@ -398,4 +1231,14 @@ metafile = true
 [[files]]
 file = "mods/zeta.pw.toml"
 hash = "4a7817ccda08202a8eeb61e696b4be8e6e9c5ea144c535940f78bade1032bb55"
+metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "b497c9b6ce9bd0dc143c0d8ebdbac5802120ab20cc4209a09616f7df74063a37"
+preserve = true
+
+[[files]]
+file = "resourcepacks/fresh-animations.pw.toml"
+hash = "742f4b07528ec106652d911587cc261a8f1a9d9c1fb1fa378058185a5f2f9ca9"
 metafile = true

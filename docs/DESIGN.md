@@ -46,23 +46,23 @@ Each story arena is a protected zone the ledger knows by coordinates.
 - Gate the final evolutions with infinite regeneration by locking their evolution items until late rings.
 
 ## 7. Gear and loot at launch
-- Apotheosis (adventure module) and Apothic Attributes. Apothic Spawners and Apothic Enchanting stay out if optional; otherwise their features are disabled by config.
+- Apotheosis (adventure module) and Apothic Attributes. Apotheosis requires Apothic Spawners and Apothic Enchanting, so both are in the pack with their features disabled by config.
 - Affix blacklist: lifesteal (vampiric), berserking.
 - World tiers follow the rings: Haven = ring 1, Frontier = ring 2, Ascent = ring 3.
 - Apotheosis stations (reforging, salvaging, gem cutting, augmenting) can't be crafted and exist only in the castle Forge Hall, several of each.
 - Lootr: per-player chests, refreshed weekly in dungeons.
 - Graves: GraveStone Mod.
-- Combat: Epic Fight with Punchy, as tested. Lock-on not bound by default.
+- Combat: Epic Fight with Punchy and the approved Epic Fight add-ons. Lock-on not bound by default. Known gaps for the closed test: modded armour and Tensura size changes in battle mode, Fresh Animations on Epic Fight mobs.
 - No custom rarities at launch (Legendary and Godlike come with the forge add-on).
 
 ## 8. Danger
 - Hostile mobs: +8% max health and +5% attack damage per 1,000 blocks beyond 300 from 0,0 (tune).
 - No natural hostile spawns within 300 blocks of 0,0.
 - A ring counts as liberated once the next ring opens; liberated rings get 90% fewer hostile spawns (tune).
-- No locator items: no explorer or treasure maps from trades or loot, no structure-compass mods.
+- No locator items: no explorer or treasure maps from trades or loot, no structure-compass mods. The atlas (Antique Atlas 4, S03b) must show only explored land.
 
 ## 9. The castle (special services exist only here)
-At 0,0: a server claim, no PvP, no player building, no heavy machines.
+At 0,0: a server claim (Open Parties and Claims, with FTB Teams as its party system), no PvP, no player building, no heavy machines.
 | Place | At launch |
 |---|---|
 | Conscription Hall | Tutorial, rules, race choice, starter kit |
@@ -72,7 +72,7 @@ At 0,0: a server claim, no PvP, no player building, no heavy machines.
 | Hall of Relics | Liberation Monument: first-clear names on signs |
 | The Rusty Flagon (lower quarter) | Card games |
 | Market square | Rentable stalls for city shops, if time allows |
-Waystones: craftable, but placeable only in the castle zone and liberated rings. The castle has the hub waystone.
+No waystones: long distances are covered by Create trains, later by airships.
 
 ## 10. Tutorial and first defense
 1. First join: spawn in the Conscription Hall; Tensura's race screen appears (the mod's own).
@@ -86,7 +86,7 @@ Waystones: craftable, but placeable only in the castle zone and liberated rings.
 - Uses: Create shops (any item can be a price), tavern stakes.
 
 ## 12. Side activities at launch
-Graves, fishing minigame (Stardew Fishing or Starcatcher, one), photography (Exposure), proximity voice chat (Simple Voice Chat), tavern card games (Charta and its casino add-on, if verified).
+Graves, fishing minigame (Starcatcher), photography (Exposure), proximity voice chat (Simple Voice Chat), tavern card games (Charta and its casino add-on, if verified).
 
 ## 13. Quests chapter 1 (the user builds them in the FTB Quests editor)
 Conscription · The Bastion (visit every castle room) · First steps (gear, Create andesite age) · Ring 1 (Labyrinth trial, a dungeon, Orc War Camp, depot deliveries) · Coming next (Dead King and Frostmaw teasers).

@@ -8,11 +8,13 @@ Worldgen freezes after S05: any later change to structures or biomes needs a new
 | S00 Setup | Dec 10 | Tools, repo, private local test server | Server starts and stops via script; the user joins on `localhost` |
 | S01 Mod list | Dec 10–11 | Verified launch mod list | The user approves `pack/MODLIST.md` |
 | S02 Pack | Dec 11–12 | packwiz pack, Prism auto-update, .mrpack export, server synced from the pack | Prism instance installs itself; game reaches the menu; server reaches "Done" |
+| S02b Mod swap | Dec 12–13 | Pack matches the user's approval list of Dec 12 | Client updates itself and joins the local server |
 | S03 Stability | Dec 12–13 | No crashes, acceptable performance | 20-minute play test without crash; spark report OK |
+| S03b Atlas | Dec 14, max half a day | Sinytra Connector with Antique Atlas 4, Surveyor, Antique Claims and Antique Transport | Atlas opens, shows claims, no new crash in a 20-minute test |
 | S04 Base configs | Dec 13–14 | Races, Apotheosis, Lootr, graves, fishing, combat defaults | Config checklist passes in game |
 | S05 World | Dec 14–15 | Spawn at 0,0, structures per ring, no locators, dimension locks | Checklist passes in a fresh world; **worldgen frozen** |
 | S06 Rings | Dec 15–17 | War ledger, border per ring, two keys, announcements, admin commands | Test run opens ring 2 correctly |
-| S07 Danger and castle rules | Dec 17 | Mob scaling, safe zone, castle protection, station and waystone rules | Checklist passes |
+| S07 Danger and castle rules | Dec 17 | Mob scaling, safe zone, castle protection, station rules | Checklist passes |
 | S08 Tutorial | Dec 18 | First-join flow, rules, starter kit, first defense (Memory Heart and launch event) | A new player runs the full flow |
 | S09 Story bosses | Dec 18–19 | Orc War Camp, Dead King and Frostmaw arenas wired to the ledger | Each first kill counts once; repeat kills don't |
 | S10 Castle | Dec 19–20 | Castle placed with all launch rooms and stations | Walkthrough passes |
@@ -28,6 +30,7 @@ Worldgen freezes after S05: any later change to structures or biomes needs a new
 
 ## Fallback
 Behind schedule on Dec 20: launch with ring 1 and the Orc War Camp only. Rings 2 and 3 open one week later.
+S03b fails or runs over: launch without the atlas and Connector, and ask the user about the native NeoForge ports.
 
 ## After launch (January, in this order)
 1. Forge add-on v1: forging minigame and rarity roll, replacing the Apotheosis stations
