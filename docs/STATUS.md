@@ -19,6 +19,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S12: set server view distance 8 and simulation 6 on the live server too (locally `sync-server.ps1` does it)
 - Voice chat: noise suppression doesn't load on the user's PC; audio untested (S12)
 - S04 limits: no "Too Expensive" at the anvil; explosions make spawners unstable; IDAS containers without a loot table are first come, first served; Lootr's 7 days count only while the server runs
+- S05: 10 IDAS loot tables fail to load (unknown item IDs, probably from mods not in the pack) in 5 structures: Archmages Tower, Dread Citadel, Enchanting Tower, Haunted Manor, Labyrinth. Switch these structures off or fix their loot before worldgen freezes
 - S12: delete ProgressiveStages' 50 example stages on the live server (`config/progressivestages/stages`; some lock the enchanting table)
 - S12 closed test: two-player checks from S04 step 7 if the user tested alone. Claims made before joining a team stay personal; only team owner and officers can claim
 - A mod added later needs its enchantments in `apotheosis/enchantments.cfg`, or their max level rises
