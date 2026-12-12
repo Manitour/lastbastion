@@ -1,5 +1,5 @@
 # Status
-Current: S03b Atlas (built, waiting for the user test)
+Current: S04 Base configs (not started)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -9,6 +9,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S02 Pack (2026-12-12): packwiz pack on GitHub, Prism instance "Last Bastion" installs itself through the pre-launch command, `tools/sync-server.ps1` fills `server/` from the pack
 - S02b Mod swap (2026-12-12): 97 mods + Fresh Animations per the approval list; the user passed the combined S02/S02b client and server test
 - S03 Stability (2026-12-12): user passed the play test: no crash, 600 FPS, TPS 20, median MSPT 7.4 with one player. Broken datapack files fixed, Distant Horizons radius 128. Iron's Spells first-person settings stay `true` (no clash found in the code)
+- S03b Atlas (2026-12-12): Antique Atlas 4 through Sinytra Connector, shows only explored land plus claims; user passed the client test at 600 FPS (MSPT not reported). Surveyor settings are enforced by the server (`surveyor.toml`)
 
 ## Open issues
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
@@ -19,7 +20,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S04: ask the user whether teams or single players own land claims (Open Parties and Claims `partyOwnedClaims`, now false)
 - Tensura Ascension and Mysticism stay only if unwanted races can be switched off (S04)
 - S12 closed test: every modded armour set and Tensura size in battle mode, Fresh Animations on zombies/skeletons/piglins, Tensura skills still hurt mobs inside the castle claim
-- S03b: the atlas finds no tiles for 63 modded biomes (Twilight Forest, Undergarden, Aether, Tensura, Mysticism); fix if the user sees missing tiles
+- S12 closed test: atlas tiles in modded biomes (63 have no tile of their own: Twilight Forest, Undergarden, Aether, Tensura, Mysticism); the S03b test reported none missing
 - Atlas key M clashes with voice chat mute; set a free default key for new players (S13 at the latest)
 
 ## Decisions
