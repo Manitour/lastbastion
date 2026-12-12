@@ -1,15 +1,16 @@
 # Status
-Current: S02 Pack + S02b Mod swap (both pushed, waiting for one combined user test)
+Current: S03 Stability (not started)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
 ## Done
 - S00 Setup (2026-12-10): Java 21 Temurin, Prism, packwiz in `tools/bin/`, NeoForge 21.1.268 server in `server/`, scripts fixed, user joined the local server
 - S01 Mod list (2026-12-10): `pack/MODLIST.md` approved as written (59 mods + 12 deps; 6 CurseForge only)
+- S02 Pack (2026-12-12): packwiz pack on GitHub, Prism instance "Last Bastion" installs itself through the pre-launch command, `tools/sync-server.ps1` fills `server/` from the pack
+- S02b Mod swap (2026-12-12): 97 mods + Fresh Animations per the approval list; the user passed the combined S02/S02b client and server test
 
 ## Open issues
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
-- Empty `pack/` subfolders are not in git (no files yet)
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
 - S13: check whether a CurseForge app export is possible for players
 - S03 client test: Sodium + Iris + Distant Horizons with Epic Fight; Shoulder Surfing, 3D Skin Layers, Not Enough Animations, Auto Combat and Fresh Animations in battle mode; Iron's Spells client config may need showFirstPersonArms and showFirstPersonItems = false
