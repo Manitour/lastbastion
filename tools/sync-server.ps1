@@ -3,6 +3,7 @@
   Installs the server-side mods and configs from pack/ into server/ with packwiz-installer,
   then removes any mod jar in server/mods that is not a server-side mod of the pack.
   Dev-only mods ($devMods below: WorldEdit) are installed into server/mods as well; they never go into pack/.
+  Sets the server.properties values the pack needs ($serverProps below); the live server needs the same values.
   Uses a file URI to pack/pack.toml, so no packwiz serve process is needed (none is started).
   Exit code 0 = synced. 1 = installer failed. 2 = missing tool or folder.
 .EXAMPLE
@@ -22,6 +23,12 @@ $devMods = @(
     Sha512 = 'e039492df0b486e7ce76d0eaf8cb11eadad2e78220600b8498ab8eef4642a29e310a6bcb4378257553b3639c6d0bc1ebf0f73df3a7a677c6af6baf86716b0bc7'
   }
 )
+
+# Performance defaults for 10+ players. Vanilla default is 10 for both; far land comes from Distant Horizons on the client.
+$serverProps = [ordered]@{
+  'view-distance'       = '8'
+  'simulation-distance' = '6'
+}
 
 $repo = Split-Path -Parent $PSScriptRoot
 Push-Location $repo
@@ -93,6 +100,23 @@ try {
       Write-Output "Dev only: installed $($dev.File)"
     }
     $keep[$dev.File] = $true
+  }
+
+  # Only these keys are changed; everything else in server.properties stays as it is.
+  $propsFile = Join-Path $server 'server.properties'
+  if (Test-Path -LiteralPath $propsFile) {
+    $props = @([System.IO.File]::ReadAllLines($propsFile))
+    $changed = $false
+    foreach ($key in $serverProps.Keys) {
+      $wanted = "$key=$($serverProps[$key])"
+      if ($props -contains $wanted) { continue }
+      $pattern = '^' + [regex]::Escape($key) + '='
+      if ($props -match $pattern) { $props = @($props | ForEach-Object { if ($_ -match $pattern) { $wanted } else { $_ } }) }
+      else { $props += $wanted }
+      $changed = $true
+      Write-Output "server.properties: $wanted"
+    }
+    if ($changed) { [System.IO.File]::WriteAllLines($propsFile, [string[]]$props) }
   }
 
   $removed = 0

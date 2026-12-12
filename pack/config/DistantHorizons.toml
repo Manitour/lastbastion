@@ -1,0 +1,11 @@
+# S03: defaults for new players. Distant Horizons fills in every missing key with its own default on first start.
+# _version must stay: without it the mod deletes this file and starts over.
+_version = 6
+
+[client.advanced.graphics.quality]
+	# mod default is 256 chunks
+	lodChunkRenderDistanceRadius = 128
+
+[client.advanced.autoUpdater]
+	# the pack pins the mod version
+	enableAutoUpdater = false

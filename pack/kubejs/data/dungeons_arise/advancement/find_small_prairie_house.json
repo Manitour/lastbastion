@@ -1,0 +1,8 @@
+{
+  "parent": "dungeons_arise:wda_root",
+  "criteria": {
+    "never": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

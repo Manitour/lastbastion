@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tensura:block/labyrinth_lamp_tl"
+    },
+    "facing=east": {
+      "model": "tensura:block/labyrinth_lamp_tl",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tensura:block/labyrinth_lamp_tl",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tensura:block/labyrinth_lamp_tl",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "tensura:block/labyrinth_lamp_tl",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "tensura:block/labyrinth_lamp_tl",
+      "x": 90
+    }
+  }
+}

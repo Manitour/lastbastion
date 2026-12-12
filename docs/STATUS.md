@@ -1,5 +1,5 @@
 # Status
-Current: S03 Stability (not started)
+Current: S03 Stability (AI tasks done 2026-12-12, waiting for the user's 20-minute play test)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -13,7 +13,10 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
 - S13: check whether a CurseForge app export is possible for players
-- S03 client test: Sodium + Iris + Distant Horizons with Epic Fight; Shoulder Surfing, 3D Skin Layers, Not Enough Animations, Auto Combat and Fresh Animations in battle mode; Iron's Spells client config may need showFirstPersonArms and showFirstPersonItems = false
+- S03 client test: Sodium + Iris + Distant Horizons with Epic Fight; Shoulder Surfing, 3D Skin Layers, Not Enough Animations, Auto Combat and Fresh Animations in battle mode. Iron's Spells first-person settings stay `true` (no clash found in the code)
+- S03 load test without players: TPS 20, 4.6 of 8 GB. Server view distance 8, simulation 6; S12 must set the same on the live server
+- Mowzie's Mobs 1.8.2 (newest): two attack animations are broken in the mod itself (Umvuthi "supernova", Elokosa "attack_single"). The user decides: accept or not
+- Voice chat: noise suppression doesn't load on the user's PC; audio untested (S12)
 - S04: ask the user whether teams or single players own land claims (Open Parties and Claims `partyOwnedClaims`, now false)
 - Tensura Ascension and Mysticism stay only if unwanted races can be switched off (S04)
 - S12 closed test: every modded armour set and Tensura size in battle mode, Fresh Animations on zombies/skeletons/piglins, Tensura skills still hurt mobs inside the castle claim

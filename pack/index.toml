@@ -1,8 +1,61 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/DistantHorizons.toml"
+hash = "00ab70017d62a439fce0c7dc493d86f9706d17a25568425874667eaaf0182626"
+preserve = true
+
+[[files]]
 file = "config/openpartiesandclaims-server.toml"
 hash = "0f41a136b6f44bcd787dec53921157dc0322d6a7b63bed728b0d36f0e76ac1c8"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lamp.json"
+hash = "68bc269509cb4a2c2d1b7f794a6fbd7df23b77998e038407a8ade4aca3e702d6"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lamp_bl.json"
+hash = "fecfd56be5dfc08fd2f3d08c9ca9469861951e1b2e2ca439d00b5cf5e0432cef"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lamp_br.json"
+hash = "41cedf360ea4960f49731574e7609c1bd3c2b33c2667dda9dbac0fbea3cb131a"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lamp_tl.json"
+hash = "3ccd4468245d63ba9dc6dc75950cd9634d9e7d1307115f5e72b6f284688535a8"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lamp_tr.json"
+hash = "cb1debe6804675792c170fc26a61a1524d774712a0abf14264d535d23c7f6c99"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lit_lamp.json"
+hash = "80f3d598db24e6f4cf69330717f7e7d727c48f278bd1c7cb8e39228397f1a48c"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lit_lamp_bl.json"
+hash = "1ab3d337242412b0260f87a3aea4ee46282fd454f35b4efcf04ddf6085464070"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lit_lamp_br.json"
+hash = "a56b4ac3873b91bb6ff2bb0efaab562ed1c1f3b971944b1aa0ab1305da91e63f"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lit_lamp_tl.json"
+hash = "bb78541d6fec18de7464c215384ff6de45ad6b4ba02e4b2591d37b26c254d11c"
+
+[[files]]
+file = "kubejs/assets/tensura/blockstates/labyrinth_lit_lamp_tr.json"
+hash = "f70cd21f57bd3a6a2772981cb013d447d0dc361fbea7fc68a733ff19a922c4ae"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/advancement/find_small_prairie_house.json"
+hash = "c3085855be26cbb45d76168b2c93517d7452363139f6a41d4cf008300230acd9"
+
+[[files]]
+file = "kubejs/data/minecraft/capabilities/weapons/wooden_sword.json"
+hash = "ad6e47a94e371045173c28b936632fea3ab13016c6c5349cafa1be8629e55ac8"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/adamantite_great_sword.json"
@@ -109,10 +162,6 @@ file = "kubejs/data/tensura/capabilities/weapons/diamond_spear.json"
 hash = "cd908ed854f62984d234bcfe8cf2bfb766e7941d7f5ddac20f7261574be40741"
 
 [[files]]
-file = "kubejs/data/tensura/capabilities/weapons/diamond_sword.json"
-hash = "9903ab49503a207ed3a3aaf07ff9b252580e4f07fb6c5f9f77a2d9808c03d037"
-
-[[files]]
 file = "kubejs/data/tensura/capabilities/weapons/diamond_tachi.json"
 hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
 
@@ -159,10 +208,6 @@ hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/golden_spear.json"
 hash = "4ee718d816982936761324f30b68c776c2ce42765daa93820c273a3dd9e541e7"
-
-[[files]]
-file = "kubejs/data/tensura/capabilities/weapons/golden_sword.json"
-hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/golden_tachi.json"
@@ -301,10 +346,6 @@ file = "kubejs/data/tensura/capabilities/weapons/iron_spear.json"
 hash = "ffed9d19d031ac4db423bc90cfcb8cb9fe061c07321c43ed8d382f44da295579"
 
 [[files]]
-file = "kubejs/data/tensura/capabilities/weapons/iron_sword.json"
-hash = "e1e460e3f92381818e78b0ed56b81aabfa46970e6f5fcad00607bf5e1e443859"
-
-[[files]]
 file = "kubejs/data/tensura/capabilities/weapons/iron_tachi.json"
 hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
 
@@ -319,6 +360,10 @@ hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/long_bow.json"
 hash = "ae84cf827fc68ab30dfc33f9146af219351922708c512d47c650e48f556fb1d0"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/long_spider_bow.json"
+hash = "28a5afb1929ee0b648834d801e6c2c06f7489462d4e971e439b03a1e84998a35"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/low_magic_staff.json"
@@ -461,10 +506,6 @@ file = "kubejs/data/tensura/capabilities/weapons/netherite_spear.json"
 hash = "39a3624e9d41686881ee49127f02e8c81df24c50d2b73294a126c74e4e031a48"
 
 [[files]]
-file = "kubejs/data/tensura/capabilities/weapons/netherite_sword.json"
-hash = "f554abd6c8babc79e689e06b41d0ff53a6841ece74950dd86999c5466f107113"
-
-[[files]]
 file = "kubejs/data/tensura/capabilities/weapons/netherite_tachi.json"
 hash = "241adcbca09f2d0c53236ac2e8e597e96dd88dd13f580b22f88a0b08a5d7b352"
 
@@ -565,6 +606,10 @@ file = "kubejs/data/tensura/capabilities/weapons/short_bow.json"
 hash = "29613148b9a8465917e301181b362ab02f267c1e975fc9811e61e678cf23b1a0"
 
 [[files]]
+file = "kubejs/data/tensura/capabilities/weapons/short_spider_bow.json"
+hash = "b1c2ec8ada3205ffee9093971e7de952095785bf104359e02bae96bf295cbfce"
+
+[[files]]
 file = "kubejs/data/tensura/capabilities/weapons/silver_great_sword.json"
 hash = "32d7d7ff22a2cd4b69e200b32e17e6f82aa26f1f85474d80e0f11d9f723c446e"
 
@@ -625,18 +670,6 @@ file = "kubejs/data/tensura/capabilities/weapons/spider_dagger.json"
 hash = "8f56c680b4fe22bc1b30ca9765d1869f99e1789525e44eeebc73092530d1e0ad"
 
 [[files]]
-file = "kubejs/data/tensura/capabilities/weapons/spider_long_bow.json"
-hash = "28a5afb1929ee0b648834d801e6c2c06f7489462d4e971e439b03a1e84998a35"
-
-[[files]]
-file = "kubejs/data/tensura/capabilities/weapons/spider_war_bow.json"
-hash = "73fc39da09f0a7baeddf27599cfff2447fe7aa201da38e53b8f4067d90f8559d"
-
-[[files]]
-file = "kubejs/data/tensura/capabilities/weapons/spier_short_bow.json"
-hash = "b1c2ec8ada3205ffee9093971e7de952095785bf104359e02bae96bf295cbfce"
-
-[[files]]
 file = "kubejs/data/tensura/capabilities/weapons/stone_great_sword.json"
 hash = "8cad04f2173e7bc8dc97743e35bf9a5c6a2625710f0949f741a51b0bba9be530"
 
@@ -673,10 +706,6 @@ file = "kubejs/data/tensura/capabilities/weapons/stone_spear.json"
 hash = "4ee718d816982936761324f30b68c776c2ce42765daa93820c273a3dd9e541e7"
 
 [[files]]
-file = "kubejs/data/tensura/capabilities/weapons/stone_sword.json"
-hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
-
-[[files]]
 file = "kubejs/data/tensura/capabilities/weapons/stone_tachi.json"
 hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
 
@@ -699,6 +728,10 @@ hash = "fd05f9883d8cf6c5c5e83a36d235ebe816791aa7a3f7e8fae9df8c5fd0764f14"
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/war_bow.json"
 hash = "a572ecad4df61036668f17d48f36cac360d004b969180f5c983aa333dcce64af"
+
+[[files]]
+file = "kubejs/data/tensura/capabilities/weapons/war_spider_bow.json"
+hash = "73fc39da09f0a7baeddf27599cfff2447fe7aa201da38e53b8f4067d90f8559d"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/wooden_great_sword.json"
@@ -735,10 +768,6 @@ hash = "c7b2bc0f644596b5c554bcb335a1a0b6d35f68ff0096ef7df5345a941af49900"
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/wooden_spear.json"
 hash = "4ee718d816982936761324f30b68c776c2ce42765daa93820c273a3dd9e541e7"
-
-[[files]]
-file = "kubejs/data/tensura/capabilities/weapons/wooden_sword.json"
-hash = "706c32849aeb545cab4845a4cbddaddff6d585aaaf02c64cc0cb07c5ce693ceb"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/wooden_tachi.json"
