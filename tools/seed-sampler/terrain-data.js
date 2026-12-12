@@ -12,7 +12,7 @@ const tier=(a,b)=>s(LT,p(0,a),p(.35,b));
 const W=(f,o)=>{const q=path.join(out,f+'.json');fs.mkdirSync(path.dirname(q),{recursive:true});fs.writeFileSync(q,JSON.stringify(o,null,2)+'\n');};
 const C=JSON.parse(process.argv[3]||'{}');
 // mt: half width of the mountain belts (Tectonic .35). hill: height of the rolling hills. lake*, wet*: lower = more water. sel: width of the region borders (Tectonic .1)
-const k=Object.assign({wetScale:.4,mt:.32,hill:.18,lakeLo:.2,lakeHi:.4,lake:-.07,lakeScale:.15,wetLo:.2,wetHi:.36,sel:.25},C);
+const k=Object.assign({wetScale:.4,mt:.32,hill:.13,lakeLo:.2,lakeHi:.4,lake:-.07,lakeScale:.15,wetLo:.32,wetHi:.46,sel:.25},C);
 const river=[p(-.1,.01),p(-.03,-.06,-.5),p(.03,-.06,.5),p(.1,.01)];
 const neg=[p(-.56,.25,-.1),p(-.44,tier(.1,.22),-.3),p(-.16,.03,-.3)], pos=[p(.16,.03,.3),p(.44,tier(.135,.28),.3),p(.56,.35,.1)];
 // valley: the plateau edge lies close to the river and falls again behind it

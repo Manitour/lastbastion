@@ -75,7 +75,7 @@ At 0,0: a server claim (Open Parties and Claims, with FTB Teams as its party sys
 | Market square | Rentable stalls for city shops, if time allows |
 No waystones: long distances are covered by Create trains, later by airships.
 
-The castle is a Create castle built into a mountain. A waterfall (built by hand) drives the water wheels of the city.
+The castle is a Create castle on a river island at 0,0, in a small valley inside a C-shaped mountain range. A waterfall (built by hand) drives the water wheels of the city.
 
 ## 10. Tutorial and first defense
 1. First join: spawn in the Conscription Hall; Tensura's race screen appears (the mod's own).

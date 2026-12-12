@@ -1,5 +1,5 @@
 # Status
-Current: S05 World (run 2b done (more water, hills, gentler plateaus), user compares the maps in `exports/maps/` and flies again; brief `slices/S05-world.md`)
+Current: S05 World (run 2c: fantasy terrain (manager's choice) and island fortress, user judges seed 145808 (river island, mountain ring, 87.9% connected); next: accept it or search overnight (6.6 million seeds per hour, `/lbfort`); run 2b terrain is commit 765c529; brief `slices/S05-world.md`)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -21,7 +21,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S04 limits: no "Too Expensive" at the anvil; explosions make spawners unstable; IDAS containers without a loot table are first come, first served; Lootr's 7 days count only while the server runs
 - S05: 10 IDAS loot tables fail to load (unknown item IDs, probably from mods not in the pack) in 5 structures: Archmages Tower, Dread Citadel, Enchanting Tower, Haunted Manor, Labyrinth. Switch these structures off or fix their loot before worldgen freezes
 - S06: Minecraft doesn't scale the world border per dimension. S06 must set the Nether border itself (overworld size / 8), or the ring 4 Nether bosses (from 1,875) are reachable too early
-- S05 status: structures, locks, locators, spawn built for the old ring size; run 2 added the terrain mods (values and sampler data in `pack/WORLDGEN.md`); test seed 21116 (91% connected land within 15,000, runner-up 30959). The user flies around and tunes; run 3 (5,000-block rings, warp pads, seed search) starts only after he likes the terrain. Discuss mods and world choices with him before starting workers
+- S05 status: structures, locks, locators, spawn built for the old ring size; run 2 added the terrain mods (values and sampler data in `pack/WORLDGEN.md`); test seed 21116 (91% connected land within 15,000, old contenders, only valid with the run 2b terrain: 24695 (best: 95% connected, mountain to y 267 next to 0,0, Ancient Forest at 0,0, village 822, Labyrinth 1,226), 27981 (87%, sea 1,000 away), 20491 (87%, snow at 0,0, Labyrinth 5,445); maps in `exports/maps/`). The user flies around and tunes; run 3 (5,000-block rings, warp pads, seed search) starts only after he likes the terrain. Discuss mods and world choices with him before starting workers
 - S12: rings 1 to 3 are now 30,000 x 30,000 blocks (3.5 million chunks): very roughly 17 to 26 hours of pregeneration and 25 GB. Ask the host friend about disk space; pregenerate ring 1 first
 - S12: delete ProgressiveStages' 50 example stages on the live server (`config/progressivestages/stages`; some lock the enchanting table)
 - S12 closed test: two-player checks from S04 step 7 if the user tested alone. Claims made before joining a team stay personal; only team owner and officers can claim
