@@ -1,0 +1,13 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+[[mods]]
+modId = "lbsampler"
+version = "1.0.0"
+displayName = "LB Seed Sampler (local tool)"
+[[dependencies.lbsampler]]
+modId = "tectonic"
+type = "required"
+versionRange = "[3,)"
+ordering = "AFTER"
+side = "BOTH"

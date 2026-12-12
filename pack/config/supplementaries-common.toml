@@ -1,0 +1,12 @@
+# S05: nothing may point to a structure: no adventurer maps, no road signs, no quills instead of maps.
+[building]
+	[building.way_sign]
+		[building.way_sign.road_signs]
+			enabled = false
+
+[tweaks]
+	[tweaks.map_tweaks]
+		quill_adventurer_maps = false
+		quill_vanilla_maps = false
+		[tweaks.map_tweaks.random_adventurer_maps]
+			enabled = false

@@ -1,0 +1,6 @@
+# S05: a locked dimension tells the player what opens it. {type} is "This dimension", {stage} the display name of the stage.
+[enforcement]
+	reveal_stage_names_only_to_operators = false
+
+[messages]
+	type_locked = "&c{type} is sealed. &7It opens with: &f{stage}"

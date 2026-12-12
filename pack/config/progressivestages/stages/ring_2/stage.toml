@@ -1,0 +1,13 @@
+# S05: opens with ring 2. S06 grants it. scope "server": one grant opens it for everybody, also for players who join later.
+# Admin command: /stage grant <player> lastbastion:ring_2
+[schema]
+version = 4
+
+[stage]
+id = "lastbastion:ring_2"
+display_name = "Ring 2"
+description = "The second ring is open."
+icon = "minecraft:netherrack"
+dependencies = []
+hidden = true
+scope = "server"

@@ -1,0 +1,13 @@
+# S05: nobody gets this stage in Chapter 1. Every dimension of the pack that is not open and not in ring_2 or ring_3 is here.
+# Open from the start: minecraft:overworld and tensura:labyrinth. A new mod with a dimension needs a line here.
+[schema]
+version = 4
+
+[stage]
+id = "lastbastion:later_chapters"
+display_name = "A later chapter"
+description = "This part of the story has not begun."
+icon = "minecraft:barrier"
+dependencies = []
+hidden = true
+scope = "server"

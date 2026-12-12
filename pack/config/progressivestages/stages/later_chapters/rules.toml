@@ -1,0 +1,10 @@
+[dimensions]
+locked = [
+	"id:minecraft:the_end",
+	"id:tensura:hell",
+	"id:tensura:boss_area",
+	"id:ascension:hyperbolic_chamber",
+	"id:mysticism:elemental_realm",
+	"id:mysticism:kamui_dimension",
+	"id:irons_spellbooks:pocket_dimension",
+]

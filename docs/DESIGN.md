@@ -12,9 +12,10 @@ Ring 1 boss: the Orc Lord (Fallen Champion). Ring 2: the Dead King (Freed Prison
 
 ## 2. Rings and border
 - Distances from 0,0 (square border, centre 0,0). Castle zone: 300 blocks.
-- Ring 1: up to 3,000 · Ring 2: up to 6,000 · Ring 3: up to 9,000.
-- Border side length = 2 × ring distance: 6,000 at launch, then 12,000, then 18,000. Grow it over 60 s for effect.
-- Other dimensions follow the overworld border scaled, so dimensions are locked with stages, not the border.
+- Every ring is 5,000 blocks wide. Ring 1: up to 5,000 · Ring 2: up to 10,000 · Ring 3: up to 15,000 · Ring 7 ends at 35,000.
+- Terrain: Tectonic (fewer oceans, biomes about twice the normal size), Terralith and Biomes O' Plenty. 0,0 lies near the middle of a continent that holds rings 1 to 3.
+- Border side length = 2 × ring distance: 10,000 at launch, then 20,000, then 30,000. Grow it over 60 s for effect.
+- Dimensions are locked with stages. Minecraft doesn't scale the border per dimension, so S06 sets the Nether border itself (overworld size / 8).
 - Pregenerate rings 1–3 on the host before launch.
 
 ## 3. Opening a ring: two keys
@@ -27,14 +28,14 @@ Ring 1 boss: the Orc Lord (Fallen Champion). Ring 2: the Dead King (Freed Prison
 ## 4. Story bosses at launch
 | Ring | Boss | How |
 |---|---|---|
-| 1 | Orc War Camp | Hand-built camp near the ring 1 edge (~2,200 from 0,0). An altar starts a Gateway: three waves of orcs, then the Orc Lord with tripled health (tune). |
+| 1 | Orc War Camp | Hand-built camp near the ring 1 edge (~3,700 from 0,0). An altar starts a Gateway: three waves of orcs, then the Orc Lord with tripled health (tune). |
 | 2 | Dead King (Iron's Spells) | One Catacombs placed by hand in ring 2 with `/place structure`. Natural Catacombs stay possible as replay spots. |
 | 3 | Frostmaw (Mowzie's Mobs) | One arena placed by hand at the ring 3 pass with `/place structure`. |
 Each story arena is a protected zone the ledger knows by coordinates.
 
 ## 5. Dimensions at launch
 - Ring 1: Tensura's Labyrinth (safe trial). Check that Ancient Forest biomes exist in ring 1.
-- Ring 2 opens: the Undergarden, the Twilight Forest and the Nether (Create brass needs blaze burners; Cataclysm's Nether bosses stay disabled until Chapter 2). Confirm the Nether choice with the user in S05.
+- Ring 2 opens: the Undergarden, the Twilight Forest and the Nether (Create brass needs blaze burners; Cataclysm's Nether bosses stay disabled until Chapter 2).
 - Ring 3 opens: the Aether.
 - Locked at launch: the End, Deeper and Darker, Eternal Starlight, Tensura's Hell.
 
@@ -56,7 +57,7 @@ Each story arena is a protected zone the ledger knows by coordinates.
 - No custom rarities at launch (Legendary and Godlike come with the forge add-on).
 
 ## 8. Danger
-- Hostile mobs: +8% max health and +5% attack damage per 1,000 blocks beyond 300 from 0,0 (tune).
+- Hostile mobs: +5% max health and +3% attack damage per 1,000 blocks beyond 300 from 0,0 (tune).
 - No natural hostile spawns within 300 blocks of 0,0.
 - A ring counts as liberated once the next ring opens; liberated rings get 90% fewer hostile spawns (tune).
 - No locator items: no explorer or treasure maps from trades or loot, no structure-compass mods. The atlas (Antique Atlas 4, S03b) must show only explored land.
@@ -73,6 +74,8 @@ At 0,0: a server claim (Open Parties and Claims, with FTB Teams as its party sys
 | The Rusty Flagon (lower quarter) | Card games |
 | Market square | Rentable stalls for city shops, if time allows |
 No waystones: long distances are covered by Create trains, later by airships.
+
+The castle is a Create castle built into a mountain. A waterfall (built by hand) drives the water wheels of the city.
 
 ## 10. Tutorial and first defense
 1. First join: spawn in the Conscription Hall; Tensura's race screen appears (the mod's own).

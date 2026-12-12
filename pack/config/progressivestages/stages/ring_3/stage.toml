@@ -1,0 +1,13 @@
+# S05: opens with ring 3. S06 grants it. scope "server": one grant opens it for everybody, also for players who join later.
+# Admin command: /stage grant <player> lastbastion:ring_3
+[schema]
+version = 4
+
+[stage]
+id = "lastbastion:ring_3"
+display_name = "Ring 3"
+description = "The third ring is open."
+icon = "minecraft:feather"
+dependencies = []
+hidden = true
+scope = "server"

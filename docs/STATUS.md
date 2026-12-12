@@ -1,5 +1,5 @@
 # Status
-Current: S05 World (not started; ask the user about the Nether in ring 2, DESIGN section 5)
+Current: S05 World (run 2 done, user tests the terrain with seed 21116; brief `slices/S05-world.md`)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -20,6 +20,9 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Voice chat: noise suppression doesn't load on the user's PC; audio untested (S12)
 - S04 limits: no "Too Expensive" at the anvil; explosions make spawners unstable; IDAS containers without a loot table are first come, first served; Lootr's 7 days count only while the server runs
 - S05: 10 IDAS loot tables fail to load (unknown item IDs, probably from mods not in the pack) in 5 structures: Archmages Tower, Dread Citadel, Enchanting Tower, Haunted Manor, Labyrinth. Switch these structures off or fix their loot before worldgen freezes
+- S06: Minecraft doesn't scale the world border per dimension. S06 must set the Nether border itself (overworld size / 8), or the ring 4 Nether bosses (from 1,875) are reachable too early
+- S05 status: structures, locks, locators, spawn built for the old ring size; run 2 added the terrain mods (values and sampler data in `pack/WORLDGEN.md`); test seed 21116 (91% connected land within 15,000, runner-up 30959). The user flies around and tunes; run 3 (5,000-block rings, warp pads, seed search) starts only after he likes the terrain. Discuss mods and world choices with him before starting workers
+- S12: rings 1 to 3 are now 30,000 x 30,000 blocks (3.5 million chunks): very roughly 17 to 26 hours of pregeneration and 25 GB. Ask the host friend about disk space; pregenerate ring 1 first
 - S12: delete ProgressiveStages' 50 example stages on the live server (`config/progressivestages/stages`; some lock the enchanting table)
 - S12 closed test: two-player checks from S04 step 7 if the user tested alone. Claims made before joining a team stay personal; only team owner and officers can claim
 - A mod added later needs its enchantments in `apotheosis/enchantments.cfg`, or their max level rises
@@ -29,6 +32,9 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Key defaults (atlas on comma, lock-on unbound) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- Rings are 5,000 blocks wide each (ring 1 to 5,000, ring 7 to 35,000); new blocks and large biomes wanted, Tectonic liked; Biomes O' Plenty preferred over Biomes We've Gone; water is fine but no long empty sailing (Tectonic `ocean_offset`: default -0.8, above -0.45 no deep oceans, above -0.2 none; `continents_scale` default 0.13, higher = smaller oceans). Approved: Tectonic, Terralith and Biomes O' Plenty together. Castle at 0,0 in the middle of a continent; user, 2026-12-12
+- Tensura warp pads: no recipe and none in the world (trains stay important). Iron's Pocket Dimension spell: unlocked from the start; user, 2026-12-12
+- The Nether opens with ring 2; user, 2026-12-12
 - Antique Transport stays, with tracks, trains and stations switched off (they ignore exploration; a player can turn them on in his own config); user, 2026-12-12
 - Distribution: Prism + packwiz auto-update (pack hosted in a public GitHub repo). No .mrpack. Players get a Prism instance zip without mods inside
 - Mod list: the user's approval list of 2026-12-12 is binding (details in `slices/S02b-modswap.md`); libraries an approved mod requires need no extra approval

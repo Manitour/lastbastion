@@ -1,0 +1,78 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:skull_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:danger_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone_block",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:skeleton_skull",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "effects": [
+                {
+                  "type": "tensura:insanity",
+                  "duration": {
+                    "type": "minecraft:uniform",
+                    "max": 10,
+                    "min": 7
+                  }
+                }
+              ],
+              "function": "minecraft:set_stew_effect"
+            }
+          ],
+          "name": "minecraft:suspicious_stew",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tensura:magic_ore_shard"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tensura:daemon_essence"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "tensura:apply_skill_data",
+              "tag": "tensura:hell_treasure_tome"
+            }
+          ],
+          "name": "tensura:magic_tome"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "tensura:archaeology/hell_ruins"
+}

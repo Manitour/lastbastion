@@ -38,12 +38,56 @@ file = "config/openpartiesandclaims-server.toml"
 hash = "8fc302871413a760885a063bc8cc10ec20801cb3ec833432c1ff2b8737e63c44"
 
 [[files]]
+file = "config/progressivestages/progressivestages.toml"
+hash = "637a57a0589dae28eb05c263518dcc268862bf8e580a89b2a9bca834a5134121"
+
+[[files]]
 file = "config/progressivestages/stages/late_ring/stage.toml"
 hash = "a7e8e47d3165794d1e5451c3499cf719b634c960485283f05de4e28a9b694433"
 
 [[files]]
+file = "config/progressivestages/stages/later_chapters/rules.toml"
+hash = "d02e19da80e3869021a4bdc31f4265dcf5c835e7cd6e32ef42b7964dfed13970"
+
+[[files]]
+file = "config/progressivestages/stages/later_chapters/stage.toml"
+hash = "f87e317bbb848e85b9d27f713a701770d8b21a57f4e7dc0c0c29f87be8c14a99"
+
+[[files]]
+file = "config/progressivestages/stages/ring_2/rules.toml"
+hash = "b35c827dbb2cdb1c711d094a613ad57456781f116d0e85f5a0c8f691ce231b16"
+
+[[files]]
+file = "config/progressivestages/stages/ring_2/stage.toml"
+hash = "05ccfe6c93aa9292480d80ce0d994309b1301be62a3d1f15eb905a08d8411eb1"
+
+[[files]]
+file = "config/progressivestages/stages/ring_3/rules.toml"
+hash = "a6e718c8bf4c8f1f6fc4a27777ffa9c0d55861383302b3f4b041794cbf560d69"
+
+[[files]]
+file = "config/progressivestages/stages/ring_3/stage.toml"
+hash = "b258494d0e1b9e76fa4cdc897475ad3a7f8d3bf66c1a9f54a4d0345ebdd8c764"
+
+[[files]]
+file = "config/quark-common.toml"
+hash = "239f7bee8f25e3347b592ca28782f706fd949f8d18304126bb7c33792d838b8b"
+
+[[files]]
+file = "config/structurify.json"
+hash = "89d297020d7c85ee22f56edc1e126c715e493fc330ca3983befb2ae590b967ad"
+
+[[files]]
+file = "config/supplementaries-common.toml"
+hash = "09b79772d3d3415ec1e98201e9621164bda284ed2f291430e26bacff7c811663"
+
+[[files]]
 file = "config/surveyor.toml"
 hash = "504f7976a9447ed52b816e90206b019684832d71ee056be0e6601e7fdf88d709"
+
+[[files]]
+file = "config/tectonic.json"
+hash = "b53f96325e2bbc4584856721277dde2e3e98407d73e2a5ab917b8df8e7c86e07"
 
 [[files]]
 file = "config/tensura/ability/skill/unique_config.toml"
@@ -68,6 +112,10 @@ hash = "2769e15821f5d0c3552fc8da7b42153ade391bf921ff326ab0a70d72af3effdc"
 [[files]]
 file = "config/tensura/reincarnation_config.toml"
 hash = "c6c4345315fd1371c2ba9e795afc1270dea426c38801fc014642fc59d27e38a4"
+
+[[files]]
+file = "config/terrablender.toml"
+hash = "c47a5d816443265ecf2257364b0a8509c91489a23f06368bce4c76a0022043fa"
 
 [[files]]
 file = "kubejs/assets/antique_transport/lang/en_us.json"
@@ -146,6 +194,102 @@ file = "kubejs/data/dungeons_arise/advancement/find_small_prairie_house.json"
 hash = "c3085855be26cbb45d76168b2c93517d7452363139f6a41d4cf008300230acd9"
 
 [[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/abandoned_temple/abandoned_temple_map.json"
+hash = "2edfa923baddbdf19032d3ced54f1b7e175c1635d17745d539a869a7a4301f82"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/bandit_towers/bandit_towers_treasure.json"
+hash = "8a51230e38631af12f362d2bf3f4bd8b26c1725c2188c090a611032767b9e673"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/illager_campsite/illager_campsite_map.json"
+hash = "a8eaa58d72f0c7eff82ab4e6d80e867f2c5183dabcb72f46c197f9c041671764"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/keep_kayra/keep_kayra_garden_treasure.json"
+hash = "7400be0c1e7a25ea9817c28ca80cf146e8201be86393918654050bb7744f1a73"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/keep_kayra/keep_kayra_library_treasure.json"
+hash = "6da5e9d3792dcedfc758dc0765891d4c51f0eacbec9e308fda657e5dfb7d240e"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/keep_kayra/keep_kayra_treasure.json"
+hash = "f18238af5a19d48ea7ca7835e31a2ff5f0e2d19101018e1bcce2a58be873d696"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/lighthouse/lighthouse_top.json"
+hash = "5009fc8f12cfe1007814e940d94f34007d891bb13beb8ab4fdabbcedb8c37133"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/merchant_campsite/merchant_campsite_map.json"
+hash = "0cf7463f79758a86e606bf95f16f0f05b4b05a0a03a9eed8e602386ad3aea26b"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/monastery/monastery_map.json"
+hash = "74aacace790b1ab38beced4986dfa70a890bf7e133762a6f53dfc4012b945008"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/mushroom_house/mushroom_house_treasure.json"
+hash = "7fd4409f0508901f26afacabde2cf1b0cb267c4d3b44ecd2700868b1247992f4"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/small_blimp/small_blimp_treasure.json"
+hash = "593aa257ceab918f6081b1787816bd382ad7152d9f38999d571578363a147441"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/loot_table/chests/thornborn_towers/thornborn_towers_top_treasure.json"
+hash = "b396dfde7e9018441b09e481ed82d3a0012d6755b8a855f63a4594c9d8e45642"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/archmages_tower/archmages_tower.json"
+hash = "a3a0ac1268ef6cd391e1592f47bd6bc7be470f80cc4ec999ac30fa70dd385d92"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/archmages_tower/archmages_tower_library.json"
+hash = "037a3a19d1f849202047c198bc1a86da9e38cc284c3212224da426c80dde7714"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/archmages_tower/archmages_tower_treasure.json"
+hash = "f99a66d4c02c40432b21c0d724b062d944be41216ab053c2eb5cea2ff1ca92c1"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/dread_citadel/dread_citadel.json"
+hash = "f1bf59610e7cfa650829b4421021c73e49f2df249de52c2ec809f6b329e724c4"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/dread_citadel/dread_citadel_library.json"
+hash = "60e1945a1698ce26e126454b676a1bf7c1623775f4a87fc936c888b3da86d318"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/dread_citadel/dread_citadel_throne.json"
+hash = "d17a933138885459d972f8c9b311fc3ddb608ae6573c5295eb0a5b33a5de8e67"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/enchantingtower/enchantingtower_basic_ars.json"
+hash = "a507bfef22c4688f35a1c19ee66610f905939be9de9786718cb684f89b7f3919"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/enchantingtower/enchantingtower_top_ars.json"
+hash = "0b45aa4d29cbb41a9ed7acc43231f015a13be1e101f2d418f08137dd0c050c3d"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/haunted_manor/if_haunted_manor.json"
+hash = "97519bb5280752cba9e3b4f67d73297c58a0b1e09fff4cfa6f0a351d69d1041e"
+
+[[files]]
+file = "kubejs/data/idas/loot_table/chests/labyrinth/if_labyrinth_tomb.json"
+hash = "209081dfc8c08e0a6f026ca972c334caf25cf5b52bb83642fd58f0fb8e503b73"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_table/chests/citadel/citadel_bookshelf.json"
+hash = "bab375a18275c1054d0a6ec9b2658a082b9f1aef5ed0308fba23b7284488d5e1"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_table/chests/mountain_tower/mountain_tower.json"
+hash = "55f8dc373419d4f7d8c78b27207798ed3fe5f3f4765ad6b21526c59202d8bc65"
+
+[[files]]
 file = "kubejs/data/minecraft/capabilities/weapons/wooden_sword.json"
 hash = "ad6e47a94e371045173c28b936632fea3ab13016c6c5349cafa1be8629e55ac8"
 
@@ -156,6 +300,18 @@ hash = "5f9d6280dfca32334d21c2d95343080f82ead923bb0cd4ac46f30ac1d498fcb0"
 [[files]]
 file = "kubejs/data/minecraft/enchantment/sharpness.json"
 hash = "2c81568649500965445f6ecd429d372113d0c3678b3b595e3ec9c248b3ebc6ec"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/chests/shipwreck_map.json"
+hash = "c87e4d0479acf16eb6463110d5019a01793e58b6577aa514c951d857621adc46"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/chests/underwater_ruin_big.json"
+hash = "849cdd7d481c64ff9926ca190b2a2072e969791534a85e4db61242be4a09b725"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/chests/underwater_ruin_small.json"
+hash = "f5a5196dd46387e40451eec3d200e49b1ee81553e49daf1439078cbd87e5f73c"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/enchantment/curse.json"
@@ -176,6 +332,14 @@ hash = "8a5961deb504e26e9a8dc6230f3ffde5f605bab80ce34211b20a59e6dfb85978"
 [[files]]
 file = "kubejs/data/minecraft/tags/item/creeper_drop_music_discs.json"
 hash = "86fee54dbc2068dcbee5799368f86ec9c8965718f3f5b2b9f23f741397c12e73"
+
+[[files]]
+file = "kubejs/data/quark/loot_table/entities/stoneling.json"
+hash = "faa9fd1a64c9dd61261829266ee5ffb3d0a76abba1be15adfc52fc77b0e45a59"
+
+[[files]]
+file = "kubejs/data/quark/loot_table/entities/wraith.json"
+hash = "76b5ebf6f34093ddaf7f60859f48df4be8de88091c3bfce8454cf34cda618485"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/adamantite_great_sword.json"
@@ -894,6 +1058,18 @@ file = "kubejs/data/tensura/capabilities/weapons/wooden_tachi.json"
 hash = "c5b59d0c73eec98809a921cb3272d1106ec60090b586166468e6a22545255aca"
 
 [[files]]
+file = "kubejs/data/tensura/loot_table/archaeology/hell_ruins.json"
+hash = "c26a6a6bdead9e48dd495b80006e77c96dde30737636c49651f1360b521ef3d8"
+
+[[files]]
+file = "kubejs/data/tensura/loot_table/chests/hell_ruins.json"
+hash = "237cdfbc4c2e9d9ff0d5ad4f43cab4320938fc9ad87b2f527bbb3ab599f49198"
+
+[[files]]
+file = "kubejs/data/tensura/loot_table/chests/lizardman_tower.json"
+hash = "a59e197a0625aed5fc57f0d88ca94ce6e65b657dbeebaf9723b3fec879925020"
+
+[[files]]
 file = "kubejs/licenses/tensura-epic-fight-compatibility.txt"
 hash = "8b43dd2ba3cb1d2435b44df067c7dc1580c569063d53fd64bdf2a8591a8131df"
 
@@ -908,6 +1084,14 @@ hash = "46d6c76c86eb0c72903d5c19da8a833bd418ab2debd952791f579dd7721d5a11"
 [[files]]
 file = "kubejs/server_scripts/lb/s04_vanilla_enchanting.js"
 hash = "d492e941132c9a2e23c4adbe6f3cc7015ec1cccf11c7f3120374705cb5f4a3bb"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s05_no_locators.js"
+hash = "691282abd933e964bfbfb7437e7778c29b26f717adf01511355c59322371627a"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s05_world_spawn.js"
+hash = "e638d84297b0bea40868c379b754e2ba467a745bf135771b0fb69b0378423ebc"
 
 [[files]]
 file = "kubejs/startup_scripts/lb/s04_final_evolutions.js"
@@ -944,6 +1128,11 @@ hash = "5d1e96a3c703b07545c6eeab492ba75a79964a7cbb117492645aad4d873c1cd9"
 metafile = true
 
 [[files]]
+file = "mods/apollib.pw.toml"
+hash = "3a079679da794ed5abe3f071772307748b8ef65e9ecda1edca3b67632d1ce8cf"
+metafile = true
+
+[[files]]
 file = "mods/apotheosis.pw.toml"
 hash = "e154d7fb16dc7eb6ace7b88b3896955bb66f58c2daafe93c7ae3327ee418a509"
 metafile = true
@@ -971,6 +1160,11 @@ metafile = true
 [[files]]
 file = "mods/better-advanced-tooltips.pw.toml"
 hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
+metafile = true
+
+[[files]]
+file = "mods/biomes-o-plenty.pw.toml"
+hash = "a4931e5abbec081a08ab3a1d69b2d470596b6361d707a7756f6ad34c0f21f81e"
 metafile = true
 
 [[files]]
@@ -1154,6 +1348,11 @@ hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
 metafile = true
 
 [[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "e53646f88aeb6bd54c38db50da972abdac91e83c145a8f974107b0ca103b15bc"
+metafile = true
+
+[[files]]
 file = "mods/gravestone-mod.pw.toml"
 hash = "d18f1ea4c6c1c2f99f18a8725d11e14c93abd29988df24c967794fc52e9c969c"
 metafile = true
@@ -1216,6 +1415,11 @@ metafile = true
 [[files]]
 file = "mods/lionfish-api.pw.toml"
 hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
 metafile = true
 
 [[files]]
@@ -1379,6 +1583,11 @@ hash = "13848a9eb3c5fd091b52f78cfae4ace2c3cd0cb32a76d6f61c12435f47d82ed1"
 metafile = true
 
 [[files]]
+file = "mods/tectonic.pw.toml"
+hash = "dd46fad79cf33a00123be0a74c73581da72cd98503ef23822a624a08f4b10ff2"
+metafile = true
+
+[[files]]
 file = "mods/tensura-compat-open-parties-and-claims.pw.toml"
 hash = "6f7808646ad243a7ea8ae17073074931c130ee16fdf3cf831dde9fb682dc3767"
 metafile = true
@@ -1396,6 +1605,11 @@ metafile = true
 [[files]]
 file = "mods/terrablender.pw.toml"
 hash = "15962183bec2468058c70e87aa32e902a08489b0f86741088cdc9aa958ba4931"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "81c5c05f9ed4c07b9f027ff6c421939bb04e476075091f135d34aaa05af1f950"
 metafile = true
 
 [[files]]

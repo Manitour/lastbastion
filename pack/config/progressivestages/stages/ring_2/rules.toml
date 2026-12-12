@@ -1,0 +1,6 @@
+[dimensions]
+locked = [
+	"id:minecraft:the_nether",
+	"id:twilightforest:twilight_forest",
+	"id:undergarden:undergarden",
+]

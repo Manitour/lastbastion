@@ -20,6 +20,7 @@ Checked against the Modrinth API (loader neoforge, game version 1.21.1). S01 row
 - Removed: 9 pack entries (Removed section).
 - CurseForge only: 6 (ftb-library-forge, ftb-teams-forge, ftb-quests-forge, the-twilight-forest, epic-fight-x-punchy-neo, epic-fight-auto-combat).
 - S03b: 7 rows, in the pack (3 both sides, 4 client only). Dev only: WorldEdit.
+- S05 (2026-12-12): 6 rows, both sides: Tectonic, Terralith, Biomes O' Plenty, Lithostitched, Apollib, GlitchCore (back as a library).
 - No mod without a usable 1.21.1 NeoForge build. Fresh Animations is a resource pack (no loader), Tensura Epic Fight Compatibility is a datapack, Auto Combat is CF only.
 
 ## Removed 2026-12-12
@@ -145,6 +146,9 @@ Fabric-origin mods run on NeoForge through Sinytra Connector (jars carry `neofor
 | name | slug | version id | side | source | notes |
 |---|---|---|---|---|---|
 | Chunky | chunky | LuFhm4eU (1.4.23) | opt/opt | Modrinth | |
+| Tectonic | tectonic | n4iyW7aB (3.0.28-neoforge-21.1) | both | Modrinth | S05, terrain shape; values in `config/tectonic.json`; needs Apollib, works with Lithostitched |
+| Terralith | terralith | IY93YaEe (2.6.2) | both | Modrinth | S05, about 95 biomes; needs Lithostitched |
+| Biomes O' Plenty | biomes-o-plenty | BtZKRp69 (21.1.0.14) | both | Modrinth | S05, beta; needs TerraBlender, GlitchCore |
 
 ## Castle and side activities
 | name | slug | version id | side | source | notes |
@@ -180,6 +184,9 @@ Fabric-origin mods run on NeoForge through Sinytra Connector (jars carry `neofor
 | Better Advanced Tooltips | better-advanced-tooltips | uPFbnD32 (2101.1.0-build.5) | any | Modrinth | KubeJS |
 | ManaScore | manascore | yhLQMaxS (4.0.0.2) | req/req | Modrinth | Tensura: Ascension |
 | owo-lib | owo-lib | wbdHEItB (0.12.15.6-beta.1+1.21) | req/req | Modrinth | Aether (beta) |
+| Lithostitched | lithostitched | cZu4cHY3 (1.8.1-neoforge-21.1) | both | Modrinth | Terralith, Tectonic |
+| Apollib | apollib | zMAIdVwq (1.2.0-neoforge-21.1) | both | Modrinth | Tectonic (>= 1.1.6) |
+| GlitchCore | glitchcore | S2TfWrZR (2.1.0.2) | both | Modrinth | Biomes O' Plenty (beta) |
 | Lionfish API | lionfish-api | fTRMVgyZ (3.1) | req/req | Modrinth | Cataclysm |
 | Curios API | curios | 8lywiRts (9.6.1+1.21.1) | req/req | Modrinth | Cataclysm |
 | Cerbon's API | cerbons-api | 5wbxkBQ1 (1.3.0) | req/req | Modrinth | BOMD |

@@ -1,0 +1,7 @@
+# S05: no Pathfinder's Quill (it points to a biome), neither from traders nor from stonelings.
+[tools]
+	"Pathfinder Maps" = false
+
+[mobs]
+	[mobs.stonelings]
+		"Weald Pathfinder Maps" = false

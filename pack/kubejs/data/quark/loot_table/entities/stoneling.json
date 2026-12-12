@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "quark:diamond_heart"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "quark:entities/stoneling"
+}

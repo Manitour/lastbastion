@@ -1,0 +1,280 @@
+# S05 structure table: the ring where each structure starts to appear. It may also appear further out.
+# After a change: powershell -NoProfile -ExecutionPolicy Bypass -File tools/structure-rings.ps1
+# New mod: the same command with -Check lists structures that are not in this table yet.
+# A structure that is missing here starts at ring 1 (560 blocks), so nothing can ever land on the castle.
+#
+# Line: <place> <structure id>  # comment.  <namespace>:* sets the default of a whole mod.
+# Places: square distance from 0,0 in blocks. Rings start 130 blocks late, because a structure can reach that far back.
+place R1 560     # overworld ring 1. 400 + 160, so nothing reaches into the 400 block castle zone
+place R2 3130    # overworld ring 2
+place R3 6130    # overworld ring 3
+place R4 9130    # overworld ring 4, behind the Chapter 1 border
+place N1 70      # Nether basics
+place N2 505     # Nether ring 2: 3,000 / 8 + 130
+place N3 880     # Nether ring 3: 6,000 / 8 + 130
+place N4 1255    # Nether ring 4: 9,000 / 8 + 130
+place ANY 0      # no limit: the structure only exists in a dimension that is locked as a whole
+place OFF off    # never generates
+
+# --- Other dimensions: opened or closed by their stage, not by distance ---
+ANY twilightforest:*
+ANY aether:*
+ANY undergarden:*
+ANY tensura:hell/red_sand_ruin
+ANY tensura:hell/sand_ruin
+ANY minecraft:end_city
+ANY dungeons_arise:aviary
+ANY cataclysm:ruined_citadel                      # boss Ender Guardian
+ANY bosses_of_mass_destruction:obsidilith_arena   # boss Obsidilith
+
+# --- Switched off ---
+OFF supplementaries:road_sign          # points to the nearest village
+OFF idas:ars_nouveau/archmages_tower   # needs Ars Nouveau (blocks, boss)
+OFF idas:iceandfire/dread_citadel      # needs Ice and Fire
+OFF idas:iceandfire/sirens_cove        # needs Ice and Fire
+
+# --- Vanilla ---
+R1 minecraft:village_plains
+R1 minecraft:village_desert
+R1 minecraft:village_savanna
+R1 minecraft:village_snowy
+R1 minecraft:village_taiga
+R1 minecraft:buried_treasure
+R1 minecraft:desert_pyramid
+R1 minecraft:igloo
+R1 minecraft:jungle_pyramid
+R1 minecraft:mineshaft
+R1 minecraft:mineshaft_mesa
+R1 minecraft:ocean_ruin_cold
+R1 minecraft:ocean_ruin_warm
+R1 minecraft:pillager_outpost
+R1 minecraft:ruined_portal
+R1 minecraft:ruined_portal_desert
+R1 minecraft:ruined_portal_jungle
+R1 minecraft:ruined_portal_mountain
+R1 minecraft:ruined_portal_ocean
+R1 minecraft:ruined_portal_swamp
+R1 minecraft:shipwreck
+R1 minecraft:shipwreck_beached
+R1 minecraft:swamp_hut
+R1 minecraft:trail_ruins
+R1 minecraft:trial_chambers
+R2 minecraft:mansion
+R2 minecraft:monument          # Elder Guardians
+R2 minecraft:stronghold
+R3 minecraft:ancient_city      # Warden
+N1 minecraft:fortress
+N1 minecraft:bastion_remnant
+N1 minecraft:nether_fossil
+N1 minecraft:ruined_portal_nether
+
+# --- When Dungeons Arise ---
+R1 dungeons_arise:abandoned_temple
+R1 dungeons_arise:bandit_village
+R1 dungeons_arise:bathhouse
+R1 dungeons_arise:ceryneian_hind
+R1 dungeons_arise:fishing_hut
+R1 dungeons_arise:giant_mushroom
+R1 dungeons_arise:greenwood_pub
+R1 dungeons_arise:illager_campsite
+R1 dungeons_arise:illager_windmill
+R1 dungeons_arise:jungle_tree_house
+R1 dungeons_arise:lighthouse
+R1 dungeons_arise:merchant_campsite
+R1 dungeons_arise:monastery
+R1 dungeons_arise:mushroom_mines
+R1 dungeons_arise:small_blimp
+R1 dungeons_arise:wishing_well
+R2 dungeons_arise:bandit_towers
+R2 dungeons_arise:coliseum
+R2 dungeons_arise:illager_corsair
+R2 dungeons_arise:illager_fort
+R2 dungeons_arise:illager_galley
+R2 dungeons_arise:infested_temple
+R2 dungeons_arise:mining_complex
+R2 dungeons_arise:mining_system
+R2 dungeons_arise:mushroom_house
+R2 dungeons_arise:mushroom_village
+R2 dungeons_arise:scorched_mines
+R2 dungeons_arise:thornborn_towers
+R2 dungeons_arise:typhon
+R2 dungeons_arise:undead_pirate_ship
+R3 dungeons_arise:foundry
+R3 dungeons_arise:heavenly_challenger
+R3 dungeons_arise:heavenly_conqueror
+R3 dungeons_arise:heavenly_rider
+R3 dungeons_arise:keep_kayra
+R3 dungeons_arise:kisegi_sanctuary
+R3 dungeons_arise:mechanical_nest
+R3 dungeons_arise:plague_asylum
+R3 dungeons_arise:shiraz_palace
+
+# --- IDAS ---
+R1 idas:abandoned_lighthouse
+R1 idas:abandoned_vineyard
+R1 idas:abandonedhouse
+R1 idas:ancient_statue/ancient_statue_desert
+R1 idas:ancient_statue/ancient_statue_jungle
+R1 idas:ancient_statue/ancient_statue_plains
+R1 idas:animal_den/forest_den
+R1 idas:animal_den/polar_bear_den
+R1 idas:apothecary_abode
+R1 idas:bazaar
+R1 idas:bearclaw_inn
+R1 idas:beekeepers_house
+R1 idas:botanist
+R1 idas:brickhouse
+R1 idas:cottage
+R1 idas:desert_camp/desert_camp
+R1 idas:desert_camp/desert_camp_bygwindswept
+R1 idas:desert_camp/desert_camp_orange
+R1 idas:desert_camp/desert_camp_red
+R1 idas:desert_market/desert_market
+R1 idas:desert_market/desert_market_orange
+R1 idas:desert_market/desert_market_red
+R1 idas:desert_ruins
+R1 idas:dig_site/dig_site
+R1 idas:dig_site/dig_site_desert
+R1 idas:enchantingtower
+R1 idas:farmhouse
+R1 idas:fishermans_lodge
+R1 idas:frozen_crypt
+R1 idas:hermits_hollow
+R1 idas:hunters_cabin
+R1 idas:lumber_camp/lumber_camp_acacia
+R1 idas:lumber_camp/lumber_camp_birch
+R1 idas:lumber_camp/lumber_camp_bopmahogany
+R1 idas:lumber_camp/lumber_camp_bopredwood
+R1 idas:lumber_camp/lumber_camp_bygmahogany
+R1 idas:lumber_camp/lumber_camp_bygredwood
+R1 idas:lumber_camp/lumber_camp_dark_oak
+R1 idas:lumber_camp/lumber_camp_jungle
+R1 idas:lumber_camp/lumber_camp_oak
+R1 idas:lumber_camp/lumber_camp_spruce
+R1 idas:mason_house
+R1 idas:pillager_camp
+R1 idas:pumpkin_cafe
+R1 idas:redhorn_guild
+R1 idas:ruined_church
+R1 idas:ruined_fort
+R1 idas:ruined_well
+R1 idas:snifferhenge
+R1 idas:sunken_ship/sunken_ship
+R1 idas:sunken_ship/sunken_ship_coral
+R1 idas:sunken_ship/sunken_ship_ruins
+R1 idas:the_log
+R1 idas:train_ruins
+R1 idas:treetop_tavern
+R1 idas:tudor_pub
+R1 idas:underground_camp/underground_camp
+R1 idas:underground_camp/underground_camp_deep
+R1 idas:wacky_wares
+R1 idas:washing_camp
+R1 idas:windswept_shrine
+R1 idas:winter_wagon
+R1 idas:witches_treestump
+R1 idas:wizard_tower
+R2 idas:ancient_mines
+R2 idas:ancient_portal/ancient_portal
+R2 idas:castle
+R2 idas:desert_pyramid
+R2 idas:haunted_manor
+R2 idas:tinkers_citadel
+R2 idas:tinkers_workshop
+R2 idas:tree_of_wisdom
+R3 idas:collectors_museum
+R3 idas:labyrinth
+R3 idas:nexus
+R3 idas:pillager_fortress
+R3 idas:ruins_of_the_deep
+N1 idas:animal_den/foxhound_den
+N1 idas:nether_pump_camp
+N2 idas:ancient_portal/nether_ancient_portal
+N3 idas:necromancers_spire
+
+# --- Tensura and its add-ons ---
+R1 tensura:ancient_forest/mushroom
+R1 tensura:ancient_forest/rock
+R1 tensura:ancient_forest/tree
+R1 tensura:labyrinth/labyrinth_tree        # entrance of the Labyrinth
+R1 tensura:ruin/warp/cold_warp_pad
+R1 tensura:ruin/warp/desert_warp_pad
+R1 tensura:ruin/warp/mesa_warp_pad
+R1 tensura:ruin/warp/plains_warp_pad
+R1 tensura:ruin/warp/swamp_warp_pad
+R1 tensura:ruin/wizard_tower/buried
+R1 tensura:ruin/wizard_tower/burnt
+R1 tensura:ruin/wizard_tower/frozen
+R1 tensura:ruin/wizard_tower/rotted
+R1 tensura:ruin/wizard_tower/ruined
+R1 tensura:villages/dwarf_village
+R1 tensura:villages/goblin_village/acacia
+R1 tensura:villages/goblin_village/birch
+R1 tensura:villages/goblin_village/jungle
+R1 tensura:villages/goblin_village/oak
+R1 tensura:villages/goblin_village/palm
+R1 tensura:villages/goblin_village/spruce
+R1 tensura:villages/lizardmen_village/tower_short
+R1 tensura:villages/lizardmen_village/tower_tall
+R1 tensura:villages/lizardmen_village/underground
+R1 tensura:villages/lizardmen_village/water
+R2 tensura:nests/black_spider              # 81 Black Spiders
+R2 tensura:nests/giant_ant                 # 53 Giant Ants
+R2 tensura:villages/orc_village            # contains an Orc Lord, the story boss of ring 1
+R4 tensura:charybdis_cave/desert           # boss Charybdis
+R4 tensura:charybdis_cave/ice
+R4 tensura:charybdis_cave/mesa
+R4 tensura:charybdis_cave/plains
+R4 tensura:hell/hell_gate                  # portal to Hell, which is locked
+R4 ascension:halo_tower                    # altar for the boss Halo Vessel
+R4 mysticism:elemental_realm/dark_portal_big   # portals to the Elemental Realm, which is locked
+R4 mysticism:elemental_realm/earth_portal
+R4 mysticism:elemental_realm/wind_portal
+
+# --- Iron's Spells ---
+R1 irons_spellbooks:mangrove_hut           # Apothecarist
+R1 irons_spellbooks:mountain_tower         # Cryomancer
+R1 irons_spellbooks:pyromancer_tower       # Pyromancer
+R2 irons_spellbooks:catacombs              # boss Dead King
+R2 irons_spellbooks:evoker_fort            # Archevoker
+R2 irons_spellbooks:impaled_icebreaker
+R3 irons_spellbooks:ice_spider_den         # Ice Spider
+N2 irons_spellbooks:ancient_battleground
+N4 irons_spellbooks:citadel                # Nether boss
+
+# --- Mowzie's Mobs ---
+R2 mowziesmobs:monastery                   # boss Sculptor
+R2 mowziesmobs:umvuthana_grove             # boss Umvuthi
+R2 mowziesmobs:wrought_chamber             # boss Ferrous Wroughtnaut
+R3 mowziesmobs:frostmaw_spawn              # boss Frostmaw
+
+# --- Boss mods: Chapter 2 and later ---
+R4 cataclysm:abandoned_spire               # mini boss Aptrgangr
+R4 cataclysm:abandoned_temple
+R4 cataclysm:abandoned_village
+R4 cataclysm:acropolis                     # boss Scylla
+R4 cataclysm:amethyst_nest                 # mini boss Amethyst Crab
+R4 cataclysm:ancient_factory               # boss Harbinger
+R4 cataclysm:cursed_pyramid                # boss Ancient Remnant
+R4 cataclysm:desert_occupied_village
+R4 cataclysm:desert_site
+R4 cataclysm:desert_temple                 # mini boss Kobolediator
+R4 cataclysm:frosted_prison                # boss Maledictus
+R4 cataclysm:sunken_city                   # boss Leviathan
+N4 cataclysm:burning_arena                 # boss Ignis
+N4 cataclysm:soul_black_smith              # boss Netherite Monstrosity
+R4 bosses_of_mass_destruction:lich_tower   # boss Night Lich
+R4 bosses_of_mass_destruction:void_blossom # boss Void Blossom
+N4 bosses_of_mass_destruction:gauntlet_arena   # boss Nether Gauntlet
+R4 block_factorys_bosses:dragon_tower      # boss Infernal Dragon
+R4 block_factorys_bosses:kraken_ship       # boss Kraken
+R4 block_factorys_bosses:sandworm_nest     # boss Sandworm
+R4 block_factorys_bosses:yeti_hideout      # boss Yeti
+N4 block_factorys_bosses:underworld_arena  # boss Underworld Knight
+
+# --- Others ---
+R1 apotheosis:tower_leaf
+R1 apotheosis:tower_main
+R1 apotheosis:tower_sand
+R1 apotheosis:tower_spruce
+R2 supplementaries:galleon
