@@ -1,0 +1,3 @@
+# S04: Tensura's list plus Mysticism's boss (mysticism/general.toml has refresh = false).
+[ResetScroll]
+	bossesCounter = ["tensura:orc_disaster", "tensura:ifrit", "tensura:charybdis", "tensura:elemental_colossus", "tensura:hinata_sakaguchi", "tensura:gazel_dwargo", "mysticism:memoires"]

@@ -1,0 +1,12 @@
+# S04: every player gets his own loot (Lootr's default). Chests never decay and never turn back into normal chests.
+[decay]
+	decay_all = false
+	start_decay_while_ticking = false
+
+[refresh]
+	#A chest refills for everybody 7 days after it was first opened: 7 * 24 * 60 * 60 * 20 ticks. Counts while the server runs.
+	refresh_value = 12096000
+	refresh_all = true
+	#false: only opened chests get a timer, not every chest in a loaded chunk.
+	start_refresh_while_ticking = false
+	perform_refresh_while_ticking = true

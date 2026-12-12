@@ -1,0 +1,11 @@
+# S04: Frog, Gazer and Monkey can't be picked, rolled or reincarnated into. Their evolutions are only reachable from these.
+[Races]
+	[Races.Frog]
+		[Races.Frog.frog]
+			enabled = false
+	[Races.Gazer]
+		[Races.Gazer.gazer]
+			enabled = false
+	[Races.Wukong]
+		[Races.Wukong.monkey]
+			enabled = false

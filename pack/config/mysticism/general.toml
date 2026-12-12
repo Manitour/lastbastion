@@ -1,0 +1,4 @@
+# S04: false stops Mysticism from adding all its races and skills to Tensura's configs on the first start.
+# Its skills are shipped in tensura/reincarnation_config.toml, ability/skill/unique_config.toml and entity/player_config.toml.
+[General]
+	refresh = false

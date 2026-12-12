@@ -1,3 +1,11 @@
 # S02b: FTB Teams is the party system for claims. Missing keys are filled with the mod's defaults on first start.
+# S04: the team (technically its owner) owns the land. Officers and the owner can claim for the team.
 [serverConfig]
 	primaryPartySystem = "ftb_teams"
+
+	[serverConfig.claims]
+		partyOwnedClaims = true
+
+		[serverConfig.claims.protection]
+			#GraveStone already lets only the owner and admins break a grave, so he can get it back from somebody else's land too.
+			forcedBlockProtectionExceptionList = ["minecraft:crafting_table", "break$gravestone:gravestone"]

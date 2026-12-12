@@ -1,0 +1,4 @@
+# S04: no EP bonus in the Hyperbolic Chamber, in case somebody still gets in.
+[Dimensions]
+	[Dimensions.HyperbolicChamber]
+		epMultiplier = 1.0

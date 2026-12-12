@@ -1,0 +1,4 @@
+# S04: Hyperbolic Passage is the only way into the Hyperbolic Chamber. false also blocks its auto-unlock.
+[Skills]
+	[Skills.hyperbolic_passage]
+		enabled = false

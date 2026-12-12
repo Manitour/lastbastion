@@ -1,0 +1,9 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "conditions": [],
+  "type": "apothic_enchanting:warden_tendril"
+}

@@ -10,12 +10,64 @@ file = "config/antique_transport.toml"
 hash = "3f892f77f8a09896a32cadac28970005819b480ab860e3f16c41906cd70df74a"
 
 [[files]]
+file = "config/apotheosis/apotheosis.cfg"
+hash = "f6ee370e240eb8e3976500baa54aabb59f4ef695ab31a54677e6d71d1939b29b"
+
+[[files]]
+file = "config/apotheosis/enchantments.cfg"
+hash = "a87b4c62871ecb7be3e2f6e21cf29d7c6a1e1cd6f678dee78321e08d78bb718d"
+
+[[files]]
+file = "config/apothic_spawners.cfg"
+hash = "647033b346dd2b027878941f0bdeac99d083d17efbfb2e72891696a56d287ddd"
+
+[[files]]
+file = "config/gravestone-server.toml"
+hash = "dc735fb3c3dd772afe362ee176714752d9eaa9f762f73eb08de82e2cdca31b31"
+
+[[files]]
+file = "config/lootr-common.toml"
+hash = "bece69ab8e056295f680f873d50a777a628ddd786639b54eefb816fd9f598c94"
+
+[[files]]
+file = "config/mysticism/general.toml"
+hash = "9fb706e2885a815fe29e2fdbf3edc42f6559ca54ee9d2f0be0341b24aaa8feb7"
+
+[[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "0f41a136b6f44bcd787dec53921157dc0322d6a7b63bed728b0d36f0e76ac1c8"
+hash = "8fc302871413a760885a063bc8cc10ec20801cb3ec833432c1ff2b8737e63c44"
+
+[[files]]
+file = "config/progressivestages/stages/late_ring/stage.toml"
+hash = "a7e8e47d3165794d1e5451c3499cf719b634c960485283f05de4e28a9b694433"
 
 [[files]]
 file = "config/surveyor.toml"
 hash = "504f7976a9447ed52b816e90206b019684832d71ee056be0e6601e7fdf88d709"
+
+[[files]]
+file = "config/tensura/ability/skill/unique_config.toml"
+hash = "b7b46d74774eda60a95528bcb830fdeb0ace075c4dd80c99e4e909a09b033fe9"
+
+[[files]]
+file = "config/tensura/ascension-common.toml"
+hash = "51c7e765dcf271cbb580cf01c5b32ccf005b9ec5cf95db06bceec81fa3493ecb"
+
+[[files]]
+file = "config/tensura/ascension-races.toml"
+hash = "5de94b50266a355bac773a6e05494754ec876df8c2daa720967083a4a6af0c7e"
+
+[[files]]
+file = "config/tensura/ascension-skills.toml"
+hash = "8ea34c3ee6346f19fdc012d9f5d6eea2af1a5c36e4490f06124e19372e21c2a3"
+
+[[files]]
+file = "config/tensura/entity/player_config.toml"
+hash = "2769e15821f5d0c3552fc8da7b42153ade391bf921ff326ab0a70d72af3effdc"
+
+[[files]]
+file = "config/tensura/reincarnation_config.toml"
+hash = "c6c4345315fd1371c2ba9e795afc1270dea426c38801fc014642fc59d27e38a4"
 
 [[files]]
 file = "kubejs/assets/antique_transport/lang/en_us.json"
@@ -62,12 +114,56 @@ file = "kubejs/assets/tensura/blockstates/labyrinth_lit_lamp_tr.json"
 hash = "f70cd21f57bd3a6a2772981cb013d447d0dc361fbea7fc68a733ff19a922c4ae"
 
 [[files]]
+file = "kubejs/client_scripts/lb/s04_hide_apothic.js"
+hash = "92b923cbc5f0ce1724083fb66832012c22a424e6f6a2ddb072d7f621b75f4169"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/melee/attribute/berserking.json"
+hash = "6022591aba10ce71abb8945b534a791b40f33f2bd1ec8598bb4d8acf7fcaa323"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/melee/attribute/vampiric.json"
+hash = "3b2d95bcc9fa352a3fe9a4bc547cfa8987faad1c893d7aa1e3c5a332ee719734"
+
+[[files]]
+file = "kubejs/data/apothic_enchanting/loot_modifiers/warden_tendril.json"
+hash = "641811cbb946b1c8e57855d1d1048e139b8df0a76460f203956e70a4e75c73a5"
+
+[[files]]
 file = "kubejs/data/dungeons_arise/advancement/find_small_prairie_house.json"
 hash = "c3085855be26cbb45d76168b2c93517d7452363139f6a41d4cf008300230acd9"
 
 [[files]]
 file = "kubejs/data/minecraft/capabilities/weapons/wooden_sword.json"
 hash = "ad6e47a94e371045173c28b936632fea3ab13016c6c5349cafa1be8629e55ac8"
+
+[[files]]
+file = "kubejs/data/minecraft/enchantment/protection.json"
+hash = "5f9d6280dfca32334d21c2d95343080f82ead923bb0cd4ac46f30ac1d498fcb0"
+
+[[files]]
+file = "kubejs/data/minecraft/enchantment/sharpness.json"
+hash = "2c81568649500965445f6ecd429d372113d0c3678b3b595e3ec9c248b3ebc6ec"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/enchantment/curse.json"
+hash = "cd1f8fd2b140b16637b3ea3a41005e7f2e7d5bcf2a6bb1f779615fd3dcfe8dd6"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/enchantment/exclusive_set/armor.json"
+hash = "1dc92412d85e88b18b05a2f30d035c82dc1d2c9a31f76d9c3f980dc105a55d11"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/enchantment/exclusive_set/damage.json"
+hash = "918b8cd9e093bc20fa359f3cd09b0763b410888c03bfed8bee086f2164e508d3"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/enchantment/non_treasure.json"
+hash = "8a5961deb504e26e9a8dc6230f3ffde5f605bab80ce34211b20a59e6dfb85978"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/item/creeper_drop_music_discs.json"
+hash = "86fee54dbc2068dcbee5799368f86ec9c8965718f3f5b2b9f23f741397c12e73"
 
 [[files]]
 file = "kubejs/data/tensura/capabilities/weapons/adamantite_great_sword.json"
@@ -790,6 +886,22 @@ file = "kubejs/licenses/tensura-epic-fight-compatibility.txt"
 hash = "8b43dd2ba3cb1d2435b44df067c7dc1580c569063d53fd64bdf2a8591a8131df"
 
 [[files]]
+file = "kubejs/server_scripts/lb/s04_apothic_recipes.js"
+hash = "8d3be85995f0f52b059b0a3037662f5ddbbf9539651eb3a0484392da88f0f8b7"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s04_starcatcher_rod.js"
+hash = "46d6c76c86eb0c72903d5c19da8a833bd418ab2debd952791f579dd7721d5a11"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s04_vanilla_enchanting.js"
+hash = "d492e941132c9a2e23c4adbe6f3cc7015ec1cccf11c7f3120374705cb5f4a3bb"
+
+[[files]]
+file = "kubejs/startup_scripts/lb/s04_final_evolutions.js"
+hash = "71c4f173e4f562c17f663086d7111f9fb098c307be57308ee891bb38369e68bb"
+
+[[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "223115b512f729b12c4605178f9c5d831ef9c697d168410b31a280442f440457"
 metafile = true
@@ -1311,7 +1423,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "b497c9b6ce9bd0dc143c0d8ebdbac5802120ab20cc4209a09616f7df74063a37"
+hash = "45e0b77898e5997919e854a7414be3810e88fe8de29e0e49722f229f9ce88b0c"
 preserve = true
 
 [[files]]

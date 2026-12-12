@@ -1,0 +1,5 @@
+# S04: only the owner and admins can break a grave. GraveStone has no expiry: a grave stays until it is broken.
+only_owners_can_break = true
+#Breaking the grave puts the items back into their slots.
+break_pickup = true
+spawn_ghost = false

@@ -1,0 +1,14 @@
+# S04: nobody has this stage at launch. It unlocks the final evolutions with infinite regeneration,
+# see kubejs/startup_scripts/lb/s04_final_evolutions.js. Admin command: /stage grant <player> lastbastion:late_ring
+# ProgressiveStages writes 50 example stages when this folder has no stage, so keep at least one here.
+[schema]
+version = 4
+
+[stage]
+id = "lastbastion:late_ring"
+display_name = "Late Ring"
+description = "The final evolutions."
+icon = "minecraft:nether_star"
+dependencies = []
+hidden = true
+scope = "team"
