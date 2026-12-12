@@ -18,6 +18,10 @@ file = "config/surveyor.toml"
 hash = "504f7976a9447ed52b816e90206b019684832d71ee056be0e6601e7fdf88d709"
 
 [[files]]
+file = "kubejs/assets/antique_transport/lang/en_us.json"
+hash = "81c33c34b1e93b77ed33be143e90dca6cb36677aef61018e4a8c355f66e18511"
+
+[[files]]
 file = "kubejs/assets/tensura/blockstates/labyrinth_lamp.json"
 hash = "68bc269509cb4a2c2d1b7f794a6fbd7df23b77998e038407a8ade4aca3e702d6"
 
