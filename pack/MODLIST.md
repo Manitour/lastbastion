@@ -12,14 +12,14 @@ Checked against the Modrinth API (loader neoforge, game version 1.21.1). S01 row
 7. **Tensura Compat: Open Parties and Claims 2.0.0.0 (2026-04-01)** declares Tensura Reincarnated only as an unversioned dependency; our Tensura 2.0.1.5 (2026-11-06) is newer. No version conflict is declared, a real match is UNVERIFIED until the server boots and a claim blocks a skill.
 8. **Rendering stack needs an in-game test:** Distant Horizons 3.4.1 with Iris 1.8.14-beta.1 (DH works only with shaders built for DH), EMF/ETF with Sodium 0.8.15, Fresh Animations, 3D Skin Layers and Not Enough Animations with Epic Fight battle mode. No hard conflict is declared by any mod; runtime behaviour is UNVERIFIED.
 9. **Tensura Epic Fight datapack: decided (2026-12-12).** MIT, so its weapon files (179 of 185) are in `kubejs/data/tensura/capabilities/weapons/`, licence text in `kubejs/licenses/`. The server boot shows that Epic Fight reads them; S03 removed 6 files for items Tensura 2.0.1.5 does not have and renamed 3 spider bow files to the real item ids.
-10. **S03b only:** Sinytra Connector plus four Fabric-origin mods run through a translation layer (beta). Connector's own compatibility lists (connector.sinytra.org) show nothing for these mods, so Sodium, Iris, Epic Fight, Create and KubeJS compatibility with beta.17 is UNVERIFIED (no incompatibility declared in Connector's mods.toml). Decide at S03b.
+10. **Atlas (S03b, in pack):** Sinytra Connector (beta) runs Surveyor, Antique Atlas 4 and Antique Transport. The dedicated server boots without new errors; the client with Sodium, Iris and Epic Fight is UNVERIFIED until the play test. Open: keep Antique Transport (its tracks and trains ignore exploration) or remove it; a free key for the atlas.
 
 ## Counts (S02b)
 - Table rows in the pack (excluding S03b, dev only and the not-added FTB XMod Compat row): 99, of which 1 resource pack (Fresh Animations) and 1 datapack (Tensura Epic Fight Compatibility).
 - Added by S02b: 22 lines (5 Epic Fight add-ons incl. datapack, 3 player/camera, 8 atmosphere incl. ETF, 1 resource pack, 2 sound, 2 claims, Starcatcher) plus 6 libraries (Fzzy Config, Kotlin for Forge, CreativeCore, libtooltips, wd's Selling Bin, Fancy Tab Sections). ETF is counted under atmosphere as an EMF requirement.
 - Removed: 9 pack entries (Removed section).
 - CurseForge only: 6 (ftb-library-forge, ftb-teams-forge, ftb-quests-forge, the-twilight-forest, epic-fight-x-punchy-neo, epic-fight-auto-combat).
-- S03b: 6 mods plus McQoy (7 rows). Dev only: WorldEdit.
+- S03b: 7 rows, in the pack (3 both sides, 4 client only). Dev only: WorldEdit.
 - No mod without a usable 1.21.1 NeoForge build. Fresh Animations is a resource pack (no loader), Tensura Epic Fight Compatibility is a datapack, Auto Combat is CF only.
 
 ## Removed 2026-12-12
@@ -96,6 +96,18 @@ Epic Fight 21.17.3.1 is the newest Modrinth build and satisfies every add-on; no
 |---|---|---|---|---|---|
 | Open Parties and Claims | open-parties-and-claims | ZekDWLzZ (neoforge-1.21.1-0.34.1) | opt/req | Modrinth | LGPL-3.0; beta; mods.toml: NeoForge [21.0.0-beta,21.2), MC [1.21,1.21.1]; no required deps; optional Create. FTB Teams support is built in (classes `FTBTeams`, `PlayerFTBPartySystem`). Config: `pack/config/openpartiesandclaims-server.toml`, `[serverConfig]` `primaryPartySystem = "ftb_teams"` (the mod default is `argonauts_guilds`; checked by server boot). `partyOwnedClaims` (in `[serverConfig.claims]`) stays at the default false. FTB Chunks removed, so no claim system clash |
 | Tensura Compat: Open Parties and Claims | tensura-compat-open-parties-and-claims | TmdF77lO (2.0.0.0) | req/req | Modrinth | ARR; needs Tensura Reincarnated, OPAC, Architectury >=13.0.8; see decision 7; also published for Fabric (ignore) |
+
+## Atlas (added S03b)
+Fabric-origin mods run on NeoForge through Sinytra Connector (jars carry `neoforge.mods.toml` requiring `connector`). All versions are Modrinth, 1.21.1. Side = the `side` in the .pw.toml.
+| name | slug | version id | side | source | notes |
+|---|---|---|---|---|---|
+| Sinytra Connector | connector | IITF0PRC (2.0.0-beta.17+1.21.1) | both | Modrinth | MIT; BETA; needs Forgified Fabric API. Connector Extras is not added |
+| Forgified Fabric API | forgified-fabric-api | C4eskNuR (0.116.15+2.3.6+1.21.1) | both | Modrinth | Apache-2.0; ships only `c:` tags, no vanilla loot, recipes or biome changes |
+| Surveyor Map Framework | surveyor | egJBsDTn (1.2.4+1.21) | both | Modrinth | LGPL-3.0+; map data and sync; `config/surveyor.toml` holds the "only explored land" rules (server side decides what is sent) |
+| Antique Atlas 4 | antique-atlas-4 | 2sDsTAId (3.1.2+1.21) | client | Modrinth | LGPL-3.0+; needs Connector, FFAPI, Surveyor >=1.1.2; opens with M, the same key as Simple Voice Chat "mute microphone" |
+| Antique Claims | antique-claims | iadFfoL8 (1.0.0) | client | Modrinth | ARR, modpack use allowed with credit; NeoForge native; shows claims of other players only on explored land |
+| Antique Transport | antique-transport | 6D3Mb6FK (1.3.0) | client | Modrinth | LGPL-3.0+; its server part only syncs Sable ships (not in pack). Draws all tracks, trains and stations of the server, also unexplored: off in `config/antique_transport.toml`, but a player can turn it on |
+| McQoy (library) | mcqoy | nfqfeKsL (0.4.1+neo-1.21) | client | Modrinth | EUPL-1.2; NeoForge native; config screens for Surveyor and Atlas. Crashes a dedicated server (loads `Screen`). Names YACL 3.7.0 on Modrinth, no range in the jar; all YACL classes and methods it uses exist in 3.8.2 |
 
 ## RPG
 | name | slug | version id | side | source | notes |
@@ -190,18 +202,6 @@ Epic Fight 21.17.3.1 is the newest Modrinth build and satisfies every add-on; no
 | name | slug | version id | side | source | notes |
 |---|---|---|---|---|---|
 | WorldEdit | worldedit | WTAFvuRx (7.3.8, 2024-10-21) | unknown/unknown | Modrinth | GPL-3.0; newest build for NeoForge 1.21.1 (7.3.9+ and 7.4.x target 1.21.11 / 26.x); jar covers Fabric+NeoForge; local server only, `tools/sync-server.ps1` must not delete it; no required deps |
-
-## S03b: not in pack until S03b
-Fabric-origin mods run on NeoForge through Sinytra Connector (jars carry `neoforge.mods.toml` requiring `connector`). All versions are Modrinth, 1.21.1.
-| name | slug | version id | side | source | notes |
-|---|---|---|---|---|---|
-| Sinytra Connector | connector | IITF0PRC (2.0.0-beta.17+1.21.1) | opt/opt | Modrinth | MIT; BETA; needs Forgified Fabric API; optional Connector Extras 1.12.1 (dgLCqZyo, MIT, 2024, adds KubeJS/Architectury/EMI/GeckoLib/TerraBlender integration; not added). Known incompatibilities with Sodium, Iris, Epic Fight, Create, KubeJS: none declared in its mods.toml or found; the "Sodium fails under Connector" web note concerns the Fabric Sodium jar, not NeoForge Sodium. Official test archive does not list these mods: UNVERIFIED |
-| Forgified Fabric API | forgified-fabric-api | C4eskNuR (0.116.15+2.3.6+1.21.1) | req/req | Modrinth | Apache-2.0; satisfies `fabric_api` >=0.115.6 (Atlas) and >=0.104 (Surveyor) |
-| Surveyor Map Framework | surveyor | egJBsDTn (1.2.4+1.21) | opt/opt | Modrinth | LGPL-3.0+; hybrid Fabric/NeoForge jar; needs Connector, Forgified Fabric API, McQoy (Modrinth dep); bundles Kaleido Config |
-| Antique Atlas 4 | antique-atlas-4 | 2sDsTAId (3.1.2+1.21) | req/unsup | Modrinth | LGPL-3.0+; needs Connector, FFAPI, Surveyor >=1.1.2, McQoy |
-| Antique Claims | antique-claims | iadFfoL8 (1.0.0) | req/unsup | Modrinth | ARR; NeoForge native; needs Open Parties and Claims >=0.33.0 (0.34.1 ok), Antique Atlas 4 >=3, Forgified Fabric API, Connector, NeoForge >=21.1.244 |
-| Antique Transport | antique-transport | 6D3Mb6FK (1.3.0) | req/opt | Modrinth | LGPL-3.0+; needs Connector, Antique Atlas 4, Surveyor >=1.0; optional YACL, Create, Create Aeronautics, Sable, Veil; bundles Sable Companion |
-| McQoy (library) | mcqoy | nfqfeKsL (0.4.1+neo-1.21) | req/unsup | Modrinth | EUPL-1.2; NeoForge native; required by Surveyor and Antique Atlas 4; Modrinth dep points at YACL 3.7.0 (QmZ6hqcE), pack has 3.8.2 (its mods.toml sets no YACL range; UNVERIFIED) |
 
 ## Later chapters (not listed, S02b scope)
 Create Aeronautics `create-aeronautics` demX2roU (1.3.3+mc1.21.1) and Sable `sable` fg9dTRz9 (2.0.6+mc1.21.1), both NeoForge 1.21.1, need Create (S01 data, not rechecked).

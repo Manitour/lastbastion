@@ -6,8 +6,16 @@ hash = "00ab70017d62a439fce0c7dc493d86f9706d17a25568425874667eaaf0182626"
 preserve = true
 
 [[files]]
+file = "config/antique_transport.toml"
+hash = "3f892f77f8a09896a32cadac28970005819b480ab860e3f16c41906cd70df74a"
+
+[[files]]
 file = "config/openpartiesandclaims-server.toml"
 hash = "0f41a136b6f44bcd787dec53921157dc0322d6a7b63bed728b0d36f0e76ac1c8"
+
+[[files]]
+file = "config/surveyor.toml"
+hash = "504f7976a9447ed52b816e90206b019684832d71ee056be0e6601e7fdf88d709"
 
 [[files]]
 file = "kubejs/assets/tensura/blockstates/labyrinth_lamp.json"
@@ -793,6 +801,21 @@ hash = "b159116b52fcdcbf28f805f7200e7dab8a66e6e9c8f87c0d0f1cc7cb693aed34"
 metafile = true
 
 [[files]]
+file = "mods/antique-atlas-4.pw.toml"
+hash = "72f9cf7ef1412b9384467782dd5444ec8adbd03b9f532d1238e5a166ffb25237"
+metafile = true
+
+[[files]]
+file = "mods/antique-claims.pw.toml"
+hash = "fa8e1765ecae48dafddee59ca82f6623d08f1e4ede70949de6e313d103290928"
+metafile = true
+
+[[files]]
+file = "mods/antique-transport.pw.toml"
+hash = "5d1e96a3c703b07545c6eeab492ba75a79964a7cbb117492645aad4d873c1cd9"
+metafile = true
+
+[[files]]
 file = "mods/apotheosis.pw.toml"
 hash = "e154d7fb16dc7eb6ace7b88b3896955bb66f58c2daafe93c7ae3327ee418a509"
 metafile = true
@@ -855,6 +878,11 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "75181b55e0407d1fca1e2f346c6501f919f5109545990ddfb66db9cd1b771f8a"
+metafile = true
+
+[[files]]
+file = "mods/connector.pw.toml"
+hash = "a38d72ca403e9064338be6e0cf69532768b0c1aba8f88703a8ce74c2734da522"
 metafile = true
 
 [[files]]
@@ -963,6 +991,11 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
+file = "mods/forgified-fabric-api.pw.toml"
+hash = "981e52e1c4a97465921342f556cced335c6c75cdb050e9fc528d52cf4ff88b79"
+metafile = true
+
+[[files]]
 file = "mods/ftb-library-forge.pw.toml"
 hash = "7b6106fe1b2d49a4ef126c49bdc59259734ff6f0c69911aac9c45f6c1c86c4f1"
 metafile = true
@@ -1065,6 +1098,11 @@ metafile = true
 [[files]]
 file = "mods/manascore.pw.toml"
 hash = "a2a5fda644987e017368bcc3bba3e3281fdedf88825d6645c21ad654593e3287"
+metafile = true
+
+[[files]]
+file = "mods/mcqoy.pw.toml"
+hash = "604b7674b96d10b2c9f03e47a91ec50b448e8193de56f36fca93b5ff0f3132f6"
 metafile = true
 
 [[files]]
@@ -1205,6 +1243,11 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "e9f37eb4b771b2eaf99452bfd94c1b202f2a2bc057d41bde404eea02ac76a8c4"
+metafile = true
+
+[[files]]
+file = "mods/surveyor.pw.toml"
+hash = "13848a9eb3c5fd091b52f78cfae4ace2c3cd0cb32a76d6f61c12435f47d82ed1"
 metafile = true
 
 [[files]]

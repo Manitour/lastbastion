@@ -1,5 +1,5 @@
 # Status
-Current: S03b Atlas (not started)
+Current: S03b Atlas (built, waiting for the user test)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 

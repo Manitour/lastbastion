@@ -1,0 +1,48 @@
+# Settings for Create mod integration (trains, tracks, stations)
+# Off in this pack: the mod draws all tracks, trains and stations of the whole server, also on unexplored land (S03b, no locators).
+[create]
+	# Show train tracks on the atlas map
+	# default: true
+	showTracks = false
+	# Show trains on the atlas map
+	# default: true
+	showTrains = false
+	# Show stations on the atlas map
+	# default: true
+	showStations = false
+	# Width of tracks in blocks rendered on the atlas map
+	# default: 3
+	trackWidthBlocks = 3
+
+# Settings for Sable mod integration (sub-levels)
+[sable]
+	# Show sublevels on the atlas map
+	# default: true
+	showShips = true
+	# Show all sublevels automatically, without requiring manual marking via right-click or /markship
+	# default: false
+	autoShowAllShips = false
+	# Show the sublevel's current altitude in the hover tooltip
+	# default: true
+	showShipHeight = true
+	# Show how long ago the sublevel was last seen in the hover tooltip (only for sub-levels outside render distance)
+	# default: true
+	showLastSeen = true
+
+# Settings for Simulated mod integration (sub-level previews, nameplates)
+[simulated]
+	# Use the sublevel's nameplate name as the default display name if no manual name has been set
+	# default: true
+	preferNameplateNames = true
+	# Render a live top-down 3D preview of each sublevel on the atlas map
+	# default: true
+	enableShipPreviews = true
+	# Keep showing the last rendered diagram for sublevels that have left render distance
+	# default: true
+	keepDiagramOutsideRenderDistance = true
+	# How many times per second the sublevel diagram is re-rendered
+	# default: 20
+	diagramFps = 20
+	# How often (in seconds) sublevels are scanned for auto-detection on the atlas map. Set to 0 to disable.
+	# default: 3
+	autoDetectIntervalSeconds = 3
