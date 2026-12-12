@@ -1,5 +1,5 @@
 # Status
-Current: S03 Stability (AI tasks done 2026-12-12, waiting for the user's 20-minute play test)
+Current: S03b Atlas (not started)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -8,14 +8,13 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S01 Mod list (2026-12-10): `pack/MODLIST.md` approved as written (59 mods + 12 deps; 6 CurseForge only)
 - S02 Pack (2026-12-12): packwiz pack on GitHub, Prism instance "Last Bastion" installs itself through the pre-launch command, `tools/sync-server.ps1` fills `server/` from the pack
 - S02b Mod swap (2026-12-12): 97 mods + Fresh Animations per the approval list; the user passed the combined S02/S02b client and server test
+- S03 Stability (2026-12-12): user passed the play test: no crash, 600 FPS, TPS 20, median MSPT 7.4 with one player. Broken datapack files fixed, Distant Horizons radius 128. Iron's Spells first-person settings stay `true` (no clash found in the code)
 
 ## Open issues
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
 - S13: check whether a CurseForge app export is possible for players
-- S03 client test: Sodium + Iris + Distant Horizons with Epic Fight; Shoulder Surfing, 3D Skin Layers, Not Enough Animations, Auto Combat and Fresh Animations in battle mode. Iron's Spells first-person settings stay `true` (no clash found in the code)
-- S03 load test without players: TPS 20, 4.6 of 8 GB. Server view distance 8, simulation 6; S12 must set the same on the live server
-- Mowzie's Mobs 1.8.2 (newest): two attack animations are broken in the mod itself (Umvuthi "supernova", Elokosa "attack_single"). The user decides: accept or not
+- S12: set server view distance 8 and simulation 6 on the live server too (locally `sync-server.ps1` does it)
 - Voice chat: noise suppression doesn't load on the user's PC; audio untested (S12)
 - S04: ask the user whether teams or single players own land claims (Open Parties and Claims `partyOwnedClaims`, now false)
 - Tensura Ascension and Mysticism stay only if unwanted races can be switched off (S04)
@@ -24,6 +23,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 ## Decisions
 - Distribution: Prism + packwiz auto-update (pack hosted in a public GitHub repo). No .mrpack. Players get a Prism instance zip without mods inside
 - Mod list: the user's approval list of 2026-12-12 is binding (details in `slices/S02b-modswap.md`); libraries an approved mod requires need no extra approval
+- Mowzie's Mobs 1.8.2 stays although two attack animations are broken in the mod itself (Umvuthi "supernova", Elokosa "attack_single"); user, 2026-12-12
 - Claims: Open Parties and Claims instead of FTB Chunks. No Waystones, no Xaero maps, no seasons. Fishing: Starcatcher
 - Later chapters: Create Aeronautics + Sable, Deeper and Darker, Eternal Starlight
 - Workers: the manager picks the model per slice (builder Opus by default, Sonnet for simple config work; researcher Sonnet)
