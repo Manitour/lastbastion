@@ -1,5 +1,5 @@
 # Status
-Current: S04b Combat swap (user tests) and S05 World (run 3 online, user tests in single player; run 4 = last measurements, builder working, brief `slices/S05-world.md`). Worldgen freezes after both
+Current: S05 World (user passed the test on 2026-12-13; run 4 = last measurements, builder working, brief `slices/S05-world.md`). If run 4 changes no worldgen file, worldgen is frozen; otherwise the user looks at the changed spots again
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -11,9 +11,10 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S03 Stability (2026-12-12): user passed the play test: no crash, 600 FPS, TPS 20, median MSPT 7.4 with one player. Broken datapack files fixed, Distant Horizons radius 128. Iron's Spells first-person settings stay `true` (no clash found in the code)
 - S03b Atlas (2026-12-12): Antique Atlas 4 through Sinytra Connector, shows only explored land plus claims; user passed the client test at 600 FPS (MSPT not reported). Surveyor settings are enforced by the server (`surveyor.toml`)
 - S04 Base configs (2026-12-12): user passed the test. Races, Apotheosis, Lootr, graves, fishing, default keys, team claims. Final evolutions are blocked by script until `/stage grant <player> lastbastion:late_ring`
+- S04b Combat swap (2026-12-13): Better Combat and Combat Roll instead of Epic Fight; user passed the test
 
 ## Open issues
-- Shaders: all six are in the pack (`pack/shaderpacks/`, client only, pinned, none switched on). Not reported yet: FPS, far land, sword shown twice with Punchy
+- FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet
 - Structures (user report 2026-12-13: overlaps, floating): fixed by rules in `tools/structure-sets.js` and Structurify. Ring 2 sample: pairs 5 to 0, gaps 18 to 5, surface buildings 57 to 43. Final ring 1 and ring 3 numbers come from run 4
 - S12: servers with a brand-new world often hang at "Saving worlds" on stop (points to Tensura's Labyrinth generation); run 4 checks whether later stops hang too. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server up to 95 s: never use it on the live server
 - S04b limits: farm animals can be hit by a sweep, tamed Tensura mobs too while their owner is offline; the team rule needs two players (S12). Roll key: left of 1 on new installs, existing players set it by hand; Tensura has its own dodge on V
@@ -35,7 +36,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
-- Story boss spots (proposed, user looks at them): Orc War Camp 4044 108, Catacombs -5912 1384, Frostmaw 12440 -6856; Labyrinth entrance by hand at -1800 82 -1848. Manager's defaults: small natural Labyrinth portals and the exit pads in Gazel's arena stay
+- Story boss spots (user passed them, 2026-12-13): Orc War Camp 4044 108, Catacombs -5912 1384, Frostmaw 12440 -6856; Labyrinth entrance by hand at -1800 82 -1848. Manager's defaults: small natural Labyrinth portals and the exit pads in Gazel's arena stay
 - Shaders: all six stay for now, Photon is the favourite so far; user, 2026-12-13
 - World: seed 3931107 with climate 3373 "lavender", terrain mods Tectonic, Terralith, Biomes O' Plenty with the values in `pack/WORLDGEN.md`. No more terrain or climate changes; user, 2026-12-13
 - Better Combat and Combat Roll replace Epic Fight and all its add-ons; user and host friend, 2026-12-13
