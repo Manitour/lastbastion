@@ -1,5 +1,5 @@
 # Status
-Current: S05 World (run 2c: fantasy terrain (manager's choice) and island fortress, user judges seed 145808 (river island, mountain ring, 87.9% connected); next: accept it or search overnight (6.6 million seeds per hour, `/lbfort`); run 2b terrain is commit 765c529; brief `slices/S05-world.md`)
+Current: S05 World (run 2c: fantasy terrain (manager's choice, not yet approved by the user) and island fortress. 3.2 million seeds searched with `/lbfort` (hits in `server/local/sampler/fort-run2.csv`, maps in `exports/maps/`). Finalists with a closed river ring: 4200951 (best C shape, jungle, 87% connected), 2262475 (97%, snow and Ancient Forest at the castle), 3951588 (88%, Labyrinth at 3,395). In the first two the Labyrinth entrance is over 20,000 blocks away: test if it works when placed by hand. Run 2b terrain is commit 765c529; brief `slices/S05-world.md`)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
