@@ -1,5 +1,5 @@
 # World generation (S05)
-Freezes when the user has passed the checklist in a fresh world. Don't change any file named here after that.
+**Frozen since 2026-12-13.** Don't change anything described here. Don't change any file named here after that.
 
 ## Final values
 - Seed `3931107` (`tools/sync-server.ps1` puts it into `server/server.properties`). The castle island is at 0,0. Ring width 5,000.
