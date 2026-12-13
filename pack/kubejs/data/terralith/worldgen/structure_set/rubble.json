@@ -1,0 +1,38 @@
+{
+  "structures": [
+    {
+      "structure": "terralith:rubble_forest",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:rubble_taiga",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:rubble_jungle",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:rubble_mesa",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:rubble_mountain",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:rubble_desert",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "integrated_api:advanced_random_spread",
+    "salt": 920145,
+    "spacing": 20,
+    "separation": 15,
+    "super_exclusion_zone": {
+      "other_set": "#lastbastion:large",
+      "chunk_count": 2
+    }
+  }
+}

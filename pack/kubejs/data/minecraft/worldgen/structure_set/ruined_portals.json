@@ -1,0 +1,42 @@
+{
+  "placement": {
+    "type": "integrated_api:advanced_random_spread",
+    "salt": 34222645,
+    "separation": 11,
+    "spacing": 30,
+    "super_exclusion_zone": {
+      "other_set": "#lastbastion:large",
+      "chunk_count": 2
+    }
+  },
+  "structures": [
+    {
+      "structure": "minecraft:ruined_portal",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:ruined_portal_desert",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:ruined_portal_jungle",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:ruined_portal_swamp",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:ruined_portal_mountain",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:ruined_portal_ocean",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:ruined_portal_nether",
+      "weight": 1
+    }
+  ]
+}

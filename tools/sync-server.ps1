@@ -24,10 +24,11 @@ $devMods = @(
   }
 )
 
-# Performance defaults for 10+ players. Vanilla default is 10 for both; far land comes from Distant Horizons on the client.
+# The world seed and performance defaults for 10+ players. Vanilla default is 10 for both; far land comes from Distant Horizons on the client.
 $serverProps = [ordered]@{
   'view-distance'       = '8'
   'simulation-distance' = '6'
+  'level-seed'          = '3931107'  # the world of the pack (S05), only used when a new world is created
 }
 
 $repo = Split-Path -Parent $PSScriptRoot

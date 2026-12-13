@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:villages",
+    "minecraft:woodland_mansions",
+    "dungeons_arise:major_structures",
+    "idas:idas_rare",
+    "irons_spellbooks:evoker_fort",
+    "tensura:labyrinth/labyrinth_tree",
+    "tensura:villages/dwarf_village",
+    "tensura:villages/goblin_village",
+    "tensura:villages/lizardmen_village",
+    "tensura:villages/orc_village",
+    "terralith:rare_village"
+  ]
+}

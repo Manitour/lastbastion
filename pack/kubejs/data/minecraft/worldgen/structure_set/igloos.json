@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "integrated_api:advanced_random_spread",
+    "salt": 14357618,
+    "separation": 6,
+    "spacing": 24,
+    "super_exclusion_zone": {
+      "other_set": "#lastbastion:large",
+      "chunk_count": 2
+    }
+  },
+  "structures": [
+    {
+      "structure": "minecraft:igloo",
+      "weight": 1
+    }
+  ]
+}

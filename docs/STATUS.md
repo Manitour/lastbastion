@@ -1,5 +1,5 @@
 # Status
-Current: S04b Combat swap (built, user tests) and S05 run 3 (world rules, builder working, brief `slices/S05-world.md`)
+Current: S04b Combat swap (user tests) and S05 World (run 3 online, user tests in single player; run 4 = last measurements, builder working, brief `slices/S05-world.md`). Worldgen freezes after both
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -13,7 +13,9 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S04 Base configs (2026-12-12): user passed the test. Races, Apotheosis, Lootr, graves, fishing, default keys, team claims. Final evolutions are blocked by script until `/stage grant <player> lastbastion:late_ring`
 
 ## Open issues
-- S12: at least 3 of about 22 stops on brand-new worlds hung at "Saving worlds", one thread dump points to Tensura's Labyrinth generation. Let a new world run a few minutes before the first stop, and watch it on the live server
+- Shaders: all six are in the pack (`pack/shaderpacks/`, client only, pinned, none switched on). Not reported yet: FPS, far land, sword shown twice with Punchy
+- Structures (user report 2026-12-13: overlaps, floating): fixed by rules in `tools/structure-sets.js` and Structurify. Ring 2 sample: pairs 5 to 0, gaps 18 to 5, surface buildings 57 to 43. Final ring 1 and ring 3 numbers come from run 4
+- S12: servers with a brand-new world often hang at "Saving worlds" on stop (points to Tensura's Labyrinth generation); run 4 checks whether later stops hang too. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server up to 95 s: never use it on the live server
 - S04b limits: farm animals can be hit by a sweep, tamed Tensura mobs too while their owner is offline; the team rule needs two players (S12). Roll key: left of 1 on new installs, existing players set it by hand; Tensura has its own dodge on V
 - Punchy's jar asks AI tools not to analyse its code: workers leave that jar alone
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
@@ -22,7 +24,6 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S12: set server view distance 8 and simulation 6 on the live server too (locally `sync-server.ps1` does it)
 - Voice chat: noise suppression doesn't load on the user's PC; audio untested (S12)
 - S04 limits: no "Too Expensive" at the anvil; explosions make spawners unstable; IDAS containers without a loot table are first come, first served; Lootr's 7 days count only while the server runs
-- S05: 10 IDAS loot tables fail to load (unknown item IDs, probably from mods not in the pack) in 5 structures: Archmages Tower, Dread Citadel, Enchanting Tower, Haunted Manor, Labyrinth. Switch these structures off or fix their loot before worldgen freezes
 - S06: Minecraft doesn't scale the world border per dimension. S06 must set the Nether border itself (overworld size / 8), or the ring 4 Nether bosses (from 1,875) are reachable too early
 - S12: rings 1 to 3 are now 30,000 x 30,000 blocks (3.5 million chunks): very roughly 17 to 26 hours of pregeneration and 25 GB. Ask the host friend about disk space; pregenerate ring 1 first
 - S12: delete ProgressiveStages' 50 example stages on the live server (`config/progressivestages/stages`; some lock the enchanting table)
@@ -34,6 +35,8 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- Story boss spots (proposed, user looks at them): Orc War Camp 4044 108, Catacombs -5912 1384, Frostmaw 12440 -6856; Labyrinth entrance by hand at -1800 82 -1848. Manager's defaults: small natural Labyrinth portals and the exit pads in Gazel's arena stay
+- Shaders: all six stay for now, Photon is the favourite so far; user, 2026-12-13
 - World: seed 3931107 with climate 3373 "lavender", terrain mods Tectonic, Terralith, Biomes O' Plenty with the values in `pack/WORLDGEN.md`. No more terrain or climate changes; user, 2026-12-13
 - Better Combat and Combat Roll replace Epic Fight and all its add-ons; user and host friend, 2026-12-13
 - Rings are 5,000 blocks wide each (ring 1 to 5,000, ring 7 to 35,000); new blocks and large biomes wanted, Tectonic liked; Biomes O' Plenty preferred over Biomes We've Gone; water is fine but no long empty sailing (Tectonic `ocean_offset`: default -0.8, above -0.45 no deep oceans, above -0.2 none; `continents_scale` default 0.13, higher = smaller oceans). Approved: Tectonic, Terralith and Biomes O' Plenty together. Castle at 0,0 in the middle of a continent; user, 2026-12-12

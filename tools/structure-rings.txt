@@ -4,15 +4,15 @@
 # A structure that is missing here starts at ring 1 (560 blocks), so nothing can ever land on the castle.
 #
 # Line: <place> <structure id>  # comment.  <namespace>:* sets the default of a whole mod.
-# Places: square distance from 0,0 in blocks. Rings start 130 blocks late, because a structure can reach that far back.
+# Places: square distance from 0,0 in blocks (ring width 5,000). Rings start 130 blocks late, because a structure can reach that far back.
 place R1 560     # overworld ring 1. 400 + 160, so nothing reaches into the 400 block castle zone
-place R2 3130    # overworld ring 2
-place R3 6130    # overworld ring 3
-place R4 9130    # overworld ring 4, behind the Chapter 1 border
+place R2 5130    # overworld ring 2
+place R3 10130   # overworld ring 3
+place R4 15130   # overworld ring 4, behind the Chapter 1 border
 place N1 70      # Nether basics
-place N2 505     # Nether ring 2: 3,000 / 8 + 130
-place N3 880     # Nether ring 3: 6,000 / 8 + 130
-place N4 1255    # Nether ring 4: 9,000 / 8 + 130
+place N2 755     # Nether ring 2: 5,000 / 8 + 130
+place N3 1380    # Nether ring 3: 10,000 / 8 + 130
+place N4 2005    # Nether ring 4: 15,000 / 8 + 130
 place ANY 0      # no limit: the structure only exists in a dimension that is locked as a whole
 place OFF off    # never generates
 
@@ -197,11 +197,11 @@ R1 tensura:ancient_forest/mushroom
 R1 tensura:ancient_forest/rock
 R1 tensura:ancient_forest/tree
 R1 tensura:labyrinth/labyrinth_tree        # entrance of the Labyrinth
-R1 tensura:ruin/warp/cold_warp_pad
-R1 tensura:ruin/warp/desert_warp_pad
-R1 tensura:ruin/warp/mesa_warp_pad
-R1 tensura:ruin/warp/plains_warp_pad
-R1 tensura:ruin/warp/swamp_warp_pad
+OFF tensura:ruin/warp/cold_warp_pad
+OFF tensura:ruin/warp/desert_warp_pad
+OFF tensura:ruin/warp/mesa_warp_pad
+OFF tensura:ruin/warp/plains_warp_pad
+OFF tensura:ruin/warp/swamp_warp_pad
 R1 tensura:ruin/wizard_tower/buried
 R1 tensura:ruin/wizard_tower/burnt
 R1 tensura:ruin/wizard_tower/frozen
@@ -278,3 +278,250 @@ R1 apotheosis:tower_main
 R1 apotheosis:tower_sand
 R1 apotheosis:tower_spruce
 R2 supplementaries:galleon
+
+# --- Terralith (Tectonic and Biomes O' Plenty have no structures) ---
+R1 terralith:desert_outpost
+R1 terralith:fortified_village             # walled village
+R1 terralith:fortified_desert_village
+R1 terralith:glacial_hut
+R1 terralith:igloo
+R1 terralith:rubble_desert
+R1 terralith:rubble_forest
+R1 terralith:rubble_jungle
+R1 terralith:rubble_mesa
+R1 terralith:rubble_mountain
+R1 terralith:rubble_taiga
+R1 terralith:underground_cabin
+R1 terralith:valley_lodge
+R1 terralith:witch_hut
+R1 terralith:underground/giant_bee_hive
+R1 terralith:underground/mining_outpost
+R1 terralith:underground/oak_cabin
+R1 terralith:underground/old_refinery
+R1 terralith:underground/sunken_tower
+R1 terralith:underground/witch_hut
+R2 terralith:mage_tower                    # illagers
+R2 terralith:mage_complex                  # illager base with an Evoker
+R2 terralith:spire                         # tower of monster spawners with the best loot
+R2 terralith:underground/frosted_dungeon   # monster spawners
+R3 terralith:mage_tower_autumn             # only on Terralith's Skylands, which this world does not have
+R3 terralith:mage_tower_spring
+R3 terralith:mage_tower_summer
+R3 terralith:mage_tower_winter
+
+# --- Overlap and ground (S05 run 3) ---
+# Structurify keeps all structures apart by at least one chunk. The first one that is generated wins, so small ones give way
+# to the large ones of pack/kubejs/data/*/worldgen/structure_set (tools/structure-sets.js).
+# overlap off <id>: does not count for that. flat <blocks> <id>: only where the terrain under it differs by no more than that, and not in water.
+# wet <id>: water is fine for the flatness check. adapt <type> <id>: the game fills the ground up to the base. tries <n> <set>: more places per grid cell are tried.
+overlap off minecraft:buried_treasure
+overlap off minecraft:mineshaft
+overlap off minecraft:mineshaft_mesa
+overlap off minecraft:stronghold
+overlap off tensura:ancient_forest/tree
+overlap off tensura:ancient_forest/mushroom
+overlap off tensura:ancient_forest/rock
+overlap off twilightforest:*
+overlap off aether:*
+overlap off undergarden:*
+# Small buildings
+flat 8 minecraft:igloo
+flat 8 minecraft:ruined_portal
+flat 8 minecraft:ruined_portal_desert
+flat 8 minecraft:ruined_portal_jungle
+flat 8 minecraft:ruined_portal_mountain
+flat 8 dungeons_arise:giant_mushroom
+flat 8 dungeons_arise:wishing_well
+flat 9 idas:abandoned_vineyard
+flat 9 idas:abandonedhouse
+flat 9 idas:ancient_statue/ancient_statue_desert
+flat 9 idas:ancient_statue/ancient_statue_jungle
+flat 9 idas:ancient_statue/ancient_statue_plains
+flat 9 idas:animal_den/forest_den
+flat 9 idas:animal_den/polar_bear_den
+flat 9 idas:apothecary_abode
+flat 9 idas:bearclaw_inn
+flat 9 idas:beekeepers_house
+flat 9 idas:botanist
+flat 9 idas:brickhouse
+flat 9 idas:cottage
+flat 9 idas:desert_camp/desert_camp
+flat 9 idas:desert_camp/desert_camp_bygwindswept
+flat 9 idas:desert_camp/desert_camp_orange
+flat 9 idas:desert_camp/desert_camp_red
+flat 9 idas:enchantingtower
+flat 9 idas:farmhouse
+flat 9 idas:hermits_hollow
+flat 9 idas:hunters_cabin
+flat 9 idas:lumber_camp/lumber_camp_acacia
+flat 9 idas:lumber_camp/lumber_camp_birch
+flat 9 idas:lumber_camp/lumber_camp_bopmahogany
+flat 9 idas:lumber_camp/lumber_camp_bopredwood
+flat 9 idas:lumber_camp/lumber_camp_bygmahogany
+flat 9 idas:lumber_camp/lumber_camp_bygredwood
+flat 9 idas:lumber_camp/lumber_camp_dark_oak
+flat 9 idas:lumber_camp/lumber_camp_jungle
+flat 9 idas:lumber_camp/lumber_camp_oak
+flat 9 idas:lumber_camp/lumber_camp_spruce
+flat 9 idas:pillager_camp
+flat 9 idas:pumpkin_cafe
+flat 9 idas:ruined_well
+flat 9 idas:the_log
+flat 9 idas:tudor_pub
+flat 9 idas:wacky_wares
+flat 9 idas:washing_camp
+flat 9 idas:winter_wagon
+flat 9 idas:witches_treestump
+flat 9 apotheosis:tower_leaf
+flat 9 apotheosis:tower_main
+flat 9 apotheosis:tower_sand
+flat 9 apotheosis:tower_spruce
+flat 9 terralith:desert_outpost
+flat 9 terralith:glacial_hut
+flat 9 terralith:igloo
+flat 9 terralith:rubble_desert
+flat 9 terralith:rubble_forest
+flat 9 terralith:rubble_jungle
+flat 9 terralith:rubble_mesa
+flat 9 terralith:rubble_mountain
+flat 9 terralith:rubble_taiga
+flat 9 terralith:valley_lodge
+flat 9 terralith:witch_hut
+# Others
+flat 12 minecraft:jungle_pyramid
+flat 12 minecraft:pillager_outpost
+flat 12 dungeons_arise:ceryneian_hind
+flat 16 dungeons_arise:greenwood_pub
+flat 12 dungeons_arise:lighthouse
+flat 12 dungeons_arise:mushroom_house
+flat 12 idas:desert_market/desert_market
+flat 12 idas:desert_market/desert_market_orange
+flat 12 idas:desert_market/desert_market_red
+flat 12 idas:desert_ruins
+flat 12 idas:dig_site/dig_site
+flat 12 idas:dig_site/dig_site_desert
+flat 12 idas:frozen_crypt
+flat 12 idas:mason_house
+flat 12 idas:redhorn_guild
+flat 12 idas:snifferhenge
+flat 12 idas:train_ruins
+flat 12 idas:treetop_tavern
+flat 12 idas:windswept_shrine
+flat 12 idas:wizard_tower
+flat 12 idas:ancient_mines
+flat 12 idas:tree_of_wisdom
+flat 12 tensura:ruin/wizard_tower/buried
+flat 12 tensura:ruin/wizard_tower/burnt
+flat 12 tensura:ruin/wizard_tower/frozen
+flat 12 tensura:ruin/wizard_tower/rotted
+flat 12 tensura:ruin/wizard_tower/ruined
+flat 12 mowziesmobs:umvuthana_grove
+flat 12 mowziesmobs:frostmaw_spawn
+flat 12 cataclysm:abandoned_spire
+flat 12 cataclysm:desert_site
+flat 12 cataclysm:desert_temple
+flat 12 terralith:mage_tower
+# Larger buildings
+flat 16 minecraft:desert_pyramid
+flat 16 dungeons_arise:bathhouse
+flat 16 idas:bazaar
+flat 16 idas:ruined_church
+flat 16 idas:ruined_fort
+flat 16 idas:desert_pyramid
+flat 16 idas:haunted_manor
+flat 16 idas:tinkers_workshop
+flat 16 idas:collectors_museum
+flat 16 tensura:villages/goblin_village/acacia
+flat 16 tensura:villages/goblin_village/birch
+flat 16 tensura:villages/goblin_village/jungle
+flat 16 tensura:villages/goblin_village/oak
+flat 16 tensura:villages/goblin_village/palm
+flat 16 tensura:villages/goblin_village/spruce
+flat 16 tensura:villages/lizardmen_village/tower_short
+flat 16 tensura:villages/lizardmen_village/tower_tall
+flat 16 tensura:hell/hell_gate
+flat 16 ascension:halo_tower
+flat 16 mysticism:elemental_realm/dark_portal_big
+flat 16 mysticism:elemental_realm/earth_portal
+flat 16 mysticism:elemental_realm/wind_portal
+flat 16 irons_spellbooks:mountain_tower
+flat 16 irons_spellbooks:pyromancer_tower
+flat 16 irons_spellbooks:evoker_fort
+flat 16 block_factorys_bosses:sandworm_nest
+flat 16 block_factorys_bosses:yeti_hideout
+# Camps, castles and villages: many parts, every part finds its own height
+flat 48 minecraft:village_plains
+flat 48 minecraft:village_desert
+flat 48 minecraft:village_savanna
+flat 48 minecraft:village_snowy
+flat 48 minecraft:village_taiga
+flat 28 minecraft:mansion
+flat 36 dungeons_arise:abandoned_temple
+flat 48 dungeons_arise:bandit_village
+flat 36 dungeons_arise:illager_campsite
+flat 28 dungeons_arise:illager_windmill
+flat 36 dungeons_arise:merchant_campsite
+flat 28 dungeons_arise:monastery
+flat 28 dungeons_arise:mushroom_mines
+flat 28 dungeons_arise:bandit_towers
+flat 28 dungeons_arise:coliseum
+flat 28 dungeons_arise:illager_fort
+flat 28 dungeons_arise:infested_temple
+flat 28 dungeons_arise:mining_complex
+flat 28 dungeons_arise:mining_system
+flat 28 dungeons_arise:mushroom_village
+flat 28 dungeons_arise:scorched_mines
+flat 28 dungeons_arise:thornborn_towers
+flat 28 dungeons_arise:foundry
+flat 28 dungeons_arise:keep_kayra
+flat 28 dungeons_arise:kisegi_sanctuary
+flat 28 dungeons_arise:plague_asylum
+flat 28 dungeons_arise:shiraz_palace
+flat 28 idas:castle
+flat 28 idas:tinkers_citadel
+flat 28 idas:labyrinth
+flat 28 idas:pillager_fortress
+flat 48 tensura:villages/orc_village
+flat 28 mowziesmobs:monastery
+flat 28 cataclysm:abandoned_temple
+flat 28 cataclysm:abandoned_village
+flat 28 cataclysm:cursed_pyramid
+flat 28 cataclysm:desert_occupied_village
+flat 28 cataclysm:frosted_prison
+flat 28 bosses_of_mass_destruction:lich_tower
+flat 28 block_factorys_bosses:dragon_tower
+flat 48 terralith:fortified_village
+flat 48 terralith:fortified_desert_village
+flat 28 terralith:mage_complex
+# Built into mountains
+flat 64 tensura:villages/dwarf_village
+
+wet dungeons_arise:lighthouse                # stands on beaches
+wet tensura:villages/lizardmen_village/tower_short   # swamps
+wet tensura:villages/lizardmen_village/tower_tall
+
+# More places per grid cell, so that the checks above don't leave the world empty
+tries 3 apotheosis:towers
+tries 3 dungeons_arise:major_structures
+tries 3 dungeons_arise:minor_structures
+tries 3 idas:idas_common
+tries 3 idas:idas_rare
+tries 3 idas:idas_small
+tries 3 irons_spellbooks:evoker_fort
+tries 3 irons_spellbooks:mountain_tower
+tries 3 irons_spellbooks:pyromancer_tower
+tries 3 mowziesmobs:frostmaw_spawns
+tries 3 mowziesmobs:monasteries
+tries 3 mowziesmobs:umvuthana_groves
+tries 3 tensura:ruin/wizard_tower
+tries 3 tensura:villages/dwarf_village
+tries 3 tensura:villages/goblin_village
+tries 3 tensura:villages/orc_village
+tries 3 terralith:mage
+tries 3 terralith:rare_village
+tries 3 terralith:regular
+tries 3 minecraft:ruined_portals
+tries 3 irons_spellbooks:mangrove_hut
+tries 3 terralith:rubble
+tries 3 minecraft:villages
+tries 3 minecraft:woodland_mansions

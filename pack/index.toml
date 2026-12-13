@@ -51,11 +51,11 @@ hash = "a7e8e47d3165794d1e5451c3499cf719b634c960485283f05de4e28a9b694433"
 
 [[files]]
 file = "config/progressivestages/stages/later_chapters/rules.toml"
-hash = "d02e19da80e3869021a4bdc31f4265dcf5c835e7cd6e32ef42b7964dfed13970"
+hash = "c17bc8bd915bce837c3276b24593d0b4e1e5c9bc90c8c039d33b1095d3e4ba22"
 
 [[files]]
 file = "config/progressivestages/stages/later_chapters/stage.toml"
-hash = "f87e317bbb848e85b9d27f713a701770d8b21a57f4e7dc0c0c29f87be8c14a99"
+hash = "915cf683a805b28b6b7606946d25b11a8bbb497f7fe3464705517f7aa62dbbc6"
 
 [[files]]
 file = "config/progressivestages/stages/ring_2/rules.toml"
@@ -79,7 +79,7 @@ hash = "239f7bee8f25e3347b592ca28782f706fd949f8d18304126bb7c33792d838b8b"
 
 [[files]]
 file = "config/structurify.json"
-hash = "89d297020d7c85ee22f56edc1e126c715e493fc330ca3983befb2ae590b967ad"
+hash = "7aaf756012028d847f8403f48faa95475e140b4e43b7e4bc132f3515670e7b25"
 
 [[files]]
 file = "config/supplementaries-common.toml"
@@ -194,6 +194,10 @@ file = "kubejs/data/apotheosis/gems/the_nether/blood_lord.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
+file = "kubejs/data/apotheosis/worldgen/structure_set/towers.json"
+hash = "92f6426a38e8c9f73afffd05a164106243050122f9ef61d410fd8f4920d3abeb"
+
+[[files]]
 file = "kubejs/data/apothic_enchanting/loot_modifiers/warden_tendril.json"
 hash = "641811cbb946b1c8e57855d1d1048e139b8df0a76460f203956e70a4e75c73a5"
 
@@ -282,6 +286,10 @@ file = "kubejs/data/dungeons_arise/loot_table/chests/thornborn_towers/thornborn_
 hash = "b396dfde7e9018441b09e481ed82d3a0012d6755b8a855f63a4594c9d8e45642"
 
 [[files]]
+file = "kubejs/data/dungeons_arise/worldgen/structure_set/minor_structures.json"
+hash = "5f27933e22f5307325a9b856971d8cb57b983dc87df47632cfb895d9b403a7f8"
+
+[[files]]
 file = "kubejs/data/idas/loot_table/chests/archmages_tower/archmages_tower.json"
 hash = "a3a0ac1268ef6cd391e1592f47bd6bc7be470f80cc4ec999ac30fa70dd385d92"
 
@@ -322,6 +330,26 @@ file = "kubejs/data/idas/loot_table/chests/labyrinth/if_labyrinth_tomb.json"
 hash = "209081dfc8c08e0a6f026ca972c334caf25cf5b52bb83642fd58f0fb8e503b73"
 
 [[files]]
+file = "kubejs/data/idas/tags/worldgen/structure_set/common_avoid.json"
+hash = "b21a3c7bcabc67cd71f2b2b478251d75cce078857561e8b1d9fd6e26a70daaab"
+
+[[files]]
+file = "kubejs/data/idas/tags/worldgen/structure_set/rare_avoid.json"
+hash = "6cea8696bf8629e5b9f55f66026358f8190064202048c417777c16684e78a381"
+
+[[files]]
+file = "kubejs/data/idas/tags/worldgen/structure_set/small_avoid.json"
+hash = "670eabb91971e511752f261671779e62ae5bfcce725360937253773fbad78696"
+
+[[files]]
+file = "kubejs/data/idas/worldgen/structure_set/idas_common.json"
+hash = "ad1085d98543b61c4759061bd1bfbcae70d8ae22103804b8142d3b7c191d81cf"
+
+[[files]]
+file = "kubejs/data/idas/worldgen/structure_set/idas_small.json"
+hash = "310e7439f06e58746f592c9f715dd078289fbd21a5adae8fc287927354a6bfc7"
+
+[[files]]
 file = "kubejs/data/irons_spellbooks/loot_table/chests/citadel/citadel_bookshelf.json"
 hash = "bab375a18275c1054d0a6ec9b2658a082b9f1aef5ed0308fba23b7284488d5e1"
 
@@ -330,8 +358,24 @@ file = "kubejs/data/irons_spellbooks/loot_table/chests/mountain_tower/mountain_t
 hash = "55f8dc373419d4f7d8c78b27207798ed3fe5f3f4765ad6b21526c59202d8bc65"
 
 [[files]]
+file = "kubejs/data/irons_spellbooks/worldgen/structure_set/mangrove_hut.json"
+hash = "b5de588a89ab16fbed5a5fdc25c03a62acd4d6c61a8a807ae50bac7d4b5b538e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/worldgen/structure_set/mountain_tower.json"
+hash = "15230657da0e286a7ff6b397f0aa04c23ab39688911b57a367100c18e8c29960"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/worldgen/structure_set/pyromancer_tower.json"
+hash = "44ca3d2546ab4ab8a1fd169b1690151316989f5a6a991ca50dcb839dcb334e3c"
+
+[[files]]
 file = "kubejs/data/lastbastion/tags/entity_type/only_aimed_hits.json"
 hash = "0d308e7db4800655841645017582ded9e691289496777e5b0cb20efecac7c8f7"
+
+[[files]]
+file = "kubejs/data/lastbastion/tags/worldgen/structure_set/large.json"
+hash = "670eabb91971e511752f261671779e62ae5bfcce725360937253773fbad78696"
 
 [[files]]
 file = "kubejs/data/lastbastion/worldgen/noise/temperature_3373.json"
@@ -380,6 +424,30 @@ hash = "8a5961deb504e26e9a8dc6230f3ffde5f605bab80ce34211b20a59e6dfb85978"
 [[files]]
 file = "kubejs/data/minecraft/tags/item/creeper_drop_music_discs.json"
 hash = "86fee54dbc2068dcbee5799368f86ec9c8965718f3f5b2b9f23f741397c12e73"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/structure_set/desert_pyramids.json"
+hash = "1db24d3c3a6d5a32c96cbcbef3a7e716b352907916583c03b0e57021b9553544"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/structure_set/igloos.json"
+hash = "443d197f17522b76f6a000d380859dd61612bf71eece0abf28439e302bbb34d3"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/structure_set/jungle_temples.json"
+hash = "47f785fbb87c8b4a40a73dd3dba79d6e91b4cce8180f62b8cb1c8790a3404447"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/structure_set/pillager_outposts.json"
+hash = "b90b59df9cfa39b4e99c918f9afef6ff3a92bd55a577c2d9a32957bb4653d215"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/structure_set/ruined_portals.json"
+hash = "adedf712e02283991f6130e8738fd530b84f8cbd170b5495167c015fd8e51902"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/structure_set/swamp_huts.json"
+hash = "d445b0a0cb2967decd7695403bb07b8612544fcf7c2686000fd3085f3255aa01"
 
 [[files]]
 file = "kubejs/data/mutantmonsters/weapon_attributes/creeper_shard.json"
@@ -470,6 +538,22 @@ file = "kubejs/data/tensura/loot_table/chests/lizardman_tower.json"
 hash = "a59e197a0625aed5fc57f0d88ca94ce6e65b657dbeebaf9723b3fec879925020"
 
 [[files]]
+file = "kubejs/data/tensura/structure/dwarf_village/building/dwarf_royal_tower.nbt"
+hash = "0d3ad5066b215faa91ac558dc20a7e37434969da9c0299683a2810fba5d7020c"
+
+[[files]]
+file = "kubejs/data/tensura/worldgen/structure_set/ruin/wizard_tower.json"
+hash = "61f47b7f9bd38c6714b0170fe4cefa7f8f7c0d29c56817bc1f98ab74ae0a31a4"
+
+[[files]]
+file = "kubejs/data/terralith/worldgen/structure_set/regular.json"
+hash = "06308a3eb94b986608e12a6a1ace792e497bf4733b1b3f53600bb9476255f837"
+
+[[files]]
+file = "kubejs/data/terralith/worldgen/structure_set/rubble.json"
+hash = "3ed950893e8bb790650d55fd6bd34ea3021d66536bbb2f5c0740fc778899e3bc"
+
+[[files]]
 file = "kubejs/data/twilightforest/weapon_attributes/stale_bread.json"
 hash = "b86ad53f7f73ab97153cff9ac5474da9271695c194e5314fbe06df029e09bc2e"
 
@@ -488,6 +572,10 @@ hash = "d492e941132c9a2e23c4adbe6f3cc7015ec1cccf11c7f3120374705cb5f4a3bb"
 [[files]]
 file = "kubejs/server_scripts/lb/s05_no_locators.js"
 hash = "691282abd933e964bfbfb7437e7778c29b26f717adf01511355c59322371627a"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s05_warp_pads.js"
+hash = "ed13e74a9f39dee2cadd19f5267089a2a65996b441578b7a622c301f6723d81f"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s05_world_spawn.js"
@@ -1035,4 +1123,34 @@ preserve = true
 [[files]]
 file = "resourcepacks/fresh-animations.pw.toml"
 hash = "742f4b07528ec106652d911587cc261a8f1a9d9c1fb1fa378058185a5f2f9ca9"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "f9ebe825c41cb67b6783cc7f5c566ba640c29a7b8fbda3e194f1fd29fce464e2"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-unbound.pw.toml"
+hash = "a5bd79d85ed9c7812c4750342be4dcfb748df064160817257ff07b1f4fe6c3af"
+metafile = true
+
+[[files]]
+file = "shaderpacks/makeup-ultra-fast-shaders.pw.toml"
+hash = "085e943a04ac5a22edd988d41a73c8e95a11b93fc2036d8c49c74d32d482a463"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "2e325b7526d13257abf8ebca45b12f0bf181d21772e1527783eb6bd62a578504"
+metafile = true
+
+[[files]]
+file = "shaderpacks/solas-shader.pw.toml"
+hash = "022b3095357dcb19a4a22858e501f21a6231da82cf6828427d24fe42b628593a"
+metafile = true
+
+[[files]]
+file = "shaderpacks/super-duper-vanilla.pw.toml"
+hash = "d3e53ef693eacfc2ac9fccf377fbbf337cd3b9bf06c897d29412367922bfb24c"
 metafile = true

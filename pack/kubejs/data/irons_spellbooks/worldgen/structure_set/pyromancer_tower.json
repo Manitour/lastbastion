@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "irons_spellbooks:pyromancer_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1512684,
+    "spacing": 65,
+    "separation": 38,
+    "type": "integrated_api:advanced_random_spread",
+    "super_exclusion_zone": {
+      "other_set": "#lastbastion:large",
+      "chunk_count": 2
+    }
+  }
+}

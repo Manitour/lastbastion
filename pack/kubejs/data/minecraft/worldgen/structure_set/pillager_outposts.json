@@ -1,0 +1,24 @@
+{
+  "placement": {
+    "type": "integrated_api:advanced_random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "frequency": 0.2,
+    "frequency_reduction_method": "legacy_type_1",
+    "salt": 165745296,
+    "separation": 6,
+    "spacing": 24,
+    "super_exclusion_zone": {
+      "other_set": "#lastbastion:large",
+      "chunk_count": 2
+    }
+  },
+  "structures": [
+    {
+      "structure": "minecraft:pillager_outpost",
+      "weight": 1
+    }
+  ]
+}

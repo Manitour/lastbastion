@@ -77,6 +77,18 @@ FTB Chunks, Serene Seasons (+ GlitchCore), Stardew Fishing, Xaero's Minimap, Xae
 |---|---|---|---|---|---|
 | Fresh Animations | fresh-animations | HC1XRKGD (1.11.2) | req/unsup | Modrinth (resourcepack) | custom Terms of Use; file FreshAnimations_v1.11.2_1.20+.zip; no NeoForge/Forge loader (type resourcepack, 1.21.1 listed); needs EMF + ETF; installed into `resourcepacks/`; `pack/options.txt` enables it by default (`preserve = true` in index.toml: an options.txt the player already has is never overwritten) |
 
+## Shaders (added 2026-12-13, all client, pinned, none switched on)
+All contain Distant Horizons files. User's favourite so far: Photon.
+
+| name | slug | version id | for | source |
+|---|---|---|---|---|
+| Photon | photon-shader | BnGklH5y (v1.4) | strong PCs | Modrinth |
+| Complementary Unbound | complementary-unbound | 6R8q1g3h (r5.10.1) | strong PCs | Modrinth |
+| Solas | solas-shader | IsqhVpb8 (3.9) | strong PCs | Modrinth |
+| Complementary Reimagined | complementary-reimagined | fokAwHpM (r5.10.1) | medium PCs | Modrinth |
+| Super Duper Vanilla | super-duper-vanilla | m7R51bAE (1.3.9.h2) | medium to weak PCs | Modrinth |
+| MakeUp Ultra Fast | makeup-ultra-fast-shaders | lmC9ppNR (9.6b) | weak PCs | Modrinth |
+
 ## Sound (added S02b)
 | name | slug | version id | side | source | notes |
 |---|---|---|---|---|---|

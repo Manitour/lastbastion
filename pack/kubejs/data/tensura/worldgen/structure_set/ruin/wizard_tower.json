@@ -1,0 +1,34 @@
+{
+  "placement": {
+    "type": "integrated_api:advanced_random_spread",
+    "salt": 1456829307,
+    "separation": 15,
+    "spacing": 46,
+    "super_exclusion_zone": {
+      "other_set": "#lastbastion:large",
+      "chunk_count": 2
+    }
+  },
+  "structures": [
+    {
+      "structure": "tensura:ruin/wizard_tower/buried",
+      "weight": 1
+    },
+    {
+      "structure": "tensura:ruin/wizard_tower/burnt",
+      "weight": 1
+    },
+    {
+      "structure": "tensura:ruin/wizard_tower/frozen",
+      "weight": 1
+    },
+    {
+      "structure": "tensura:ruin/wizard_tower/rotted",
+      "weight": 1
+    },
+    {
+      "structure": "tensura:ruin/wizard_tower/ruined",
+      "weight": 1
+    }
+  ]
+}
