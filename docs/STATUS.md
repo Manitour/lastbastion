@@ -1,12 +1,12 @@
 # Status
-Current: S07 Danger and castle rules (built 2026-12-13, **waiting for the user test**, brief `slices/S07-danger.md`). Protected area from the user: X -111 to 175, Z -415 to 79. The user builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer in parallel. **Worldgen is frozen since 2026-12-13**
+Current: S08 Tutorial (not started, brief `slices/S08-tutorial.md` missing). Needs from the user: spawn point, rules wall, centre of the Memory Heart and of the Heart plaza, his OK for `docs/texts/3-rules-board.md`. He builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer in parallel. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
 ## Done
-- S05 World (2026-12-13): seed 3931107 with climate 3373, rings of 5,000 blocks, structure rules without overlaps, dimension locks, warp pads out, six shaders; user passed, worldgen frozen. Details in `pack/WORLDGEN.md`
 - S06 Rings (2026-12-13): war ledger, two keys, border per dimension, depot with sign, `/lb` commands; a ring opens by itself when both keys are done. User passed the test (funnel, Nether border, restart, Aether sealed in ring 2)
-- Older slices (S00 to S04b): `docs/STATUS-archive.md`
+- S07 Danger and castle rules (2026-12-13): monsters scale with distance, quiet castle zone, 90 % fewer spawns in liberated rings, castle protected at X -111 to 175, Z -415 to 79 (`/lb castle`). User passed the test; he did not say whether the fishing rod works in the castle
+- Older slices (S00 to S05): `docs/STATUS-archive.md`
 
 ## Open issues
 - FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet

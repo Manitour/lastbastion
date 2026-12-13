@@ -7,3 +7,4 @@
 - S03b Atlas (2026-12-12): Antique Atlas 4 through Sinytra Connector, shows only explored land plus claims; user passed the client test at 600 FPS (MSPT not reported). Surveyor settings are enforced by the server (`surveyor.toml`)
 - S04 Base configs (2026-12-12): user passed the test. Races, Apotheosis, Lootr, graves, fishing, default keys, team claims. Final evolutions are blocked by script until `/stage grant <player> lastbastion:late_ring`
 - S04b Combat swap (2026-12-13): Better Combat and Combat Roll instead of Epic Fight; user passed the test
+- S05 World (2026-12-13): seed 3931107 with climate 3373, rings of 5,000 blocks, structure rules without overlaps, dimension locks, warp pads out, six shaders; user passed, worldgen frozen. Details in `pack/WORLDGEN.md`
