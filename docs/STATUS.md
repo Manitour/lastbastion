@@ -1,21 +1,19 @@
 # Status
-Current: S06 Rings (built 2026-12-13, **waiting for the user test**, steps in `slices/S06-rings.md`); the user builds the castle (S10) in singleplayer in parallel. **Worldgen is frozen since 2026-12-13**
+Current: S07 Danger and castle rules (not started, brief `slices/S07-danger.md` missing). The user builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer in parallel; S07 needs two corners of the castle wall from him. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
 ## Done
-- S03 Stability (2026-12-12): user passed the play test: no crash, 600 FPS, TPS 20, median MSPT 7.4 with one player. Broken datapack files fixed, Distant Horizons radius 128. Iron's Spells first-person settings stay `true` (no clash found in the code)
-- S03b Atlas (2026-12-12): Antique Atlas 4 through Sinytra Connector, shows only explored land plus claims; user passed the client test at 600 FPS (MSPT not reported). Surveyor settings are enforced by the server (`surveyor.toml`)
-- S04 Base configs (2026-12-12): user passed the test. Races, Apotheosis, Lootr, graves, fishing, default keys, team claims. Final evolutions are blocked by script until `/stage grant <player> lastbastion:late_ring`
 - S04b Combat swap (2026-12-13): Better Combat and Combat Roll instead of Epic Fight; user passed the test
 - S05 World (2026-12-13): seed 3931107 with climate 3373, rings of 5,000 blocks, structure rules without overlaps, dimension locks, warp pads out, six shaders; user passed, worldgen frozen. Details in `pack/WORLDGEN.md`
-- Older slices (S00 to S02b): `docs/STATUS-archive.md`
+- S06 Rings (2026-12-13): war ledger, two keys, border per dimension, depot with sign, `/lb` commands; a ring opens by itself when both keys are done. User passed the test (funnel, Nether border, restart, Aether sealed in ring 2)
+- Older slices (S00 to S04): `docs/STATUS-archive.md`
 
 ## Open issues
 - FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet
 - Accepted by the user: small gaps under a few buildings (evoker fort 6996 -1294, forest den 7376 -1264, fortified village 7396 -576)
 - S12: some test servers with a brand-new world hung at "Saving worlds" on stop. Run 4 could not reproduce it (7 stops of 4 worlds, 1 to 14 s); S06 saw it once more (1 of 7 boots of a new world, 6 repeats clean); cause unknown, watch it on the live server. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server for up to 150 s: never use it on the live server
-- S06 limits: the ledger is saved with the world, so a crash loses keys and deliveries since the last save. The ledger overrides `/stage` and `/worldborder` at a restart. Untested until the user test: real client at the Nether border, singleplayer, Create funnels and trains at the depot
+- S06 limits: the ledger is saved with the world, so a crash loses keys and deliveries since the last save. The ledger overrides `/stage` and `/worldborder` at a restart. Still untested (S12): singleplayer, Create trains at the depot, a survival player who logs in outside the border
 - S06 for S09/S11: `LB.turnKey`, `LB.state`, `LB.onDepotBatch`; numbers in `s06_rings_config.js`. Twilight Forest border is 8 times the Overworld (its scale), Undergarden 1/4, Aether 1/1
 - S04b limits: farm animals can be hit by a sweep, tamed Tensura mobs too while their owner is offline; the team rule needs two players (S12). Roll key: left of 1 on new installs, existing players set it by hand; Tensura has its own dodge on V
 - Punchy's jar asks AI tools not to analyse its code: workers leave that jar alone
@@ -54,7 +52,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Later chapters: Create Aeronautics + Sable, Deeper and Darker, Eternal Starlight
 - Workers: the manager picks the model per slice (builder Opus by default, Sonnet for simple config work; researcher Sonnet)
 - Test server: local and private; join with `127.0.0.1:25565` (`localhost` gets refused)
-- NeoForge version: 21.1.268 (server and Prism instance "LB-dev")
+- NeoForge version: 21.1.268. **The user plays and tests in the Prism instance "Last Bastion"**; "LB-dev" is the empty one from S00, without mods
 - Live server: Birdflop EU, 20 GB, run by the host friend
 - Special services exist only in the castle (see docs/DESIGN.md)
 - Support session "LB Support" (pinned, Sonnet, read-only) handles how-to questions

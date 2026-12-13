@@ -2,7 +2,7 @@
 Goal: the starting castle at 0,0 with every launch room (`docs/DESIGN.md` section 9). It may look unfinished: it is the last refuge and grows with every chapter.
 
 ## Where to build
-1. Prism → "LB-dev" → Play → Singleplayer → Create New World. Name `LB-Castle`, Creative, Allow Commands on, seed `3931107`.
+1. Prism → "Last Bastion" → Play → Singleplayer → Create New World. Name `LB-Castle`, Creative, Allow Commands on, seed `3931107`.
 2. `/tp 0 120 0`, then `/gamerule doDaylightCycle false` and `/gamerule doMobSpawning false`.
 3. Stay inside 400 blocks of 0,0: no structures spawn there, and exactly this part is copied into the live world later (4 region files, -512 to 511).
 4. Copy the folder `saves/LB-Castle` every evening. No heavy machines, no items in chests.
