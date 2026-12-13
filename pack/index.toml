@@ -127,7 +127,7 @@ hash = "81c33c34b1e93b77ed33be143e90dca6cb36677aef61018e4a8c355f66e18511"
 
 [[files]]
 file = "kubejs/assets/lastbastion/lang/en_us.json"
-hash = "341d54516f336b3fbf97fd0f3e310b1f4ffed3b597868ac49aeff7ec62ed57d7"
+hash = "0acbefa85d29e992449730b17e49ca7d61be5895e6e6226f44f38ac9a8a04cb1"
 
 [[files]]
 file = "kubejs/assets/tensura/blockstates/labyrinth_lamp.json"
@@ -374,6 +374,30 @@ file = "kubejs/data/irons_spellbooks/worldgen/structure_set/pyromancer_tower.jso
 hash = "44ca3d2546ab4ab8a1fd169b1690151316989f5a6a991ca50dcb839dcb334e3c"
 
 [[files]]
+file = "kubejs/data/lastbastion/advancement/conscripted.json"
+hash = "d56e790033730930197c2136df45f600e276b1a04ad690823d261758834bf227"
+
+[[files]]
+file = "kubejs/data/lastbastion/advancement/first_defense.json"
+hash = "1e4441263171ed7cb4aec71efad5cda9f51b0d55829df07d99e2cf5a4d2e4dbe"
+
+[[files]]
+file = "kubejs/data/lastbastion/gateways/city_heart_large.json"
+hash = "247d82a716fe1f287178591875c1430f3b7cad01e287d685a9f2ea52ef055312"
+
+[[files]]
+file = "kubejs/data/lastbastion/gateways/city_heart_medium.json"
+hash = "9cfaf1404b0bec2a0b1ec440a879a7e68ed0c49c2a5bde6fb6789559188ccc0c"
+
+[[files]]
+file = "kubejs/data/lastbastion/gateways/city_heart_small.json"
+hash = "0942e79f1384c9a4f7d3927beb5c1f22aae4ad275426892c6e61901d9a51e31c"
+
+[[files]]
+file = "kubejs/data/lastbastion/gateways/memory_heart.json"
+hash = "737a251cca2078c6278acd59c09a35ce0d5751e35a8065632f9ac1cec8cb342c"
+
+[[files]]
 file = "kubejs/data/lastbastion/tags/entity_type/only_aimed_hits.json"
 hash = "0d308e7db4800655841645017582ded9e691289496777e5b0cb20efecac7c8f7"
 
@@ -587,11 +611,11 @@ hash = "ed13e74a9f39dee2cadd19f5267089a2a65996b441578b7a622c301f6723d81f"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s05_world_spawn.js"
-hash = "e638d84297b0bea40868c379b754e2ba467a745bf135771b0fb69b0378423ebc"
+hash = "4144dcb46ec4273acc86da7cc99846d8535bcef893c79b62ffdaed867e74d91f"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_commands.js"
-hash = "13faefb22bf6983fec0f8f2dad3f3526463881a2ddf4ea77658a9c724a078c1f"
+hash = "6df55adc1005380ffc435e19f7fc20a27ff7621853fa9d6ddd359c8f886b6259"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_depot.js"
@@ -616,6 +640,22 @@ hash = "0693321ffeeb4812eded366ab8e19a8da45822645a27133ba95526d83a8e59b8"
 [[files]]
 file = "kubejs/server_scripts/lb/s07_danger_config.js"
 hash = "ea7b60345010de15a51a57c5e41c8c2e03f74b785481f32a475b0a611a048fb3"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s08_commands.js"
+hash = "9a3784f7f563b57dab22b306094961697534a9466459c799844d30cee3811194"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s08_defense.js"
+hash = "f2ff8a9a902fde3dbb855f5e38abdc3cf77a0d9b36134b8523fb0813c98e0195"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s08_tutorial.js"
+hash = "b9e035f1c2dd54cfbb1a728e9020c594e4463ad2398fd84deb255040234955a3"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s08_tutorial_config.js"
+hash = "646bb82db306a4b33fc0ed9ace819f339c24f69522621751a4617b64c6404285"
 
 [[files]]
 file = "kubejs/startup_scripts/lb/s04_final_evolutions.js"

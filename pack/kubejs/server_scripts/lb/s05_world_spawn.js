@@ -1,4 +1,4 @@
-// S05 world spawn on the surface at 0,0 with spawn radius 0, set once per world (S08 moves it into the hall)
+// S05 world spawn on the surface at 0,0 with spawn radius 0, set once per world (/lb hall spawn of S08 moves it for good)
 const $Heightmap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const $BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 const $GameRules = Java.loadClass('net.minecraft.world.level.GameRules')

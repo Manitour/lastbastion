@@ -1,0 +1,39 @@
+{
+  "size": "medium",
+  "color": "#B03A2E",
+  "waves": [
+    {
+      "entities": [
+        { "entity": "minecraft:zombie", "count": 4, "finalize_spawn": false, "nbt": "{ArmorItems:[{},{},{},{id:\"minecraft:leather_helmet\",count:1,components:{\"minecraft:unbreakable\":{},\"minecraft:dyed_color\":{rgb:5910570}}}]}" }
+      ],
+      "modifiers": [],
+      "rewards": [],
+      "max_wave_time": 3600,
+      "setup_time": 100
+    },
+    {
+      "entities": [
+        { "entity": "minecraft:zombie", "count": 3, "finalize_spawn": false, "nbt": "{ArmorItems:[{},{},{},{id:\"minecraft:leather_helmet\",count:1,components:{\"minecraft:unbreakable\":{},\"minecraft:dyed_color\":{rgb:5910570}}}]}" },
+        { "entity": "minecraft:skeleton", "count": 2, "finalize_spawn": false, "nbt": "{HandItems:[{id:\"minecraft:bow\",count:1},{}],ArmorItems:[{},{},{},{id:\"minecraft:leather_helmet\",count:1,components:{\"minecraft:unbreakable\":{},\"minecraft:dyed_color\":{rgb:5910570}}}]}" }
+      ],
+      "modifiers": [],
+      "rewards": [],
+      "max_wave_time": 3600,
+      "setup_time": 100
+    },
+    {
+      "entities": [
+        { "entity": "minecraft:spider", "count": 2, "finalize_spawn": false },
+        { "entity": "minecraft:husk", "count": 1, "finalize_spawn": false, "nbt": "{ArmorItems:[{id:\"minecraft:iron_boots\",count:1},{id:\"minecraft:iron_leggings\",count:1},{id:\"minecraft:iron_chestplate\",count:1},{id:\"minecraft:iron_helmet\",count:1}],CustomName:'{\"translate\":\"lastbastion.mob.breaker\",\"fallback\":\"Breaker\"}',attributes:[{id:\"minecraft:generic.max_health\",base:40.0d}],Health:40.0f}" }
+      ],
+      "modifiers": [],
+      "rewards": [],
+      "max_wave_time": 4800,
+      "setup_time": 100
+    }
+  ],
+  "rewards": [],
+  "failures": [],
+  "rules": { "spawn_range": 8, "leash_range": 24, "allow_discarding": false, "remove_mobs_on_failure": true, "default_drop_chance": 0 },
+  "boss_event": { "mode": "boss_bar", "fog": false }
+}

@@ -1,16 +1,16 @@
 # Status
-Current: S08 Tutorial (not started, brief `slices/S08-tutorial.md` missing). Needs from the user: spawn point, rules wall, centre of the Memory Heart and of the Heart plaza, his OK for `docs/texts/3-rules-board.md`. He builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer in parallel. **Worldgen is frozen since 2026-12-13**
+Current: S09 Story bosses (not started, brief `slices/S09-bosses.md` missing). Boss spots are fixed, see Decisions. The user builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer in parallel. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
 ## Done
-- S06 Rings (2026-12-13): war ledger, two keys, border per dimension, depot with sign, `/lb` commands; a ring opens by itself when both keys are done. User passed the test (funnel, Nether border, restart, Aether sealed in ring 2)
 - S07 Danger and castle rules (2026-12-13): monsters scale with distance, quiet castle zone, 90 % fewer spawns in liberated rings, castle protected at X -111 to 175, Z -415 to 79 (`/lb castle`). User passed the test; he did not say whether the fishing rod works in the castle
-- Older slices (S00 to S05): `docs/STATUS-archive.md`
+- S08 Tutorial (2026-12-13): hall with rules panel and accept button, kit once, Memory Heart (3 waves, reward once), city heart event in three sizes, no losses on death in the castle, `/lb hall`, `/lb heart`, `/lb plaza`, `/lb defense`, `/rules`. Quest hooks: advancements `lastbastion:conscripted` and `lastbastion:first_defense`. User passed the test
+- Older slices (S00 to S06): `docs/STATUS-archive.md`
 
 ## Open issues
-- FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet
-- Accepted by the user: small gaps under a few buildings (evoker fort 6996 -1294, forest den 7376 -1264, fortified village 7396 -576)
+- FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet. Freezes under a second every few seconds in singleplayer (2026-12-13): suspected Java memory cleanup (8 GB, default G1) plus Distant Horizons on 16 threads; user tries 12 GB, generational ZGC and a lower Distant Horizons CPU load. If it helps, put both into the player instance (S13)
+- S08 limits: untested are two real players (S12), the hall door as a non-admin, ravagers trampling. Memory Heart wave 2 stays as it is (user passed it, 2026-12-13; a simple bot with the kit won 2 of 4 on easy): watch it in the closed test. Event kills count for the soul star of Bosses of Mass Destruction (1 per 50 kills). The places are saved with the world, so set them again on the live server (commands in `slices/S10-castle.md`). Local difficulty is easy; the live difficulty is not decided
 - S12: some test servers with a brand-new world hung at "Saving worlds" on stop. Run 4 could not reproduce it (7 stops of 4 worlds, 1 to 14 s); S06 saw it once more (1 of 7 boots of a new world, 6 repeats clean); cause unknown, watch it on the live server. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server for up to 150 s: never use it on the live server
 - S06 limits: the ledger is saved with the world, so a crash loses keys and deliveries since the last save. The ledger overrides `/stage` and `/worldborder` at a restart. Still untested (S12): singleplayer, Create trains at the depot, a survival player who logs in outside the border. For S09/S11: `LB.turnKey`, `LB.state`, `LB.onDepotBatch`; numbers in `s06_rings_config.js`. Twilight Forest border is 8 times the Overworld (its scale), Undergarden 1/4, Aether 1/1
 - S07 limits: only melee damage scales with distance, not arrows, spells or explosions. Ender pearls, gem case, library, XP bottles, clipboard and linked controller are blocked in the castle. Shop owners must lock their Create network. Admins build in the castle with `/oclaims admin-mode`. Singleplayer worlds get no protection until `/lb castle set`

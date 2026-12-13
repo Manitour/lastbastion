@@ -1,29 +1,27 @@
-# DRAFT (local AI, checked by the manager, not by the user): 3-rules-board
+# Rules board (approved by the user, 2026-12-13)
 
-**BE RESPECTFUL**
-Treat others well. We are survivors, not enemies.
+**1. BE RESPECTFUL**
+No insults, no hate, no spam. Chat and voice.
 
-**NO GRIEFING**
-Do not break blocks or take items from others.
+**2. NO GRIEFING**
+Don't break, steal or kill what belongs to others, claimed or not.
 
-**NO CHEATS**
-No x-ray, duplication, or mods not on the list.
+**3. NO CHEATS**
+No x-ray, no duplication, no hacked clients. Extra mods: ask first.
 
-**NO PVP IN CASTLE**
-Put weapons away. Fight monsters, not survivors, here.
+**4. NO PVP IN THE CASTLE**
+Fight monsters here, not survivors.
 
-**BUILD OUTSIDE**
-No building or heavy machines in the castle. Build outside.
+**5. BUILD OUTSIDE**
+No building and no machines inside the castle.
 
-**CLAIM WITH TEAM**
-Claim your land with your team, so others cannot break it.
+**6. CLAIM WITH YOUR TEAM**
+Claim your land, so nobody else can change it.
 
-**NO LAG MACHINES**
-Turn off machines you do not use. Lag hurts everyone.
+**7. NO LAG MACHINES**
+Switch off what you don't use.
 
-**REPORT BUGS**
-Tell staff about errors. Using bugs is banned.
+**8. REPORT BUGS**
+Tell an admin. Using a bug for profit is cheating.
 
-I ACCEPT THE RULES
-I AGREE TO SERVE
-RULES UNDERSTOOD
+Button: **I ACCEPT AND SERVE**

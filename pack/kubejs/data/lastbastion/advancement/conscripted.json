@@ -1,0 +1,10 @@
+{
+  "display": {
+    "icon": { "id": "minecraft:shield" },
+    "title": { "translate": "lastbastion.advancement.conscripted", "fallback": "Conscripted" },
+    "description": { "translate": "lastbastion.advancement.conscripted.text", "fallback": "Accept the rules of the Bastion" },
+    "background": "minecraft:textures/block/stone_bricks.png",
+    "announce_to_chat": false
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

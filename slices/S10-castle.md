@@ -37,3 +37,6 @@ Protected area (user, 2026-12-13): X -111 to 175, Z -415 to 79. Coordinates need
 
 ## Done when
 The user walks from the spawn to every room without help, and the manager has all coordinates.
+
+## Set the places (S08 commands, admin, on the server that holds the real castle)
+`/lb hall spawn` (stand there, look the way new players should look) · `/lb hall area <x1 y1 z1> <x2 y2 z2>` (must contain the spawn) · `/lb hall board` (look at the middle of a wall, panel about 8 x 3) · `/lb hall button`, `/lb heart button` (look at the button) · `/lb heart center`, `/lb plaza center` (stand there) · check with `/lb hall`

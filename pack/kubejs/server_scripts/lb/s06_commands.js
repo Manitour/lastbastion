@@ -29,6 +29,8 @@
     }
   }
 
+  lb.command = { run: run, reply: reply, fail: fail } // for s08_commands.js
+
   const pad = value => (value < 10 ? '0' : '') + value
   const timeOf = millis => {
     const date = new Date(millis)

@@ -1,0 +1,10 @@
+{
+  "parent": "lastbastion:conscripted",
+  "display": {
+    "icon": { "id": "minecraft:iron_sword" },
+    "title": { "translate": "lastbastion.advancement.first_defense", "fallback": "First Defense" },
+    "description": { "translate": "lastbastion.advancement.first_defense.text", "fallback": "Survive three waves at a Heart" },
+    "announce_to_chat": false
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}
