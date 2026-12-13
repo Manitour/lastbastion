@@ -60,5 +60,12 @@
   "lastbastion.status.ready": "Both keys are turned: ring %s is ready. An admin opens it.",
   "lastbastion.status.admin": "Mode %s, %s depot containers, %s depot signs, Nether border at %s blocks.",
   "lastbastion.mode.set": "Mode: %s.",
-  "lastbastion.mode.ready": "Ring %s is ready. Open it with /lb open %s."
+  "lastbastion.mode.ready": "Ring %s is ready. Open it with /lb open %s.",
+
+  "lastbastion.castle.show": "The castle protection goes from %s %s to %s %s (%s chunks).",
+  "lastbastion.castle.none": "There is no castle protection. Set it with /lb castle set <x1> <z1> <x2> <z2>.",
+  "lastbastion.castle.too_big": "That area is too big for the castle protection.",
+  "lastbastion.castle.cleared": "The castle protection is gone. It stays away until /lb castle set.",
+  "lastbastion.castle.closed": "This belongs to the Bastion. Only the depot takes goods.",
+  "lastbastion.castle.denied": "You can't do that inside the Bastion."
 }

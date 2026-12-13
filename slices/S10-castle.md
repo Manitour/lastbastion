@@ -33,7 +33,7 @@ Leave 4 or 5 empty plots (ruins, tents) for later: appraiser, Quartermaster, hom
 
 ## Dates
 Dec 14 outlines in wool, coordinates to the manager · Dec 17 walls, plaza, Conscription Hall · Dec 19 rooms 3 to 6 · Dec 20 rest, walkthrough.
-Coordinates needed: two corners of the wall (S07), spawn point, rules wall, centre of the plaza and of the Memory Heart (S08), depot chest and sign (S06).
+Protected area (user, 2026-12-13): X -111 to 175, Z -415 to 79. Coordinates needed: spawn point, rules wall, centre of the plaza and of the Memory Heart (S08), depot chest and sign (S06).
 
 ## Done when
 The user walks from the spawn to every room without help, and the manager has all coordinates.

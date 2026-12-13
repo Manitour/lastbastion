@@ -39,7 +39,7 @@ hash = "9fb706e2885a815fe29e2fdbf3edc42f6559ca54ee9d2f0be0341b24aaa8feb7"
 
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "8fc302871413a760885a063bc8cc10ec20801cb3ec833432c1ff2b8737e63c44"
+hash = "62d82b333db00f10102c545e10cf47c3b1e2f8b6cbbdbabc9ce43ba37bfb114e"
 
 [[files]]
 file = "config/progressivestages/progressivestages.toml"
@@ -127,7 +127,7 @@ hash = "81c33c34b1e93b77ed33be143e90dca6cb36677aef61018e4a8c355f66e18511"
 
 [[files]]
 file = "kubejs/assets/lastbastion/lang/en_us.json"
-hash = "bba9d260ef06e375eb8c63a84c308ceb29687166fa7efe774cc7664518740c84"
+hash = "341d54516f336b3fbf97fd0f3e310b1f4ffed3b597868ac49aeff7ec62ed57d7"
 
 [[files]]
 file = "kubejs/assets/tensura/blockstates/labyrinth_lamp.json"
@@ -591,7 +591,7 @@ hash = "e638d84297b0bea40868c379b754e2ba467a745bf135771b0fb69b0378423ebc"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_commands.js"
-hash = "031a59f5f829d788250d74eedd662790947b1e0b32b5ef523d1438dd3290903d"
+hash = "13faefb22bf6983fec0f8f2dad3f3526463881a2ddf4ea77658a9c724a078c1f"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_depot.js"
@@ -604,6 +604,18 @@ hash = "c49550aa0fc3d1133bb806796e209321df692d1238d20922ff9165ffcfb30f43"
 [[files]]
 file = "kubejs/server_scripts/lb/s06_rings_config.js"
 hash = "03724f9be0a45a9f262e0290dd878070f129818f55a93cd433645d2fa2dcf7c3"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s07_castle.js"
+hash = "917481cf7e64a8ec6f7a2a650fd22b513712b867225250e11dea4f954b553b2e"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s07_danger.js"
+hash = "0693321ffeeb4812eded366ab8e19a8da45822645a27133ba95526d83a8e59b8"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s07_danger_config.js"
+hash = "ea7b60345010de15a51a57c5e41c8c2e03f74b785481f32a475b0a611a048fb3"
 
 [[files]]
 file = "kubejs/startup_scripts/lb/s04_final_evolutions.js"

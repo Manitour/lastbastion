@@ -136,6 +136,24 @@
   }
   const depotReset = context => reply(context, yellow('lastbastion.depot.reset', [String(lb.depot.reset(context.getSource().getServer()))]))
 
+  const showCastle = context => {
+    const area = lb.castle.areaOf(context.getSource().getServer())
+    if (!area) return fail(context, text('lastbastion.castle.none'))
+    const chunks = lb.castle.chunksOf(area)
+    const corners = [chunks.x1 * 16, chunks.z1 * 16, chunks.x2 * 16 + 15, chunks.z2 * 16 + 15, lb.castle.countOf(area)]
+    context.getSource().sendSystemMessage(yellow('lastbastion.castle.show', corners.map(value => String(value))))
+    return 1
+  }
+  const setCastle = context => {
+    const corners = ['x1', 'z1', 'x2', 'z2'].map(name => $Integer.getInteger(context, name))
+    if (!lb.castle.set(context.getSource().getServer(), corners[0], corners[1], corners[2], corners[3])) return fail(context, text('lastbastion.castle.too_big'))
+    return showCastle(context)
+  }
+  const clearCastle = context => {
+    if (!lb.castle.clear(context.getSource().getServer())) return fail(context, text('lastbastion.castle.none'))
+    return reply(context, yellow('lastbastion.castle.cleared'))
+  }
+
   ServerEvents.commandRegistry(event => {
     const Commands = event.commands
     const admin = name => Commands.literal(name).requires(source => source.hasPermission(2))
@@ -148,6 +166,8 @@
     const place = (name, kind) => Commands.literal(name).executes(run(register(kind, false)))
       .then(Commands.argument('pos', $PosArgument.blockPos()).executes(run(register(kind, true))))
 
+    const corner = name => Commands.argument(name, $Integer.integer())
+
     event.register(Commands.literal('lb')
       .then(Commands.literal('status').executes(run(status)))
       .then(admin('key').then(keyRing))
@@ -156,6 +176,9 @@
       .then(admin('mode')
         .then(Commands.literal('admin').executes(run(setMode('admin'))))
         .then(Commands.literal('auto').executes(run(setMode('auto')))))
+      .then(admin('castle').executes(run(showCastle))
+        .then(Commands.literal('clear').executes(run(clearCastle)))
+        .then(Commands.literal('set').then(corner('x1').then(corner('z1').then(corner('x2').then(corner('z2').executes(run(setCastle))))))))
       .then(admin('depot')
         .then(place('set', 'containers'))
         .then(place('sign', 'signs'))
