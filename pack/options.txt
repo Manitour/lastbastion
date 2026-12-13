@@ -1,5 +1,5 @@
 version:3955
 resourcePacks:["vanilla","mod_resources","file/FreshAnimations_v1.11.2_1.20+.zip"]
 incompatibleResourcePacks:[]
-key_key.epicfight.lock_on:key.keyboard.unknown
+key_keybinds.combat_roll.roll:key.keyboard.grave.accent
 key_key.antique_atlas.open:key.keyboard.comma

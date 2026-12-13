@@ -22,10 +22,9 @@ terrablender
 patchouli
 
 ## Combat
-epic-fight
-#? Epic Fight 21.x for NeoForge 1.21.1: Modrinth or CurseForge only?
+better-combat
+combat-roll
 punchy
-#? Find "Epic Fight X Punchy! Neo" (the user tested Epic Fight with Punchy)
 
 ## RPG
 tensura-reincarnated
@@ -86,7 +85,7 @@ modernfix
 ferrite-core
 entityculling
 spark
-#? Client: Sodium for NeoForge and Iris? Check them with Epic Fight first-person and shaders
+#? Client: Sodium for NeoForge and Iris? Check them with Better Combat first-person and shaders
 
 ## Dev only (not in the pack)
 #? WorldEdit for NeoForge 1.21.1, to place the castle

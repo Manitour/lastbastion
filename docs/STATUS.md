@@ -1,5 +1,5 @@
 # Status
-Current: S05 World (run 2d done: seed 3931107 with climate 3373 "lavender" is in the pack, the user judges it; other climates 24166 green highland, 33924 woodland; maps `exports/maps/climate-*.png`; after his yes: run 3, brief `slices/S05-world.md`) and S04b Combat swap (builder working, brief `slices/S04b-combat.md`)
+Current: S04b Combat swap (built, user tests) and S05 run 3 (world rules, builder working, brief `slices/S05-world.md`)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -13,7 +13,9 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S04 Base configs (2026-12-12): user passed the test. Races, Apotheosis, Lootr, graves, fishing, default keys, team claims. Final evolutions are blocked by script until `/stage grant <player> lastbastion:late_ring`
 
 ## Open issues
-- S04b Combat swap (brief `slices/S04b-combat.md`): starts when S05 run 2d is finished. Combat Roll is approved
+- S12: at least 3 of about 22 stops on brand-new worlds hung at "Saving worlds", one thread dump points to Tensura's Labyrinth generation. Let a new world run a few minutes before the first stop, and watch it on the live server
+- S04b limits: farm animals can be hit by a sweep, tamed Tensura mobs too while their owner is offline; the team rule needs two players (S12). Roll key: left of 1 on new installs, existing players set it by hand; Tensura has its own dodge on V
+- Punchy's jar asks AI tools not to analyse its code: workers leave that jar alone
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
 - S13: check whether a CurseForge app export is possible for players
@@ -22,17 +24,17 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S04 limits: no "Too Expensive" at the anvil; explosions make spawners unstable; IDAS containers without a loot table are first come, first served; Lootr's 7 days count only while the server runs
 - S05: 10 IDAS loot tables fail to load (unknown item IDs, probably from mods not in the pack) in 5 structures: Archmages Tower, Dread Citadel, Enchanting Tower, Haunted Manor, Labyrinth. Switch these structures off or fix their loot before worldgen freezes
 - S06: Minecraft doesn't scale the world border per dimension. S06 must set the Nether border itself (overworld size / 8), or the ring 4 Nether bosses (from 1,875) are reachable too early
-- S05 status: structures, locks, locators, spawn built for the old ring size; run 2 added the terrain mods (values and sampler data in `pack/WORLDGEN.md`); test seed 21116 (91% connected land within 15,000, old contenders, only valid with the run 2b terrain: 24695 (best: 95% connected, mountain to y 267 next to 0,0, Ancient Forest at 0,0, village 822, Labyrinth 1,226), 27981 (87%, sea 1,000 away), 20491 (87%, snow at 0,0, Labyrinth 5,445); maps in `exports/maps/`). The user flies around and tunes; run 3 (5,000-block rings, warp pads, seed search) starts only after he likes the terrain. Discuss mods and world choices with him before starting workers
 - S12: rings 1 to 3 are now 30,000 x 30,000 blocks (3.5 million chunks): very roughly 17 to 26 hours of pregeneration and 25 GB. Ask the host friend about disk space; pregenerate ring 1 first
 - S12: delete ProgressiveStages' 50 example stages on the live server (`config/progressivestages/stages`; some lock the enchanting table)
 - S12 closed test: two-player checks from S04 step 7 if the user tested alone. Claims made before joining a team stay personal; only team owner and officers can claim
 - A mod added later needs its enchantments in `apotheosis/enchantments.cfg`, or their max level rises
-- S12 closed test: every modded armour set and Tensura size in battle mode, Fresh Animations on zombies/skeletons/piglins, Tensura skills still hurt mobs inside the castle claim
+- S12 closed test: every modded armour set and Tensura size with Better Combat swings, Fresh Animations on zombies/skeletons/piglins, Tensura skills still hurt mobs inside the castle claim
 - S12 closed test: atlas tiles in modded biomes (63 have no tile of their own: Twilight Forest, Undergarden, Aether, Tensura, Mysticism); the S03b test reported none missing
 - S13: the player instance zip must contain `packwiz-installer.jar` and use `--bootstrap-no-update` in the pre-launch command; otherwise GitHub's limit (60 requests per hour per IP) blocks the start with a 403 (seen 2026-12-12)
-- Key defaults (atlas on comma, lock-on unbound) reach only fresh installs; the user's own instance keeps its old keys
+- Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- World: seed 3931107 with climate 3373 "lavender", terrain mods Tectonic, Terralith, Biomes O' Plenty with the values in `pack/WORLDGEN.md`. No more terrain or climate changes; user, 2026-12-13
 - Better Combat and Combat Roll replace Epic Fight and all its add-ons; user and host friend, 2026-12-13
 - Rings are 5,000 blocks wide each (ring 1 to 5,000, ring 7 to 35,000); new blocks and large biomes wanted, Tectonic liked; Biomes O' Plenty preferred over Biomes We've Gone; water is fine but no long empty sailing (Tectonic `ocean_offset`: default -0.8, above -0.45 no deep oceans, above -0.2 none; `continents_scale` default 0.13, higher = smaller oceans). Approved: Tectonic, Terralith and Biomes O' Plenty together. Castle at 0,0 in the middle of a continent; user, 2026-12-12
 - Tensura warp pads: no recipe and none in the world (trains stay important). Iron's Pocket Dimension spell: unlocked from the start; user, 2026-12-12

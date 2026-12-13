@@ -21,16 +21,16 @@ The user loves the shape of 3931107 (moat island, C-shaped range, `exports/maps/
 - **Nice:** the world gets harsher further out; the castle mountains stay green at the foot; at least 10 land biomes in ring 1.
 - **Result:** the best 3 climates with clearly different styles. For each a biome map of the middle 2,400 blocks and of 10,000 blocks in `exports/maps/climate-<n>*.png`, and the distances from a real boot with `/locate`.
 
-## Run 3: world rules and seed (builder, only after the user likes the terrain)
-1. Ring width 5,000. First ring distances: 400, 5,000, 10,000, 15,000. Nether divided by 8, ring 4 from 1,875. Sorting stays. Add the structures of the new mods (`-Check`).
-2. Tensura warp pads: no recipe, no loot, none in the world. In a village structure, replace only the pad. Iron's Pocket Dimension: unlocked.
-3. Check the three new mods for locators.
-4. Seed search, as fast as possible: compiled Java on all CPU cores but two, cheapest test first, stop a seed at its first failed must-have, finer grid only for survivors, results saved so that it can run for hours in the background. Stages: continent shape, terrain at 0,0, biomes, structures, real worlds for the best 3.
-   - **Must (user):** rings 1 to 3 on one continent: the land connected to 0,0 covers at least 85% of the area within 15,000 (bays and lakes are fine, no ring is cut off by sea). Fortress at 0,0 as described in run 2c (river island in a small valley inside a C-shaped mountain range).
-   - **Must (bosses and progress):** open, fairly flat land between 3,000 and 4,500 (Orc War Camp); a snowy biome between 10,000 and 15,000 (Frostmaw); Ancient Forest, a village and the Labyrinth entrance within 5,000.
-   - **Nice:** a river or lake at the foot of the mountain, a dark or swampy biome in ring 2 (Catacombs), a coast shortly after 15,000. The waterfall itself is built by hand.
-5. Seed 3931107: the nearest natural Labyrinth entrance is 8,737 blocks away in every climate. Test whether `/place structure tensura:labyrinth/labyrinth_tree` gives a working entrance, and suggest a spot in ring 1. A land strip of 12 to 16 blocks in the south-east of the moat stays: the user digs it away.
-6. Proof with `/locate structure` for 2 structures per ring, `pack/WORLDGEN.md` updated (max 60 lines).
+## Run 3: world rules (builder, starts when S04b is finished, 60 minutes)
+Fixed by the user on 2026-12-13: seed 3931107 with climate 3373 (lavender). Don't change any terrain, climate or biome file.
+1. **Seed** into `server/server.properties`, and `tools/sync-server.ps1` keeps it.
+2. **Ring width 5,000.** First ring distances: 400, 5,000, 10,000, 15,000. Nether divided by 8, ring 4 from 1,875. Sorting stays. Sort the structures of Terralith, Tectonic and Biomes O' Plenty (`-Check` lists them).
+3. **Tensura warp pads:** no recipe, no loot, none in the world. In a village structure, replace only the pad. **Iron's Pocket Dimension:** unlocked.
+4. **Locators:** check the three terrain mods for items, trades and loot that point to biomes or structures.
+5. **Labyrinth:** no natural entrance in ring 1 (nearest 8,737). Test whether `/place structure tensura:labyrinth/labyrinth_tree` gives a working entrance and suggest a spot between 1,000 and 3,000 blocks from 0,0.
+6. **Story boss spots:** suggest coordinates for the Orc War Camp (open, fairly flat, 3,000 to 4,500 out), the Catacombs (ring 2, dark or swampy) and Frostmaw (low snowy land, 10,000 to 15,000). Coordinates only, place nothing.
+7. **Proof** in a fresh world: `/locate structure` for 2 structures per ring, village in ring 1, locks and spawn still work, Done without new errors.
+8. `pack/WORLDGEN.md` updated (max 60 lines): final values, seed, climate, how to recreate the world on the live server. Delete `server/world-21116`, `server/world-21116-run2b` and `server/world-climate-3373`, keep `server/world-s04`.
 
 ## Rules
 - **60 minutes per run**, by the clock (`date`). At the limit stop, shut down your servers, report what is missing. One server at a time, at most 3 config variants.
@@ -38,4 +38,4 @@ The user loves the shape of 3931107 (moat island, C-shaped range, `exports/maps/
 - If port 25565 is in use, the user runs the server: don't stop it. Don't commit or push.
 
 ## Done when
-The user passes the checklist in a fresh world and has picked the seed. Then: **worldgen frozen**.
+The user passes the checklist in a fresh world. Then: **worldgen frozen**.

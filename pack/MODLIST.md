@@ -1,27 +1,28 @@
-# MODLIST (S01, updated S02b 2026-12-12) - Minecraft 1.21.1 NeoForge 21.1.268
+# MODLIST (S01, updated S02b 2026-12-12, S04b 2026-12-13) - Minecraft 1.21.1 NeoForge 21.1.268
 
 Checked against the Modrinth API (loader neoforge, game version 1.21.1). S01 rows 2026-12-10; S02b rows 2026-12-12 (`tools/modrinth-check.ps1` plus direct version/dependency queries and jar `neoforge.mods.toml` reads). Version id = Modrinth version id. Side = Modrinth client/server value (req = required, opt = optional, unsup = unsupported); "pack side" is given in notes where it differs. CF = CurseForge only. Licenses are Modrinth license ids unless stated. Dependencies below are from Modrinth metadata plus the jar's own mods.toml where noted.
 
 ## Decisions for the user (still open)
-1. **CurseForge-only mods** (no Modrinth NeoForge 1.21.1 build, packwiz curseforge source): FTB Library 2101.1.41, FTB Teams 2101.1.12, FTB Quests 2101.1.41, The Twilight Forest 4.8.3344, Epic Fight X Punchy! Neo, and new: Epic Fight - Auto Combat 1.1.1 (CF file 9368107, All Rights Reserved, client). FTB Teams now also serves as the party system for Open Parties and Claims, so it stays. Auto Combat: CF project id 1727787; its mods.toml needs only Epic Fight [21.14,) on the client.
+1. **CurseForge-only mods** (no Modrinth NeoForge 1.21.1 build, packwiz curseforge source): FTB Library 2101.1.41, FTB Teams 2101.1.12, FTB Quests 2101.1.41, The Twilight Forest 4.8.3344. FTB Teams now also serves as the party system for Open Parties and Claims, so it stays.
 2. **Tensura Mysticism / Ascension:** single races (and the Ascension Hyperbolic Chamber) cannot be disabled by any documented option (UNVERIFIED). Probably needs a KubeJS/datapack restriction or an in-game check. Accept the risk?
 3. **Cataclysm (L_Ender's) is CC-BY-NC-ND-4.0.** Pack stays a reference list (launcher downloads, no bundled jar). Ask the author if the pack is monetised. Confirm.
 4. **Beta builds in the pack:** Rhino, TerraBlender, Undergarden, Jade, Simple Voice Chat, Owo-lib, and new Open Parties and Claims 0.34.1, Sound Physics Remastered 1.5.5, Sinytra Connector 2.0.0-beta.17 (S03b). Accept betas? (Particle Rain is now a release, not alpha; Sound Physics newest is beta, not alpha.)
-5. **Epic Fight x Iron's Spells source: decided (2026-12-12).** The original author's official Modrinth build 3.1.0 (GsoNyVKG), not the CF port.
+5. **Combat: decided (2026-12-13, S04b).** Better Combat and Combat Roll replace the old combat mod and its add-ons. `bettercombatpunchyfix` (1.0.1, beta) is not approved and not in the pack: only needed if the first-person weapon shows twice with shaders.
 6. **Starcatcher: decided (2026-12-12).** 4.4 (RUmcTvmP) with the library versions it bundles: libtooltips 2.3.2, wds-selling-bin 1.6, fancytabsections 6.2.1. Not 5.0.
 7. **Tensura Compat: Open Parties and Claims 2.0.0.0 (2026-04-01)** declares Tensura Reincarnated only as an unversioned dependency; our Tensura 2.0.1.5 (2026-11-06) is newer. No version conflict is declared, a real match is UNVERIFIED until the server boots and a claim blocks a skill.
-8. **Rendering stack needs an in-game test:** Distant Horizons 3.4.1 with Iris 1.8.14-beta.1 (DH works only with shaders built for DH), EMF/ETF with Sodium 0.8.15, Fresh Animations, 3D Skin Layers and Not Enough Animations with Epic Fight battle mode. No hard conflict is declared by any mod; runtime behaviour is UNVERIFIED.
-9. **Tensura Epic Fight datapack: decided (2026-12-12).** MIT, so its weapon files (179 of 185) are in `kubejs/data/tensura/capabilities/weapons/`, licence text in `kubejs/licenses/`. The server boot shows that Epic Fight reads them; S03 removed 6 files for items Tensura 2.0.1.5 does not have and renamed 3 spider bow files to the real item ids.
-10. **Atlas (S03b, in pack):** Sinytra Connector (beta) runs Surveyor, Antique Atlas 4 and Antique Transport. The dedicated server boots without new errors; the client with Sodium, Iris and Epic Fight passed the user test (2026-12-12). Antique Transport stays (user, 2026-12-12), tracks, trains and stations off. Open: a free default key for the atlas (M is also voice chat mute).
+8. **Rendering stack needs an in-game test:** Distant Horizons 3.4.1 with Iris 1.8.14-beta.1 (DH works only with shaders built for DH), EMF/ETF with Sodium 0.8.15, Fresh Animations, 3D Skin Layers and Not Enough Animations with Better Combat. No hard conflict is declared by any mod; runtime behaviour is UNVERIFIED.
+9. **Better Combat weapon data (S04b).** Read on the booted server: 388 items with attack stats. Own data files: Better Combat, Tensura, Iron's Spells, Cataclysm, Bosses'Rise, Mysticism. Its fallback rules (by item id) cover the Aether, Twilight Forest, Undergarden, Mowzie's Mobs, Create and others. Added in `kubejs/data/<mod>/weapon_attributes/`: pig_slayer, stale_bread, khopesh, soul_render, the_annihilator, the_immolator, brontes, meat_shredder, creeper_shard, endersoul_hand, earthdive_spear, ringed_requiem. Left without data on purpose (normal vanilla hit): pickaxes, shovels, hoes, Quark pickarang and flamerang, Undying Tentacle, the two Tensura shields.
+10. **Atlas (S03b, in pack):** Sinytra Connector (beta) runs Surveyor, Antique Atlas 4 and Antique Transport. The dedicated server boots without new errors; the client with Sodium, Iris and the old combat mod passed the user test (2026-12-12). Antique Transport stays (user, 2026-12-12), tracks, trains and stations off. Default key: comma (`pack/options.txt`), because M is also voice chat mute.
 
 ## Counts (S02b)
-- Table rows in the pack (excluding S03b, dev only and the not-added FTB XMod Compat row): 99, of which 1 resource pack (Fresh Animations) and 1 datapack (Tensura Epic Fight Compatibility).
-- Added by S02b: 22 lines (5 Epic Fight add-ons incl. datapack, 3 player/camera, 8 atmosphere incl. ETF, 1 resource pack, 2 sound, 2 claims, Starcatcher) plus 6 libraries (Fzzy Config, Kotlin for Forge, CreativeCore, libtooltips, wd's Selling Bin, Fancy Tab Sections). ETF is counted under atmosphere as an EMF requirement.
+- Table rows in the pack (excluding S03b, S05, dev only and the not-added FTB XMod Compat row): 94 after S04b, of which 1 resource pack (Fresh Animations).
+- Added by S02b: 17 lines that are still in the pack (3 player/camera, 8 atmosphere incl. ETF, 1 resource pack, 2 sound, 2 claims, Starcatcher) plus 6 libraries (Fzzy Config, Kotlin for Forge, CreativeCore, libtooltips, wd's Selling Bin, Fancy Tab Sections). ETF is counted under atmosphere as an EMF requirement.
 - Removed: 9 pack entries (Removed section).
-- CurseForge only: 6 (ftb-library-forge, ftb-teams-forge, ftb-quests-forge, the-twilight-forest, epic-fight-x-punchy-neo, epic-fight-auto-combat).
+- CurseForge only: 4 (ftb-library-forge, ftb-teams-forge, ftb-quests-forge, the-twilight-forest).
 - S03b: 7 rows, in the pack (3 both sides, 4 client only). Dev only: WorldEdit.
 - S05 (2026-12-12): 6 rows, both sides: Tectonic, Terralith, Biomes O' Plenty, Lithostitched, Apollib, GlitchCore (back as a library).
-- No mod without a usable 1.21.1 NeoForge build. Fresh Animations is a resource pack (no loader), Tensura Epic Fight Compatibility is a datapack, Auto Combat is CF only.
+- S04b (2026-12-13): 2 rows in, both sides: Better Combat, Combat Roll. Out: the old combat mod, its 5 add-ons and its Tensura datapack. No library was dropped: playerAnimator and Cloth Config are needed by both new mods.
+- No mod without a usable 1.21.1 NeoForge build. Fresh Animations is a resource pack (no loader).
 
 ## Removed 2026-12-12
 FTB Chunks, Serene Seasons (+ GlitchCore), Stardew Fishing, Xaero's Minimap, Xaero's World Map, Waystones (+ Balm), Sodium Extra. Check: no remaining mod needs GlitchCore or Balm (Modrinth dependency data for all 103 pinned/new versions and the mods.toml of all 74 server jars: only Serene Seasons required GlitchCore and only Waystones required Balm). Both libraries are dropped. Removed pw.toml files: ftb-chunks-forge, serene-seasons, glitchcore, stardew-fishing, xaeros-minimap, xaeros-world-map, waystones, balm, sodium-extra.
@@ -48,26 +49,16 @@ FTB Chunks, Serene Seasons (+ GlitchCore), Stardew Fishing, Xaero's Minimap, Xae
 ## Combat
 | name | slug | version id | side | source | notes |
 |---|---|---|---|---|---|
-| Epic Fight | epic-fight | 8HHhJt6i (21.17.3.1) | req/req | Modrinth | GPL-3.0+; newest on Modrinth, satisfies every add-on below, keep pinned |
-| Punchy! | punchy-fpa | UdhuOSin (3.2c) | req/unsup | Modrinth | ARR, client only |
-| Epic Fight X Punchy! Neo | epic-fight-x-punchy-neo | CF file 7789794 (punchy_epicfight_neoforge.jar) | client | CF only | https://www.curseforge.com/minecraft/mc-mods/epic-fight-x-punchy-neo ; ARR |
-
-## Epic Fight add-ons (added S02b)
-Epic Fight 21.17.3.1 is the newest Modrinth build and satisfies every add-on; no other Epic Fight version is needed. Required range read from each jar's mods.toml.
-| name | slug | version id | side | source | notes |
-|---|---|---|---|---|---|
-| Epic Fight - Mod Compat | epic-fight-mod-compat | tI0fnvPU (1.1.0+neoforge) | req/req | Modrinth | ARR; needs Epic Fight [21.17,); optional targets (Iron's Spells >=3.15, Quark, Supplementaries, Mowzie's, Mutant Monsters, Farmer's Delight all in range); the user's "Epic Fight Compat" |
-| Epic Fight Weapons Compat | epic-fight-weapons-compat | B3Ks3QHg (1.0.0) | unsup/req | Modrinth | MIT; needs Epic Fight [21.13,) (Modrinth dep points at exactly 21.17.3.1); description says install on both sides, use pack side both; covers Cataclysm weapons |
-| Epic Fight x Iron's Spells: Enhanced Animation | epic-fight-x-irons-spells-enhanced-animation | GsoNyVKG (3.1.0) | req/req | Modrinth | GPL-3.0; needs Epic Fight [21,), Iron's Spells [1.21.1-3.15.0,); see decision 5; set Iron's client config `showFirstPersonArms=false` and `showFirstPersonItems=false` |
-| Tensura Epic Fight Compatibility (datapack) | tensura-epic-fight-compatibility | PDTUEuv3 (1.1) | opt/req | Modrinth (datapack) | MIT; file Tensura_Epic_Fight_Compatability.zip sha1 99e65f343cd98658c8f78ee4993b5709612373d9; installed as files in kubejs/data (no .pw.toml), see decision 9; needs Tensura and Epic Fight, no declared range |
-| Epic Fight - Auto Combat | epic-fight-auto-combat | CF file 9368107 (1.1.1, project 1727787) | client | CF only | https://www.curseforge.com/minecraft/mc-mods/epic-fight-auto-combat ; ARR; author TotoroLovesArson; NeoForge 1.21.1, tested NeoForge 21.1.255 + Epic Fight 21.17.3.1; no Modrinth page |
+| Better Combat | better-combat | VhIOvcXP (2.4.0+1.21.1-neoforge) | req/req | Modrinth | S04b; ARR (Modrinth); needs playerAnimator, Cloth Config >=15; both sides; `config/bettercombat/server.json5` holds the target rules (tag `lastbastion:only_aimed_hits`); FTB Teams support built in; its two keys are unbound |
+| Combat Roll | combat-roll | FT7t1n1a (2.0.6+1.21.1-neoforge) | req/req | Modrinth | S04b; GPL-3.0; needs playerAnimator, Cloth Config; mod defaults: 1 roll, 4 s cooldown; default key R clashes with Iris, Iron's Spells, Quark and Tensura, so `options.txt` sets the key left of 1 (grave accent); its 3 enchantments are capped in `config/apotheosis/enchantments.cfg` |
+| Punchy! | punchy-fpa | UdhuOSin (3.2c) | req/unsup | Modrinth | ARR, client only; has built-in Better Combat support |
 
 ## Player and camera (added S02b, all client)
 | name | slug | version id | side | source | notes |
 |---|---|---|---|---|---|
-| 3D Skin Layers | 3dskinlayers | OoBtZ9io (1.12.0) | req/unsup | Modrinth | tr7zw Protective License; no required deps; Epic Fight README lists it as compatible, old EF issues #955/#1156 (2022) are stale; shader shadows known |
-| Shoulder Surfing Reloaded | shoulder-surfing-reloaded | ESA9aXtk (1.21.1-5.3.1+neoforge) | req/unsup | Modrinth | MIT; declares incompatible: Better Third Person, Nimble, Camera Utils, Customcameraview, Valkyrien Skies (none in pack); Epic Fight 21.14.1+ disables its own third-person camera when Shoulder Surfing is present |
-| Not Enough Animations | not-enough-animations | wu7rqD9A (1.12.8) | req/unsup | Modrinth | tr7zw Protective License; no deps; no documented Epic Fight conflict found (UNVERIFIED, test battle mode) |
+| 3D Skin Layers | 3dskinlayers | OoBtZ9io (1.12.0) | req/unsup | Modrinth | tr7zw Protective License; no required deps; its page lists Better Combat (through playerAnimator) and Shoulder Surfing as supported; shader shadows known |
+| Shoulder Surfing Reloaded | shoulder-surfing-reloaded | ESA9aXtk (1.21.1-5.3.1+neoforge) | req/unsup | Modrinth | MIT; declares incompatible: Better Third Person, Nimble, Camera Utils, Customcameraview, Valkyrien Skies (none in pack); no Better Combat conflict documented, test the attack direction with the decoupled camera |
+| Not Enough Animations | not-enough-animations | wu7rqD9A (1.12.8) | req/unsup | Modrinth | tr7zw Protective License; no deps; no Better Combat conflict documented (UNVERIFIED, test in third person) |
 
 ## Atmosphere (added S02b)
 | name | slug | version id | side | source | notes |
@@ -190,12 +181,12 @@ Fabric-origin mods run on NeoForge through Sinytra Connector (jars carry `neofor
 | Lionfish API | lionfish-api | fTRMVgyZ (3.1) | req/req | Modrinth | Cataclysm |
 | Curios API | curios | 8lywiRts (9.6.1+1.21.1) | req/req | Modrinth | Cataclysm |
 | Cerbon's API | cerbons-api | 5wbxkBQ1 (1.3.0) | req/req | Modrinth | BOMD |
-| Cloth Config | cloth-config | izKINKFg (15.0.140+neoforge) | opt/opt | Modrinth | BOMD; optional for Sound Physics Remastered |
+| Cloth Config | cloth-config | izKINKFg (15.0.140+neoforge) | opt/opt | Modrinth | BOMD, Better Combat, Combat Roll; optional for Sound Physics Remastered |
 | Puzzles Lib | puzzles-lib | kmN5PWk9 (21.1.66) | opt/opt | Modrinth | Mutant Monsters |
 | YACL | yacl | 7TVdVtxF (3.8.2+1.21.1-neoforge) | opt/opt | Modrinth | Structurify; also McQoy (S03b) |
 | Easy NPC Core | easy-npc-core | a2kHLUMF (7.22.2) | req/req | Modrinth | Easy NPC |
 | Easy NPC Config UI | easy-npc-config-ui | 2dV9SxLU (7.22.2) | req/req | Modrinth | Easy NPC |
-| playerAnimator | playeranimator | HJZB6bmA (2.0.4+1.21.1-forge) | req/req | Modrinth | Iron's Spells (hard dep found by S02 server boot; beta; not listed on Modrinth) |
+| playerAnimator | playeranimator | HJZB6bmA (2.0.4+1.21.1-forge) | req/req | Modrinth | Better Combat, Combat Roll, Iron's Spells (hard dep found by S02 server boot; beta; not listed on Modrinth) |
 | Iron's Lib | irons-lib | 26w23ufT (1.21.1-2.4.0) | req/req | Modrinth | Iron's Spells (hard dep >=2 <3, found by S02 server boot) |
 | Fzzy Config | fzzy-config | jRuOkBAG (0.7.7+fix1+1.21+neoforge) | req/req | Modrinth | added S02b; Subtle Effects; licence TDL-M (custom); needs Kotlin for Forge >=5.3.0 |
 | Kotlin for Forge | kotlin-for-forge | 9ZlVvei8 (5.13.0) | opt/opt | Modrinth | added S02b; Fzzy Config; LGPL-2.1; jar covers 1.21.1 on forge and neoforge |
@@ -215,14 +206,12 @@ Create Aeronautics `create-aeronautics` demX2roU (1.3.3+mc1.21.1) and Sable `sab
 
 ## Sources
 - Modrinth API v2 (project, version, versions, search endpoints), 2026-12-10 and 2026-12-12; `tools/modrinth-check.ps1`
-- Jar mods.toml reads (downloaded from Modrinth into a scratch dir): epicfightcompat, efweaponscompat, efiscompat, skinlayers3d, notenoughanimations, shouldersurfing, distanthorizons, entity_model_features, entity_texture_features, subtle_effects, fzzy_config, lambdynlights, openpartiesandclaims (class strings for `primaryPartySystem`), tensura_opac, starcatcher, surveyor, antique_atlas, antique_transport, antique_claims, mcqoy, connector
-- https://www.curseforge.com/minecraft/mc-mods/epic-fight-auto-combat (file 9368107)
-- https://www.curseforge.com/minecraft/mc-mods/neo-forge-epic-fight-x-irons-spells-enhanced (community port, file 7704805)
-- https://www.curseforge.com/minecraft/mc-mods/epic-fight-x-punchy-neo
+- Jar mods.toml reads (downloaded from Modrinth into a scratch dir): skinlayers3d, notenoughanimations, shouldersurfing, distanthorizons, entity_model_features, entity_texture_features, subtle_effects, fzzy_config, lambdynlights, openpartiesandclaims (class strings for `primaryPartySystem`), tensura_opac, starcatcher, surveyor, antique_atlas, antique_transport, antique_claims, mcqoy, connector
+- https://modrinth.com/mod/better-combat, https://modrinth.com/mod/combat-roll, https://modrinth.com/mod/bettercombatpunchyfix (S04b, 2026-12-13)
 - https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge
 - https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge
 - https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest
 - https://github.com/TeamTwilight/twilightforest
 - https://trmysticism.wiki.gg/wiki/Config
-- https://github.com/Antikythera-Studios/epicfight/issues/1156 (stale 2022 report), https://github.com/sisby-folk/antique-atlas
+- https://github.com/sisby-folk/antique-atlas
 - https://connector.sinytra.org/compatibility/archive/2.0.0-beta.17+1.21.1
