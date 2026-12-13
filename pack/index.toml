@@ -79,7 +79,7 @@ hash = "239f7bee8f25e3347b592ca28782f706fd949f8d18304126bb7c33792d838b8b"
 
 [[files]]
 file = "config/structurify.json"
-hash = "7aaf756012028d847f8403f48faa95475e140b4e43b7e4bc132f3515670e7b25"
+hash = "979bf962611fa040f41bf0f0827c9fa618f142761d21d53990a50a38220aa115"
 
 [[files]]
 file = "config/supplementaries-common.toml"
@@ -552,6 +552,10 @@ hash = "06308a3eb94b986608e12a6a1ace792e497bf4733b1b3f53600bb9476255f837"
 [[files]]
 file = "kubejs/data/terralith/worldgen/structure_set/rubble.json"
 hash = "3ed950893e8bb790650d55fd6bd34ea3021d66536bbb2f5c0740fc778899e3bc"
+
+[[files]]
+file = "kubejs/data/terralith/worldgen/structure_set/underground.json"
+hash = "b65f31d2245a3c528a4341dd6a21414e4f14d91df71df9e26bd10bfc1f185dd3"
 
 [[files]]
 file = "kubejs/data/twilightforest/weapon_attributes/stale_bread.json"

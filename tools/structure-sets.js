@@ -8,7 +8,7 @@ const LARGE = ['minecraft:villages', 'minecraft:woodland_mansions', 'dungeons_ar
   'tensura:labyrinth/labyrinth_tree', 'tensura:villages/dwarf_village', 'tensura:villages/goblin_village', 'tensura:villages/lizardmen_village',
   'tensura:villages/orc_village', 'terralith:rare_village']
 const SMALL = ['apotheosis:towers', 'dungeons_arise:minor_structures', 'irons_spellbooks:mangrove_hut', 'irons_spellbooks:mountain_tower',
-  'irons_spellbooks:pyromancer_tower', 'tensura:ruin/wizard_tower', 'terralith:regular', 'terralith:rubble', 'minecraft:desert_pyramids', 'minecraft:igloos',
+  'irons_spellbooks:pyromancer_tower', 'tensura:ruin/wizard_tower', 'terralith:regular', 'terralith:rubble', 'terralith:underground', 'minecraft:desert_pyramids', 'minecraft:igloos',
   'minecraft:jungle_temples', 'minecraft:pillager_outposts', 'minecraft:ruined_portals', 'minecraft:swamp_huts']
 const IDAS = ['common', 'small'] // IDAS already works like this: its avoid lists only get more entries, and the grid is tighter too
 

@@ -10,7 +10,7 @@ Freezes when the user has passed the checklist in a fresh world. Don't change an
 ## Create the world on the live server (S12)
 1. Copy `config/` and `kubejs/` of the pack. Set `level-seed=3931107`. Delete the old world folder. Start.
 2. The log must show "World spawn set to 0", "Loaded 4 stage definitions", "Enabled structure overlap prevention" and "Changed settings of 268 structures".
-3. Let a new world run a few minutes before the first stop: Tensura still builds its Labyrinth, and the server can hang at "Saving worlds".
+3. Let a new world run a few minutes before the first stop. The hang at "Saving worlds" did not come back in 7 stops of 4 new worlds (1 to 14 s), also not right after the Labyrinth was placed. If it hangs, end the process: a world that was killed while it built chunks loaded again without errors.
 4. Pregenerate in one go without a restart. Structurify remembers the places of buildings only until the server stops, so buildings on both sides of a restart can still touch.
 
 ## Structures per ring
@@ -29,10 +29,11 @@ Distances are square, like the border. Each ring starts 130 blocks late, because
 **For S06:** Minecraft does not scale the border, so S06 must set the Nether border itself (overworld size / 8) after every change. Ring 4 starts at 1,875 Nether blocks.
 
 ## Overlap and ground
-- Structurify keeps structures apart (claims of 16 blocks, padding 1) (not mineshafts, buried treasure, strongholds, Ancient Forest trees and other dimensions). The first one generated wins.
-- So that large ones win, 16 sets of small buildings avoid the places of villages and large buildings (`tools/structure-sets.js`, tag `lastbastion:large`) on a tighter grid. Never let two sets avoid each other: chunk generation then hangs. The script checks this. No two sets share spacing and salt.
-- 166 surface structures need fairly flat and dry ground (`flat` lines: 8 to 64 blocks of difference). A failed place gets two more tries in its grid cell (`tries` lines).
-- Measured in ring 2 (1,600 x 1,600 from 6000 -1500), before and after: 57 and 43 surface structures, 5 and 0 overlapping pairs, 18 and 5 buildings with a gap over 2 blocks.
+- Structurify keeps structures apart (claims of 16 blocks, padding 1) (not mineshafts, buried treasure, strongholds, Ancient Forest trees and other dimensions). Underground structures have padding 0 (`pad` lines), so they block the surface only where they really are. The first one generated wins.
+- So that large ones win, 17 sets of small buildings (and the underground ones of Terralith) avoid the places of villages and large buildings (`tools/structure-sets.js`, tag `lastbastion:large`) on a tighter grid. Never let two sets avoid each other: chunk generation then hangs. The script checks this. No two sets share spacing and salt.
+- 166 surface structures need fairly flat and dry ground (`flat` lines: 8 to 64 blocks of difference). A failed place gets two more tries in its grid cell (`tries` lines). The share of wet spots may be very small: one corner in a pond removed the illager fort, so it has a `wet` line.
+- Measured before and after: ring 1 (2,000 from 1000 1000) 59 and 54 surface structures, 2 and 0 overlapping pairs; ring 2 (1,600 from 6000 -1500) 57 and 43, 5 and 0; ring 3 (1,600 from 11000 1000) 48 and 38, 1 and 0. Ring 1 sample: 5 dwarf villages, a monastery, an illager campsite, no vanilla village.
+- Air under finished buildings in ring 2 (floor columns with more than 1 block): evoker fort 6996 -1294 13 % (worst 15), forest den 7376 -1264 28 % (worst 8), fortified village 7396 -576 9 % (worst 10). None under the enchanting tower, bathhouse, pillager camp and illager fort: the game fills them.
 
 ## Dimension locks (`config/progressivestages/stages`)
 Message: "This dimension is sealed. It opens with: Ring 2". One grant opens it for everybody. Creative mode bypasses the lock.
@@ -46,10 +47,11 @@ Message: "This dimension is sealed. It opens with: Ring 2". One grant opens it f
 
 ## Story places (coordinates only, nothing is placed)
 - Labyrinth entrance, ring 1: `/place structure tensura:labyrinth/labyrinth_tree -1800 82 -1848` (Ancient Forest). Its portal leads to the Labyrinth.
+- Second entrance, natural: a small portal in an Ancient Forest tree at -1671 78 -1511 (a pig that stepped in came out in the Labyrinth). The other predicted one (-1572 79 -1574) has no portal block.
 - Orc War Camp: 4044 108 (forested field, y 68 to 72, no structures near).
 - Catacombs: -5912 1384 (marsh and swamp, y 70 to 95, only a mineshaft and a cottage near). `/place` worked there at y 0.
 - Frostmaw: 12440 -6856 (snowy coniferous forest, y 64 to 66), second choice 12440 -5128 (cold desert). `/place` worked at both, but failed at 11480 1112.
 
 ## Seed sampler (local, not in the pack)
-`bash tools/seed-sampler/build.sh`, then start a test world. `lbspot` finds building sites, `lbportal` Labyrinth trees, `lbstruct` counts overlaps and gaps, `lbclimate map` and `lbmap` draw maps into `exports/maps/`. `tools/sync-server.ps1` removes it.
+`bash tools/seed-sampler/build.sh`, then start a test world. `lbspot` finds building sites, `lbportal` Labyrinth trees, `lbstruct` counts overlaps and gaps (before the game fills the ground), `lbbase` measures the air left under a finished building, `lbwhy` shows why a place of a structure set stays empty, `lbfind` finds a block, `lbclimate map` and `lbmap` draw maps into `exports/maps/`. `tools/sync-server.ps1` removes it.
 A new mod: run `tools/structure-rings.ps1 -Check`, add its dimensions to a stage, and search it for maps and compasses.

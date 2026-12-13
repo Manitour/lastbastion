@@ -1,5 +1,5 @@
 # Status
-Current: S05 World (user passed the test on 2026-12-13; run 4 = last measurements, builder working, brief `slices/S05-world.md`). If run 4 changes no worldgen file, worldgen is frozen; otherwise the user looks at the changed spots again
+Current: S05 World (user passed the test on 2026-12-13; run 4 then changed structure rules only, now online). Waiting for his short second look at five spots in a new world; with his pass worldgen is frozen and S06 starts
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -15,8 +15,8 @@ Local LLM: on (qwen3.6:27b via Ollama)
 
 ## Open issues
 - FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet
-- Structures (user report 2026-12-13: overlaps, floating): fixed by rules in `tools/structure-sets.js` and Structurify. Ring 2 sample: pairs 5 to 0, gaps 18 to 5, surface buildings 57 to 43. Final ring 1 and ring 3 numbers come from run 4
-- S12: servers with a brand-new world often hang at "Saving worlds" on stop (points to Tensura's Labyrinth generation); run 4 checks whether later stops hang too. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server up to 95 s: never use it on the live server
+- Structures (user report 2026-12-13: overlaps, floating): fixed with `tools/structure-sets.js` and Structurify. Surface buildings before/after: ring 1 59/54, ring 2 57/43, ring 3 48/38; overlapping pairs 0 in all three. Left over, the user judges them: gaps under the evoker fort 6996 -1294, forest den 7376 -1264, fortified village 7396 -576
+- S12: some test servers with a brand-new world hung at "Saving worlds" on stop. Run 4 could not reproduce it (7 stops of 4 worlds, 1 to 14 s); cause unknown, watch it on the live server. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server for up to 150 s: never use it on the live server
 - S04b limits: farm animals can be hit by a sweep, tamed Tensura mobs too while their owner is offline; the team rule needs two players (S12). Roll key: left of 1 on new installs, existing players set it by hand; Tensura has its own dodge on V
 - Punchy's jar asks AI tools not to analyse its code: workers leave that jar alone
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
@@ -36,7 +36,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
-- Story boss spots (user passed them, 2026-12-13): Orc War Camp 4044 108, Catacombs -5912 1384, Frostmaw 12440 -6856; Labyrinth entrance by hand at -1800 82 -1848. Manager's defaults: small natural Labyrinth portals and the exit pads in Gazel's arena stay
+- Story boss spots (user passed them, 2026-12-13): Orc War Camp 4044 108, Catacombs -5912 1384, Frostmaw 12440 -6856; Labyrinth entrance by hand at -1800 82 -1848. Manager's defaults: the small natural Labyrinth portal at -1671 78 -1511 (tested, it works) and the exit pads in Gazel's arena stay
 - Shaders: all six stay for now, Photon is the favourite so far; user, 2026-12-13
 - World: seed 3931107 with climate 3373 "lavender", terrain mods Tectonic, Terralith, Biomes O' Plenty with the values in `pack/WORLDGEN.md`. No more terrain or climate changes; user, 2026-12-13
 - Better Combat and Combat Roll replace Epic Fight and all its add-ons; user and host friend, 2026-12-13

@@ -12,7 +12,7 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 
 $places = @{}
-$free = @{}; $flat = @{}; $wet = @{}; $adapt = @{}; $tries = [ordered]@{}
+$free = @{}; $flat = @{}; $wet = @{}; $adapt = @{}; $pad = @{}; $tries = [ordered]@{}
 $entries = [ordered]@{}
 $n = 0
 foreach ($raw in [System.IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'structure-rings.txt'))) {
@@ -25,13 +25,14 @@ foreach ($raw in [System.IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'struct
   if ($w[0] -ceq 'flat') { $flat[$w[2]] = $w[1]; continue }
   if ($w[0] -ceq 'wet') { $wet[$w[1]] = $true; continue }
   if ($w[0] -ceq 'adapt') { $adapt[$w[2]] = $w[1]; continue }
+  if ($w[0] -ceq 'pad') { $pad[$w[2]] = $w[1]; continue }
   if ($w[0] -ceq 'tries') { $tries[$w[2]] = $w[1]; continue }
   if ($w.Count -ne 2 -or -not $places.ContainsKey($w[0]) -or $w[1] -notmatch '^[a-z0-9_.-]+:([a-z0-9_./-]+|\*)$') { Write-Output "Line ${n} is not valid: $raw"; exit 1 }
   if ($entries.Contains($w[1])) { Write-Output "Line ${n}: $($w[1]) is in the table twice"; exit 1 }
   $entries[$w[1]] = $w[0]
 }
 
-foreach ($k in @($free.Keys) + @($flat.Keys) + @($wet.Keys) + @($adapt.Keys)) { if (-not $entries.Contains($k)) { Write-Output "No ring for $k"; exit 1 } }
+foreach ($k in @($free.Keys) + @($flat.Keys) + @($wet.Keys) + @($adapt.Keys) + @($pad.Keys)) { if (-not $entries.Contains($k)) { Write-Output "No ring for $k"; exit 1 } }
 
 if ($Check) {
   Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -58,6 +59,7 @@ function Rule([string]$name, [string]$place) {
   if ($value -eq 'off') { return $head + '"is_disabled": true }' }
   $more = ''
   if ($free.ContainsKey($name) -or $free.ContainsKey("$($name):*")) { $more += ', "exclude_from_overlap_prevention": true' }
+  if ($pad.ContainsKey($name)) { $more += ', "override_global_overlap_padding": true, "overlap_padding": ' + $pad[$name] }
   if ($adapt.ContainsKey($name)) { $more += ', "terrain_adaptation": "' + $adapt[$name] + '"' }
   if ($flat.ContainsKey($name)) {
     $more += ', "override_global_flatness_check": true, "enable_flatness_check": true, "flatness_check_mode": "MANUAL", "flatness_check_max_height_difference": ' + $flat[$name]

@@ -312,8 +312,20 @@ R3 terralith:mage_tower_winter
 # --- Overlap and ground (S05 run 3) ---
 # Structurify keeps all structures apart by at least one chunk. The first one that is generated wins, so small ones give way
 # to the large ones of pack/kubejs/data/*/worldgen/structure_set (tools/structure-sets.js).
-# overlap off <id>: does not count for that. flat <blocks> <id>: only where the terrain under it differs by no more than that, and not in water.
+# overlap off <id>: does not count for that. pad <chunks> <id>: the free space around it (default 1). flat <blocks> <id>: only where the terrain under it differs by no more than that, and not in water.
 # wet <id>: water is fine for the flatness check. adapt <type> <id>: the game fills the ground up to the base. tries <n> <set>: more places per grid cell are tried.
+# Underground: without free space around them they only keep others away from where they really are. With it, they kept forts and villages away from the surface above.
+pad 0 mowziesmobs:wrought_chamber
+pad 0 terralith:underground/frosted_dungeon
+pad 0 terralith:underground/giant_bee_hive
+pad 0 terralith:underground/mining_outpost
+pad 0 terralith:underground/oak_cabin
+pad 0 terralith:underground/old_refinery
+pad 0 terralith:underground/sunken_tower
+pad 0 idas:underground_camp/underground_camp
+pad 0 idas:underground_camp/underground_camp_deep
+pad 0 minecraft:trial_chambers
+pad 0 irons_spellbooks:catacombs
 overlap off minecraft:buried_treasure
 overlap off minecraft:mineshaft
 overlap off minecraft:mineshaft_mesa
@@ -369,7 +381,7 @@ flat 9 idas:ruined_well
 flat 9 idas:the_log
 flat 9 idas:tudor_pub
 flat 9 idas:wacky_wares
-flat 9 idas:washing_camp
+flat 6 idas:washing_camp
 flat 9 idas:winter_wagon
 flat 9 idas:witches_treestump
 flat 9 apotheosis:tower_leaf
@@ -446,7 +458,7 @@ flat 16 mysticism:elemental_realm/earth_portal
 flat 16 mysticism:elemental_realm/wind_portal
 flat 16 irons_spellbooks:mountain_tower
 flat 16 irons_spellbooks:pyromancer_tower
-flat 16 irons_spellbooks:evoker_fort
+flat 28 irons_spellbooks:evoker_fort
 flat 16 block_factorys_bosses:sandworm_nest
 flat 16 block_factorys_bosses:yeti_hideout
 # Camps, castles and villages: many parts, every part finds its own height
@@ -496,6 +508,7 @@ flat 28 terralith:mage_complex
 # Built into mountains
 flat 64 tensura:villages/dwarf_village
 
+wet dungeons_arise:illager_fort              # one corner in a pond was enough to lose it
 wet dungeons_arise:lighthouse                # stands on beaches
 wet tensura:villages/lizardmen_village/tower_short   # swamps
 wet tensura:villages/lizardmen_village/tower_tall
