@@ -1,5 +1,5 @@
 # Status
-Current: S05 World (run 2c: fantasy terrain (manager's choice, not yet approved by the user) and island fortress. 3.2 million seeds searched with `/lbfort` (hits in `server/local/sampler/fort-run2.csv`, maps in `exports/maps/`). Finalists with a closed river ring: 4200951 (best C shape, jungle, 87% connected), 2262475 (97%, snow and Ancient Forest at the castle), 3951588 (88%, Labyrinth at 3,395). In the first two the Labyrinth entrance is over 20,000 blocks away: test if it works when placed by hand. Run 2b terrain is commit 765c529; brief `slices/S05-world.md`)
+Current: S05 World (run 2d done: seed 3931107 with climate 3373 "lavender" is in the pack, the user judges it; other climates 24166 green highland, 33924 woodland; maps `exports/maps/climate-*.png`; after his yes: run 3, brief `slices/S05-world.md`) and S04b Combat swap (builder working, brief `slices/S04b-combat.md`)
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -13,6 +13,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S04 Base configs (2026-12-12): user passed the test. Races, Apotheosis, Lootr, graves, fishing, default keys, team claims. Final evolutions are blocked by script until `/stage grant <player> lastbastion:late_ring`
 
 ## Open issues
+- S04b Combat swap (brief `slices/S04b-combat.md`): starts when S05 run 2d is finished. Combat Roll is approved
 - `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
 - S13: check whether a CurseForge app export is possible for players
@@ -32,6 +33,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Key defaults (atlas on comma, lock-on unbound) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- Better Combat and Combat Roll replace Epic Fight and all its add-ons; user and host friend, 2026-12-13
 - Rings are 5,000 blocks wide each (ring 1 to 5,000, ring 7 to 35,000); new blocks and large biomes wanted, Tectonic liked; Biomes O' Plenty preferred over Biomes We've Gone; water is fine but no long empty sailing (Tectonic `ocean_offset`: default -0.8, above -0.45 no deep oceans, above -0.2 none; `continents_scale` default 0.13, higher = smaller oceans). Approved: Tectonic, Terralith and Biomes O' Plenty together. Castle at 0,0 in the middle of a continent; user, 2026-12-12
 - Tensura warp pads: no recipe and none in the world (trains stay important). Iron's Pocket Dimension spell: unlocked from the start; user, 2026-12-12
 - The Nether opens with ring 2; user, 2026-12-12

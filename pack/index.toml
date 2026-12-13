@@ -290,6 +290,14 @@ file = "kubejs/data/irons_spellbooks/loot_table/chests/mountain_tower/mountain_t
 hash = "55f8dc373419d4f7d8c78b27207798ed3fe5f3f4765ad6b21526c59202d8bc65"
 
 [[files]]
+file = "kubejs/data/lastbastion/worldgen/noise/temperature_3373.json"
+hash = "1fc2ac6792307c2b4cf0258c88229bf811b0f6819e2ee54a3fba101809d84567"
+
+[[files]]
+file = "kubejs/data/lastbastion/worldgen/noise/vegetation_3373.json"
+hash = "583b78030defa8467cd328e43208485ca8d70a6902dcee13eb5cdff1a64aaad2"
+
+[[files]]
 file = "kubejs/data/minecraft/capabilities/weapons/wooden_sword.json"
 hash = "ad6e47a94e371045173c28b936632fea3ab13016c6c5349cafa1be8629e55ac8"
 
@@ -340,6 +348,14 @@ hash = "faa9fd1a64c9dd61261829266ee5ffb3d0a76abba1be15adfc52fc77b0e45a59"
 [[files]]
 file = "kubejs/data/quark/loot_table/entities/wraith.json"
 hash = "76b5ebf6f34093ddaf7f60859f48df4be8de88091c3bfce8454cf34cda618485"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/__constants/noise/temperature.json"
+hash = "852a8de00858131376097c8c85b30c033bcf6d2cb694f9daf423a14c56fa91f8"
+
+[[files]]
+file = "kubejs/data/tectonic/worldgen/density_function/__constants/noise/vegetation.json"
+hash = "c3459926ae82514d5935a88aadaffdea7ad8ef5a6cd585fa67b0975ce65667ca"
 
 [[files]]
 file = "kubejs/data/tectonic/worldgen/density_function/noise/continent/erosion.json"

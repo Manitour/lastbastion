@@ -29,6 +29,8 @@ A scale only changes how often something comes, not its share of the land. The s
 Tectonic makes sea along closed lines between continents, so only a small `continents_scale` puts rings 1 to 3 on one continent. Above an `ocean_offset` of -0.45 there are no deep oceans, so no Terralith Skylands and no Tectonic islands.
 Seed sampler (local, not in the pack): `bash tools/seed-sampler/build.sh`, then `tools/server-check.ps1 -World world-tmp -Seed 21116 -Commands "lbsample cfg cfg 1 200; lbstat 1 200; lbmap <name> 10"`. Maps land in `exports/maps/`. Other commands are explained in the source. `tools/sync-server.ps1` removes it.
 
+Climate (run 2d, seed 3931107): `kubejs/data/tectonic/.../__constants/noise/temperature.json` and `vegetation.json` use own noises `lastbastion:temperature_<n>` and `vegetation_<n>` (in the pack: 3373). Another n in both files and file names gives another climate on the same land. Search: `lbclimate search 1 60` on a pack without these 4 files; check: `lbclimate map <name>`.
+
 ## Structures per ring
 Source: `tools/structure-rings.txt` (all 269 structures). `tools/structure-rings.ps1` turns it into `config/structurify.json`; with `-Check` it lists structures of new mods that are not in the table.
 Distances are square, like the border. Each ring starts 130 blocks late, because a structure can reach back. A structure without a line starts at ring 1.

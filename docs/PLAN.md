@@ -12,6 +12,7 @@ Worldgen freezes after S05: any later change to structures or biomes needs a new
 | S03 Stability | Dec 12–13 | No crashes, acceptable performance | 20-minute play test without crash; spark report OK |
 | S03b Atlas | Dec 14, max half a day | Sinytra Connector with Antique Atlas 4, Surveyor, Antique Claims and Antique Transport | Atlas opens, shows claims, no new crash in a 20-minute test |
 | S04 Base configs | Dec 13–14 | Races, Apotheosis, Lootr, graves, fishing, combat defaults | Config checklist passes in game |
+| S04b Combat swap | Dec 14, half a day | Better Combat instead of Epic Fight | Weapon checklist passes in game |
 | S05 World | Dec 14–15 | Spawn at 0,0, structures per ring, no locators, dimension locks | Checklist passes in a fresh world; **worldgen frozen** |
 | S06 Rings | Dec 15–17 | War ledger, border per ring, two keys, announcements, admin commands | Test run opens ring 2 correctly |
 | S07 Danger and castle rules | Dec 17 | Mob scaling, safe zone, castle protection, station rules | Checklist passes |

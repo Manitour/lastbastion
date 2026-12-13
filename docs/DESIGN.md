@@ -53,7 +53,7 @@ Each story arena is a protected zone the ledger knows by coordinates.
 - Apotheosis stations (reforging, salvaging, gem cutting, augmenting) can't be crafted and exist only in the castle Forge Hall, several of each.
 - Lootr: per-player chests, refreshed weekly in dungeons.
 - Graves: GraveStone Mod.
-- Combat: Epic Fight with Punchy and the approved Epic Fight add-ons. Lock-on not bound by default. Known gaps for the closed test: modded armour and Tensura size changes in battle mode, Fresh Animations on Epic Fight mobs.
+- Combat: Better Combat (replaces Epic Fight, S04b) with Punchy for first person. Combat Roll for dodging.
 - No custom rarities at launch (Legendary and Godlike come with the forge add-on).
 
 ## 8. Danger
