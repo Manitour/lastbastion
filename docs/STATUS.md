@@ -1,5 +1,5 @@
 # Status
-Current: S06 Rings (not started, brief `slices/S06-rings.md` missing). **Worldgen is frozen since 2026-12-13**
+Current: S06 Rings (built 2026-12-13, **waiting for the user test**, steps in `slices/S06-rings.md`); the user builds the castle (S10) in singleplayer in parallel. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
 Local LLM: on (qwen3.6:27b via Ollama)
 
@@ -14,16 +14,17 @@ Local LLM: on (qwen3.6:27b via Ollama)
 ## Open issues
 - FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet
 - Accepted by the user: small gaps under a few buildings (evoker fort 6996 -1294, forest den 7376 -1264, fortified village 7396 -576)
-- S12: some test servers with a brand-new world hung at "Saving worlds" on stop. Run 4 could not reproduce it (7 stops of 4 worlds, 1 to 14 s); cause unknown, watch it on the live server. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server for up to 150 s: never use it on the live server
+- S12: some test servers with a brand-new world hung at "Saving worlds" on stop. Run 4 could not reproduce it (7 stops of 4 worlds, 1 to 14 s); S06 saw it once more (1 of 7 boots of a new world, 6 repeats clean); cause unknown, watch it on the live server. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server for up to 150 s: never use it on the live server
+- S06 limits: the ledger is saved with the world, so a crash loses keys and deliveries since the last save. The ledger overrides `/stage` and `/worldborder` at a restart. Untested until the user test: real client at the Nether border, singleplayer, Create funnels and trains at the depot
+- S06 for S09/S11: `LB.turnKey`, `LB.state`, `LB.onDepotBatch`; numbers in `s06_rings_config.js`. Twilight Forest border is 8 times the Overworld (its scale), Undergarden 1/4, Aether 1/1
 - S04b limits: farm animals can be hit by a sweep, tamed Tensura mobs too while their owner is offline; the team rule needs two players (S12). Roll key: left of 1 on new installs, existing players set it by hand; Tensura has its own dodge on V
 - Punchy's jar asks AI tools not to analyse its code: workers leave that jar alone
-- `tools/ask-local.ps1` not yet tested with qwen3.6:27b; the first worker that uses it checks it
+- `tools/ask-local.ps1` works with qwen3.6:27b (2026-12-13, 100 % GPU). Ollama does not start by itself: run `ollama serve` first. Text drafts for castle, tutorial, quests, bosses and NPCs go to `docs/texts/` (checked against the design, the user has not read them; used by S08 to S11)
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
 - S13: check whether a CurseForge app export is possible for players
 - S12: set server view distance 8 and simulation 6 on the live server too (locally `sync-server.ps1` does it)
 - Voice chat: noise suppression doesn't load on the user's PC; audio untested (S12)
 - S04 limits: no "Too Expensive" at the anvil; explosions make spawners unstable; IDAS containers without a loot table are first come, first served; Lootr's 7 days count only while the server runs
-- S06: Minecraft doesn't scale the world border per dimension. S06 must set the Nether border itself (overworld size / 8), or the ring 4 Nether bosses (from 1,875) are reachable too early
 - S12: rings 1 to 3 are now 30,000 x 30,000 blocks (3.5 million chunks): very roughly 17 to 26 hours of pregeneration and 25 GB. Ask the host friend about disk space; pregenerate ring 1 first
 - S12: delete ProgressiveStages' 50 example stages on the live server (`config/progressivestages/stages`; some lock the enchanting table)
 - S12 closed test: two-player checks from S04 step 7 if the user tested alone. Claims made before joining a team stay personal; only team owner and officers can claim
@@ -34,6 +35,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- A ring opens by itself as soon as both keys are done (`openMode` auto, switchable); user, 2026-12-13
 - **Worldgen frozen**: no change to seed, terrain, climate, biomes, structure sets or Structurify, and no mod that adds worldgen to the Overworld or the Nether; user, 2026-12-13
 - Story boss spots (user passed them, 2026-12-13): Orc War Camp 4044 108, Catacombs -5912 1384, Frostmaw 12440 -6856; Labyrinth entrance by hand at -1800 82 -1848. Manager's defaults: the small natural Labyrinth portal at -1671 78 -1511 (tested, it works) and the exit pads in Gazel's arena stay
 - Shaders: all six stay for now, Photon is the favourite so far; user, 2026-12-13
