@@ -1,16 +1,19 @@
 <#
 .SYNOPSIS
-  Installs the server-side mods and configs from pack/ into server/ with packwiz-installer,
-  then removes any mod jar in server/mods that is not a server-side mod of the pack.
-  Dev-only mods ($devMods below: WorldEdit) are installed into server/mods as well; they never go into pack/.
+  Installs the server-side mods and configs from pack/ into a server folder with packwiz-installer,
+  then removes any mod jar in its mods folder that is not a server-side mod of the pack.
+  Dev-only mods ($devMods below: WorldEdit) are installed as well; they never go into pack/.
   Sets the server.properties values the pack needs ($serverProps below); the live server needs the same values.
   Uses a file URI to pack/pack.toml, so no packwiz serve process is needed (none is started).
-  Exit code 0 = synced. 1 = installer failed. 2 = missing tool or folder.
+  -ServerDir: absolute, or relative to the repo. Default: the AI server in server-common.ps1. Waits for no one: if a check
+  or another sync is busy with the same folder, it stops.
+  Exit code 0 = synced. 1 = installer failed. 2 = missing tool or folder, or the folder is busy.
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools/sync-server.ps1
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/sync-server.ps1 -ServerDir server   (the user's server, manager only)
 #>
 param(
-  [string]$ServerDir = 'server',
+  [string]$ServerDir = '',
   [string]$PackDir = 'pack'
 )
 $ErrorActionPreference = 'Stop'
@@ -31,12 +34,14 @@ $serverProps = [ordered]@{
   'level-seed'          = '3931107'  # the world of the pack (S05), only used when a new world is created
 }
 
+. (Join-Path $PSScriptRoot 'server-common.ps1')
+$server = Resolve-ServerDir $ServerDir
+if (-not $server) { exit 2 }
+$lock = $null
 $repo = Split-Path -Parent $PSScriptRoot
 Push-Location $repo
 try {
-  if (-not (Test-Path -LiteralPath $ServerDir)) { Write-Output "No server folder at '$ServerDir'"; exit 2 }
   if (-not (Test-Path -LiteralPath (Join-Path $PackDir 'pack.toml'))) { Write-Output "No pack.toml in '$PackDir'"; exit 2 }
-  $server = (Resolve-Path -LiteralPath $ServerDir).Path
   $pack = (Resolve-Path -LiteralPath $PackDir).Path
   $bin = Join-Path $PSScriptRoot 'bin'
   $packwiz = Join-Path $bin 'packwiz.exe'
@@ -55,6 +60,9 @@ try {
     if ($found.Count -gt 0) { $java = $found[0].FullName }
   }
   if (-not $java) { Write-Output 'Java 21 not found'; exit 2 }
+
+  $lock = Enter-ServerLock $server
+  if (-not $lock) { exit 2 }
 
   # Keep the index in step with the files in pack/.
   Push-Location $pack
@@ -129,7 +137,7 @@ try {
     }
     $count = @(Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' -File).Count
   } else { $count = 0 }
-  Write-Output "Synced: $count mod jars in server/mods ($packCount server-side in pack, $($devMods.Count) dev only, $removed removed)"
-  if ($count -ne $keep.Count) { Write-Output 'Warning: server/mods count differs from the pack'; exit 1 }
+  Write-Output "Synced: $count mod jars in $modsDir ($packCount server-side in pack, $($devMods.Count) dev only, $removed removed)"
+  if ($count -ne $keep.Count) { Write-Output "Warning: the number of jars in $modsDir differs from the pack"; exit 1 }
   exit 0
-} finally { Pop-Location }
+} finally { Pop-Location; Exit-ServerLock $lock }

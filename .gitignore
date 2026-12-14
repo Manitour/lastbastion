@@ -1,4 +1,5 @@
 server/
+server-*/
 exports/
 tools/bin/*
 !tools/bin/README.txt

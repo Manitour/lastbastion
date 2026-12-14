@@ -1,7 +1,7 @@
 # Status
-Current: S09 Story bosses (not started, brief `slices/S09-bosses.md` missing). Boss spots are fixed, see Decisions. The user builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer in parallel. **Worldgen is frozen since 2026-12-13**
+Current: S09 Story bosses (brief `slices/S09-bosses.md`, builder started 2026-12-14, test pending). Install guide drafted: `docs/INSTALL-GUIDE.md`, unverified points listed at its end (zip name, Prism button names, voice, race and claim keys, memory advice, server address), settle them in S13. Day plan in `docs/PLAN.md`. The user builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
-Local LLM: on (qwen3.6:27b via Ollama)
+Local LLM: off (since 2026-12-14)
 
 ## Done
 - S07 Danger and castle rules (2026-12-13): monsters scale with distance, quiet castle zone, 90 % fewer spawns in liberated rings, castle protected at X -111 to 175, Z -415 to 79 (`/lb castle`). User passed the test; he did not say whether the fishing rod works in the castle
@@ -17,7 +17,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - S12, untested from S07: trains through the castle, Create shop purchase, Easy NPC dialogs, two real players (PvP), Tensura skills and Better Combat sweeps in the castle, MSPT with many players
 - S04b limits: farm animals can be hit by a sweep, tamed Tensura mobs too while their owner is offline; the team rule needs two players (S12). Roll key: left of 1 on new installs, existing players set it by hand; Tensura has its own dodge on V
 - Punchy's jar asks AI tools not to analyse its code: workers leave that jar alone
-- `tools/ask-local.ps1` works with qwen3.6:27b (2026-12-13, 100 % GPU). Ollama does not start by itself: run `ollama serve` first. Text drafts for castle, tutorial, quests, bosses and NPCs go to `docs/texts/` (checked against the design, the user has not read them; used by S08 to S11)
+- Text drafts for castle, tutorial, quests, bosses and NPCs are in `docs/texts/` (checked against the design; the user approved only the rules board)
 - `tools/modrinth-check.ps1` is refused by the permission check (`-ExecutionPolicy Bypass`); workers query the Modrinth API directly
 - S13: check whether a CurseForge app export is possible for players
 - S12: set server view distance 8 and simulation 6 on the live server too (locally `sync-server.ps1` does it)
@@ -33,6 +33,7 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- New workflow (user, 2026-12-14): `server/` is the user's, AI tests only on `C:/lastbastion-ai/server`; one game-code worker at a time; the AI writes the first quest file; closed test on a separate world; no AI-generated houses (he may stamp his own with Create schematics)
 - A ring opens by itself as soon as both keys are done (`openMode` auto, switchable); user, 2026-12-13
 - **Worldgen frozen**: no change to seed, terrain, climate, biomes, structure sets or Structurify, and no mod that adds worldgen to the Overworld or the Nether; user, 2026-12-13
 - Story boss spots (user passed them, 2026-12-13): Orc War Camp 4044 108, Catacombs -5912 1384, Frostmaw 12440 -6856; Labyrinth entrance by hand at -1800 82 -1848. Manager's defaults: the small natural Labyrinth portal at -1671 78 -1511 (tested, it works) and the exit pads in Gazel's arena stay
@@ -56,4 +57,3 @@ Local LLM: on (qwen3.6:27b via Ollama)
 - Live server: Birdflop EU, 20 GB, run by the host friend
 - Special services exist only in the castle (see docs/DESIGN.md)
 - Support session "LB Support" (pinned, Sonnet, read-only) handles how-to questions
-- Chapter end: slice briefs deleted, summary kept in `docs/chapters/`

@@ -5,7 +5,7 @@
   Needs Ollama running and the model pulled (ollama pull qwen3.6:27b).
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools/ask-local.ps1 -Prompt "Write 10 one-line rumors about an orc war camp"
-  powershell -NoProfile -ExecutionPolicy Bypass -File tools/ask-local.ps1 -Prompt "List the distinct problems in 10 lines" -File server/logs/latest.log -TailLines 400
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/ask-local.ps1 -Prompt "List the distinct problems in 10 lines" -File C:/lastbastion-ai/server/logs/latest.log -TailLines 400
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Prompt,

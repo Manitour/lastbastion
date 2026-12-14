@@ -2,16 +2,25 @@
 .SYNOPSIS
   Prints only the important lines of Minecraft, NeoForge and KubeJS logs (errors and exceptions), deduplicated,
   plus the key lines of a recent crash report. Use this instead of reading logs.
+  Without -Path it reads the logs of -ServerDir (absolute, or relative to the repo; default: the AI server in server-common.ps1).
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools/logscan.ps1
-  powershell -NoProfile -ExecutionPolicy Bypass -File tools/logscan.ps1 -Path server/logs/latest.log -Max 40 -Warnings
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/logscan.ps1 -ServerDir server -Max 40 -Warnings
 #>
 param(
-  [string[]]$Path = @('server/logs/latest.log', 'server/logs/kubejs/server.log', 'server/logs/kubejs/startup.log'),
+  [string[]]$Path = @(),
   [int]$Max = 60,
   [switch]$Warnings,
-  [string]$CrashDir = 'server/crash-reports'
+  [string]$CrashDir = '',
+  [string]$ServerDir = ''
 )
+if ($Path.Count -eq 0) {
+  . (Join-Path $PSScriptRoot 'server-common.ps1')
+  $root = Resolve-ServerDir $ServerDir
+  if (-not $root) { exit 2 }
+  $Path = @('logs/latest.log', 'logs/kubejs/server.log', 'logs/kubejs/startup.log') | ForEach-Object { Join-Path $root $_ }
+  if (-not $CrashDir) { $CrashDir = Join-Path $root 'crash-reports' }
+}
 
 $patterns = @('ERROR', 'FATAL', 'Exception', 'Caused by', 'Error:', 'Failed to', 'Mod Loading has failed', 'Crash report saved')
 if ($Warnings) { $patterns += 'WARN' }
@@ -39,7 +48,7 @@ foreach ($p in $Path) {
 }
 
 # Key lines of a crash report written in the last two hours, if any.
-if (Test-Path -LiteralPath $CrashDir) {
+if ($CrashDir -and (Test-Path -LiteralPath $CrashDir)) {
   $newest = Get-ChildItem -LiteralPath $CrashDir -Filter '*.txt' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if ($newest -and $newest.LastWriteTime -gt (Get-Date).AddHours(-2)) {
     Write-Output "[crash] $($newest.Name)"

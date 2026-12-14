@@ -3,11 +3,12 @@
   Builds pack/config/structurify.json from tools/structure-rings.txt (the ring where each structure starts).
   -Check changes nothing: it lists structures from the installed jars that have no line in the table,
   and lines in the table that no jar knows. Exit code 1 = the table is not complete.
+  -ServerDir: where the jars are (absolute, or relative to the repo; default: the AI server in server-common.ps1).
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools/structure-rings.ps1
   powershell -NoProfile -ExecutionPolicy Bypass -File tools/structure-rings.ps1 -Check
 #>
-param([switch]$Check)
+param([switch]$Check, [string]$ServerDir = '')
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 
@@ -35,9 +36,12 @@ foreach ($raw in [System.IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'struct
 foreach ($k in @($free.Keys) + @($flat.Keys) + @($wet.Keys) + @($adapt.Keys) + @($pad.Keys)) { if (-not $entries.Contains($k)) { Write-Output "No ring for $k"; exit 1 } }
 
 if ($Check) {
+  . (Join-Path $PSScriptRoot 'server-common.ps1')
+  $server = Resolve-ServerDir $ServerDir
+  if (-not $server) { exit 2 }
   Add-Type -AssemblyName System.IO.Compression.FileSystem
-  $jars = @(Get-ChildItem -LiteralPath (Join-Path $repo 'server/mods') -Filter '*.jar')
-  $jars += @(Get-ChildItem -Path (Join-Path $repo 'server/libraries/net/minecraft/server/*/server-*-extra.jar'))
+  $jars = @(Get-ChildItem -LiteralPath (Join-Path $server 'mods') -Filter '*.jar')
+  $jars += @(Get-ChildItem -Path (Join-Path $server 'libraries/net/minecraft/server/*/server-*-extra.jar'))
   $known = @{}
   foreach ($jar in $jars) {
     $zip = [System.IO.Compression.ZipFile]::OpenRead($jar.FullName)

@@ -13,7 +13,8 @@ Run packwiz exactly like this (pre-approved):
 ## Layout
 - `pack/` packwiz root: `pack.toml`, `index.toml`, `mods/*.pw.toml`, `config/`, `defaultconfigs/`, `kubejs/`
 - `pack/MODLIST.md`: every mod with name, Modrinth slug, version, side and why it's in
-- `server/` local test server (gitignored). Its mods and configs come only from `pack/`, via `tools/sync-server.ps1` (created in S02)
+- `C:/lastbastion-ai/server` AI test server (outside the repo, port 25566), the default of all scripts. Its mods and configs come only from `pack/`, via `tools/sync-server.ps1`
+- `server/` the user's own server (gitignored, port 25565). Never change, start or stop it; only the manager fills it, with `tools/sync-server.ps1 -ServerDir server`
 - `exports/` .mrpack builds (gitignored)
 - `tools/` scripts · `tools/bin/` binaries (gitignored)
 - `slices/` briefs · `docs/` plan, status, design
@@ -32,7 +33,9 @@ Run packwiz exactly like this (pre-approved):
 - Datapack content goes under `pack/kubejs/data/<namespace>/...` (gateways, structure sets, loot tables, advancements).
 
 ## Testing
-- After any change that loads in game, run `tools/server-check.ps1`. It boots the local server headless, stops it after "Done" and prints only errors.
+- After any change that loads in game, run `tools/server-check.ps1`. It boots the AI server headless, stops it after "Done" and prints only errors.
+- One run at a time per server folder: "Another run is busy" means wait and try again. The next run cleans up after a killed one; never stop a java process yourself.
+- Two workers at once: the second uses its own copy of the AI server, with its own `server-port`, through `-ServerDir <absolute path>`.
 - Read logs only through `tools/logscan.ps1` (`-Max` caps the lines). Never open a full log or crash report.
 - Client-side checks are the user's job: write them as test steps.
 - Never connect to or change the live server (Birdflop).

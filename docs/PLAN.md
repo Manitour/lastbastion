@@ -1,6 +1,7 @@
 # Plan: Chapter 1 Lite (launch 2026-12-26)
 
 Every slice ends with a user test. A slice is done only when the user reports "pass".
+Revised 2026-12-14 after a review by Fable. The castle (user) is the bottleneck, so everything else works around it.
 Worldgen freezes after S05: any later change to structures or biomes needs a new world.
 
 | Slice | Days | Goal | Done when |
@@ -17,16 +18,28 @@ Worldgen freezes after S05: any later change to structures or biomes needs a new
 | S06 Rings | Dec 15–17 | War ledger, border per ring, two keys, announcements, admin commands | Test run opens ring 2 correctly |
 | S07 Danger and castle rules | Dec 17 | Mob scaling, safe zone, castle protection, station rules | Checklist passes |
 | S08 Tutorial | Dec 18 | First-join flow, rules, starter kit, first defense (Memory Heart and launch event) | A new player runs the full flow |
-| S09 Story bosses | Dec 18–19 | Orc War Camp, Dead King and Frostmaw arenas wired to the ledger | Each first kill counts once; repeat kills don't |
-| S10 Castle | Dec 19–20 | Castle placed with all launch rooms and stations | Walkthrough passes |
-| S11 Quests and coins | Dec 20–21 | FTB Quests chapter 1, coins, Create shops | A new player can follow chapter 1 |
-| S12 Live server and closed test | Dec 21–22 | Pack on Birdflop, pregeneration, closed test with 2–3 players | Closed test passes; spark OK on the host |
-| S13 Freeze and launch prep | Dec 23 | Final export, player install guide, backups, launch event dry run | A friend installs from the guide alone |
+| S09 Story bosses | Dec 14–16 | Orc War Camp, Dead King and Frostmaw arenas wired to the ledger | Each first kill counts once; repeat kills don't |
+| S10 Castle | Dec 14–21 | Castle placed with all launch rooms and stations | Walkthrough passes |
+| S11 Quests and coins | Dec 15–17 | FTB Quests chapter 1, coins, Create shops | A new player can follow chapter 1 |
+| S12 Live server and closed test | Dec 16–21 | Pack on Birdflop, pregeneration, closed test with 2–3 players | Closed test passes; spark OK on the host |
+| S13 Freeze and launch prep | Dec 14–23 | Final export, player install guide, backups, launch event dry run | A friend installs from the guide alone |
 | Buffer | Dec 24–25 | Bug fixes only | — |
 | Launch | Dec 26 | First defense with everyone | — |
 
+## Day plan
+| Day | AI | User |
+|---|---|---|
+| Dec 14 | Scripts, AI server, S09, install guide draft | Castle outlines; host friend: 25 GB disk, start date, second world folder possible? |
+| Dec 15 | S11 coins and shops | Test S09, one sample quest chapter in the editor (10 min), castle |
+| Dec 16 | S11 quest file, S12 runbook with a reset list; pregeneration on the host in one run, ring 1 first (17 to 26 h) | Test coins, castle |
+| Dec 17 | Fable reviews all scripts, Opus fixes | Castle walls, plaza, hall |
+| Dec 18–19 | Fixes, player instance zip | Castle rooms 3 to 6; evening of Dec 19: castle copy into the test world on the host, set the places |
+| Dec 20–21 | Fixes from the closed test (keep 30 % of the weekly limit, it resets Dec 21 17:00 UTC) | Closed test on a **separate test world** (same seed), finish the castle. Dec 20: decide the fallback |
+| Dec 22 | Fable reviews changed files | Final castle into the pregenerated launch world, set the places, a friend installs from the guide |
+| Dec 23 | Freeze, export, backup | Dry run of the launch event |
+
 ## Who does what, per slice (rough)
-- User-heavy: S00, S10 (castle building), S11 (quests in the FTB Quests editor), S12 (host friend), all tests.
+- User-heavy: S00, S10 (castle building), S11 (checks and edits the generated quests), S12 (host friend), all tests.
 - AI-heavy: S01 (researcher), S02–S09 (builder), S13 (guide text).
 
 ## Fallback

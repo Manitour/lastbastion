@@ -1,7 +1,7 @@
-// S05 Small buildings give way to large ones. Writes structure sets and tags into pack/kubejs/data. Run: node tools/structure-sets.js
+// S05 Small buildings give way to large ones. Writes structure sets and tags into pack/kubejs/data. Run: node tools/structure-sets.js [server folder]
 // Each small set gets Integrated API's placement type: no start within RANGE chunks of a place of a LARGE set. That also hits places where the large one
 // never appears (wrong biome), so the grid gets a little tighter (DENSER) and the number of buildings stays the same.
-// Copies of the mods' files (read from the jars in server/mods and the vanilla server jar): run it again after an update of one of these mods.
+// Copies of the mods' files (read from the jars of the AI server, or of the folder given): run it again after an update of one of these mods.
 const fs = require('fs'), path = require('path'), zlib = require('zlib')
 const root = path.join(__dirname, '..'), out = path.join(root, 'pack/kubejs/data'), RANGE = 2, DENSER = 0.76
 const LARGE = ['minecraft:villages', 'minecraft:woodland_mansions', 'dungeons_arise:major_structures', 'idas:idas_rare', 'irons_spellbooks:evoker_fort',
@@ -22,7 +22,8 @@ function files(jar) { // all structure sets and their tags in a zip, through the
   return all
 }
 const parse = t => JSON.parse(t.replace(/^\s*\/\/.*$/gm, '').replace(/([,{[\]}\s])\/\/.*$/gm, '$1'))
-const mc = path.join(root, 'server/libraries/net/minecraft/server'), mods = path.join(root, 'server/mods')
+const server = path.resolve(root, process.argv[2] || 'C:/lastbastion-ai/server')
+const mc = path.join(server, 'libraries/net/minecraft/server'), mods = path.join(server, 'mods')
 const jars = [...fs.readdirSync(mods).filter(f => f.endsWith('.jar')).map(f => path.join(mods, f)),
   ...fs.readdirSync(mc).flatMap(v => fs.readdirSync(path.join(mc, v)).filter(f => f.endsWith('-extra.jar')).map(f => path.join(mc, v, f)))].map(files)
 const write = (file, json) => { const f = path.join(out, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(json, null, 2) + '\n') }
