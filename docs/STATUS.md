@@ -2,9 +2,9 @@
 Current: S12 live server and closed test with `docs/RUNBOOK.md` (host friend: disk, start date, pregeneration ring 1 first). Open user decisions: email in old commits (clean or leave), live difficulty. HUD parked until January (three Spiffy layouts rejected, kept in `C:/lastbastion-ai/backup/spiffy-layouts/`; FancyMenu and Spiffy HUD stay installed, unused). Open AI test: ledger freeze and restore (`tools/tests/run.ps1 -Tests r3ledger`, needs 7 GB free RAM). Install guide draft `docs/INSTALL-GUIDE.md` (open points at its end, S13). The user builds the castle (S10, `slices/S10-castle.md`) in singleplayer. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
 ## Done
+- Forge Table (2026-12-15, merged from `claude/forging-8efd32` at ebc9d4b): Master Forging style grinding for +N, core 1.3.0, fee per level (ring 2 from +4, ring 3 from +7), ice stone saves 50 % of cracks. User passed. Forging session continues (heat, anvil, quench, designer, Apotheosis as one system), brief `slices/FORGE-design.md`
 - S11c Wallet (2026-12-15): own mod Last Bastion Core 1.1.2 (source `mod/`): coin wallet under the crafting grid (scroll up stores all coins, down takes 1, Shift 10, kept on death, `/lb wallet`), smaller coins, ManasCore tab bar, Apothic Attributes button, progression map button and recipe book hidden. Bosses Rise roll and Quark hotbar helpers off. User passed the test
-- S09 Story bosses, S11 Coins and quests, R1 Review fixes (2026-12-15): Orc War Camp, Dead King and Frostmaw wired to the ledger (first kill counts once), coins with income, FTB Quests chapter 1, the R1 fixes. User passed the combined test; coins a little too big (fixed in S11c)
-- Older slices (S00 to S08): `docs/STATUS-archive.md`
+- Older slices (S00 to S11): `docs/STATUS-archive.md`
 
 ## Open issues
 - S09 limits: bosses only killed by command so far. Orc Lord (600 health, 55 damage, heals about 10 per second) is probably too hard for one player: tune after the user test in `s09_bosses_config.js`. The first kill is stored for good (no key twice per world). Scripts must never load chunks directly (deadlock with the S07 spawn event). Altar clicks need a full restart, not `/reload`. Untested (S12): spells, PvP, 3 or more players S07 fix in the same commit: tamed monsters lose the distance bonus
