@@ -1139,7 +1139,7 @@ metafile = true
 
 [[files]]
 file = "mods/lastbastion_core-1.2.0.jar"
-hash = "559e878de3a280855db162212f8d67f24f676497e3d4c8b0b0b3cee1980d24ed"
+hash = "4c522eacd582222da47256e5ec5ec720a5395ed1b821dd695cc2947857e38631"
 
 [[files]]
 file = "mods/libtooltips.pw.toml"

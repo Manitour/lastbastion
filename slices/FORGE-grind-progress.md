@@ -8,3 +8,4 @@ mod_version 1.2.0, jar in pack/mods (1.1.2 removed), packwiz refresh done.
 Tested on C:/lastbastion-ai/server-forgeB (merged jar as lastbastion_core-forge-test.jar): grind, grind2, grind3, gear all as expected,
 only old errors; grind3's kubejs/data/lastbastion/forging/grind.json deleted afterwards.
 Open: client checks (screen, needle, fx, tooltip) are user steps.
+Fix (2026-12-15): ApothCompat split, all Apotheosis/Placebo refs in compat/ApothImpl (only touched after loaded()); ApothCompat.class has 0 shadowsoffire refs. Jar 1.2.0 replaced in pack/mods, refresh done, gear+grind rerun on server-forgeB OK.

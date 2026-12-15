@@ -1,14 +1,5 @@
 package lastbastion.core.gear.compat;
 
-import dev.shadowsoffire.apotheosis.affix.AffixHelper;
-import dev.shadowsoffire.apotheosis.loot.LootCategory;
-import dev.shadowsoffire.apotheosis.loot.LootController;
-import dev.shadowsoffire.apotheosis.loot.LootRarity;
-import dev.shadowsoffire.apotheosis.loot.RarityRegistry;
-import dev.shadowsoffire.apotheosis.socket.SocketHelper;
-import dev.shadowsoffire.apotheosis.socket.SocketedGems;
-import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
-import dev.shadowsoffire.apotheosis.tiers.GenContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -26,8 +17,10 @@ import net.minecraft.world.item.TridentItem;
 import net.neoforged.fml.ModList;
 
 /**
- * Every Apotheosis call of the mod (pinned to Apotheosis 8.9.0, Apothic Attributes 2.11.0). Without Apotheosis the
- * methods fall back to vanilla item classes or do nothing. When Apotheosis updates, only this class breaks.
+ * Public entry for every Apotheosis call of the mod (pinned to Apotheosis 8.9.0, Apothic Attributes 2.11.0). Without
+ * Apotheosis the methods fall back to vanilla item classes or do nothing. This class must not reference any
+ * Apotheosis/Placebo type (the JVM would fail to load it without Apotheosis); those live in {@link ApothImpl}, which is
+ * only touched after {@link #loaded()} is true. When Apotheosis updates, only ApothImpl breaks.
  */
 public final class ApothCompat {
     private static Boolean loaded;
@@ -42,14 +35,7 @@ public final class ApothCompat {
     /** The Apotheosis loot category key (e.g. apotheosis:melee_weapon); without Apotheosis a guess from the item class. */
     public static Optional<ResourceLocation> category(ItemStack s) {
         if (s.isEmpty()) return Optional.empty();
-        if (loaded()) {
-            try {
-                LootCategory c = LootCategory.forItem(s);
-                return c == null || c.isNone() ? Optional.empty() : Optional.ofNullable(c.getKey());
-            } catch (RuntimeException e) {
-                return Optional.empty(); // categories not registered yet
-            }
-        }
+        if (loaded()) return ApothImpl.category(s);
         Item i = s.getItem();
         String path = i instanceof SwordItem || i instanceof AxeItem || i instanceof MaceItem ? "melee_weapon"
                 : i instanceof BowItem ? "bow" : i instanceof CrossbowItem ? "crossbow" : i instanceof TridentItem ? "trident" : null;
@@ -58,49 +44,31 @@ public final class ApothCompat {
 
     /** True when the item already carries an Apotheosis rarity. */
     public static boolean hasRarity(ItemStack s) {
-        return loaded() && AffixHelper.getRarity(s).isBound();
+        return loaded() && ApothImpl.hasRarity(s);
     }
 
     /** The rarity id of the item, if any. */
     public static Optional<ResourceLocation> rarity(ItemStack s) {
-        if (!loaded()) return Optional.empty();
-        var h = AffixHelper.getRarity(s);
-        return h.isBound() ? Optional.of(h.getId()) : Optional.empty();
+        return loaded() ? ApothImpl.rarity(s) : Optional.empty();
     }
 
     /** All rarity ids, lowest first. */
     public static List<ResourceLocation> rarities() {
-        if (!loaded()) return List.of();
-        return RarityRegistry.getSortedRarities().stream().map(r -> RarityRegistry.INSTANCE.getKey(r)).toList();
+        return loaded() ? ApothImpl.rarities() : List.of();
     }
 
     /** Gives the item this rarity with fresh affixes (in place). False if the rarity id is unknown or Apotheosis is missing. */
     public static boolean applyRarity(ItemStack s, ServerPlayer p, ResourceLocation rarityId) {
-        if (!loaded()) return false;
-        LootRarity rarity = RarityRegistry.INSTANCE.getValue(rarityId);
-        if (rarity == null) return false;
-        LootController.createLootItem(s, rarity, GenContext.forPlayer(p));
-        return true;
+        return loaded() && ApothImpl.applyRarity(s, p, rarityId);
     }
 
     /** Number of gems in the sockets. */
     public static int gemCount(ItemStack s) {
-        if (!loaded()) return 0;
-        int n = 0;
-        for (GemInstance g : SocketHelper.getGems(s)) if (g.isValid()) n++;
-        return n;
+        return loaded() ? ApothImpl.gemCount(s) : 0;
     }
 
     /** Clears all sockets' gems (sockets stay), each gem survives with {@code chance}; returns the survivors. */
     public static List<ItemStack> popGems(ItemStack s, RandomSource r, float chance) {
-        List<ItemStack> out = new ArrayList<>();
-        if (!loaded()) return out;
-        SocketedGems gems = SocketHelper.getGems(s);
-        if (gems.isEmpty()) return out;
-        for (GemInstance g : gems) {
-            if (g.isValid() && !g.gemStack().isEmpty() && r.nextFloat() < chance) out.add(g.gemStack().copy());
-        }
-        SocketHelper.setGems(s, SocketedGems.EMPTY);
-        return out;
+        return loaded() ? ApothImpl.popGems(s, r, chance) : new ArrayList<>();
     }
 }
