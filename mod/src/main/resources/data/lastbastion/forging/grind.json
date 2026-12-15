@@ -1,0 +1,29 @@
+{
+  "_doc": "FORGE grind: odds per target level (+1..+10, percent; stays = rest), cost per try (tag, count). failstack: percent per fail, max fails held. needle: ms; zone size in permille of the bar (good on each side), bonus in percent, max_bonus caps it. rune.consume: on_save or always. break: gem_pop and refund in percent. double: double or nothing. /reload applies changes.",
+  "levels": [
+    { "success": 100, "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 4 }] },
+    { "success": 90,  "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 6 }] },
+    { "success": 80,  "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 8 }] },
+    { "success": 70,  "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 10 }] },
+    { "success": 60,  "down": 10, "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_2", "count": 6 }] },
+    { "success": 50,  "down": 20, "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_2", "count": 9 }] },
+    { "success": 40,  "down": 25, "break": 5,  "cost": [{ "tag": "lastbastion:grind_material/ring_2", "count": 12 }] },
+    { "success": 30,  "down": 30, "break": 10, "cost": [{ "tag": "lastbastion:grind_material/ring_3", "count": 8 }] },
+    { "success": 20,  "down": 35, "break": 15, "cost": [{ "tag": "lastbastion:grind_material/ring_3", "count": 12 }] },
+    { "success": 10,  "down": 40, "break": 20, "cost": [{ "tag": "lastbastion:grind_material/ring_3", "count": 16 }] }
+  ],
+  "failstack": { "per_fail": 2, "max": 25 },
+  "needle": {
+    "sweep_ms": 550,
+    "ready_ms": 800,
+    "perfect": { "size": 100, "bonus": 10 },
+    "good": { "size": 150, "bonus": 5 },
+    "timeout_ms": 8000,
+    "grace_ms": 100,
+    "max_bonus": 10
+  },
+  "rune": { "consume": "on_save" },
+  "break": { "gem_pop": 50, "refund": 30, "refund_min": 1 },
+  "double": { "success_mult": 0.75, "break_mult": 2, "min_break": 10, "chain_add": 5, "max_chain": 3, "offer_ticks": 200 },
+  "announce_from": 7
+}
