@@ -146,7 +146,7 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
 
     /**
      * One +N row. MF base odds (great, up, hold, down, crack) before the heat curve; look = MF quality style 0..6
-     * (Rough..??) for colours and effects. fee: paid once per session at the first strike. crack_min: the lowest crack
+     * (Rough..??) for colours and effects. fee: paid once per session, the first time the session works on that level. crack_min: the lowest crack
      * chance per strike after hammer and quench (-1 = MF default 0.005 below epic_from, 0.01 from it); keeps a small
      * shatter risk on low levels even with the best hammer.
      */
@@ -193,8 +193,8 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
      * @param cooldown ticks between two strikes
      */
     public record Session(int startBase, int startRand, int startMin, int startMax, int maxCracks, int quenchLimit, double quenchBuff,
-                          double refund, double gemPop, int cooldown) {
-        public static final Session DEFAULT = new Session(15, 32, 10, 55, 2, 5, 0.12, 50, 50, 6);
+                          double refund, double gemPop, int cooldown, double iceSave) {
+        public static final Session DEFAULT = new Session(15, 32, 10, 55, 2, 5, 0.12, 50, 50, 6, 0.5);
         public static final Codec<Session> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.optionalFieldOf("start_base", 15).forGetter(Session::startBase),
                 Codec.INT.optionalFieldOf("start_rand", 32).forGetter(Session::startRand),
@@ -205,7 +205,8 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
                 Codec.DOUBLE.optionalFieldOf("quench_buff", 0.12).forGetter(Session::quenchBuff),
                 Codec.DOUBLE.optionalFieldOf("refund", 50.0).forGetter(Session::refund),
                 Codec.DOUBLE.optionalFieldOf("gem_pop", 50.0).forGetter(Session::gemPop),
-                Codec.INT.optionalFieldOf("cooldown", 6).forGetter(Session::cooldown)
+                Codec.INT.optionalFieldOf("cooldown", 6).forGetter(Session::cooldown),
+                Codec.DOUBLE.optionalFieldOf("ice_save", 0.5).forGetter(Session::iceSave)
         ).apply(i, Session::new));
     }
 

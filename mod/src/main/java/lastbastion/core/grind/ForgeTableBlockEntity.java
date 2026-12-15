@@ -48,7 +48,8 @@ import org.joml.Vector3f;
 
 /**
  * MF ForgingTableBlockEntity with +N instead of quality. Slot 4 (centre) holds the weapon, the outer slots the fee.
- * A session: the first strike pays the fee and rolls the bar; strikes move the bar (>= 100: +1, < 0: -1); the last
+ * A session: the first strike pays the fee of the start level and rolls the bar; each +N row's fee is paid once per
+ * session, the first time the session reaches that level (missing: the level stays, strikes wait for the fee); strikes move the bar (>= 100: +1, < 0: -1); the last
  * allowed crack shatters; a water bucket quenches; right-click with a hammer finalizes (+N written via GearApi).
  * A grid that matches a crafting recipe for a forging hammer is forged into that hammer by one strike.
  */
@@ -70,6 +71,8 @@ public class ForgeTableBlockEntity extends BlockEntity {
     private int totalStrikes = 0;
     private HammerTier activeHammerTier = HammerTier.IRON;
     private final List<ItemStack> paid = new ArrayList<>();
+    /** Highest +N whose fee is paid in this session (-1: none). */
+    private int paidLevel = -1;
     private int finishingTicks = 0;
     private ItemStack finalizedResult = ItemStack.EMPTY;
     @Nullable
@@ -181,6 +184,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
     public boolean interactWithSlot(Player player, InteractionHand hand, int slot) {
         if (this.level == null || slot < 0 || slot >= 9 || finishingTicks > 0) return false;
         if (forgingStarted) {
+            if (addFeeDuringSession(player, hand, slot)) return true;
             if (!this.level.isClientSide) player.displayClientMessage(Component.translatable("message.lastbastion_core.forge.forging_in_progress").withStyle(ChatFormatting.RED), true);
             return true;
         }
@@ -236,6 +240,23 @@ public class ForgeTableBlockEntity extends BlockEntity {
             return true;
         }
         return false;
+    }
+
+    /** During a session the grid is locked, but fee items may still go on an outer slot (empty or the same item). */
+    private boolean addFeeDuringSession(Player player, InteractionHand hand, int slot) {
+        ItemStack held = player.getItemInHand(hand);
+        if (slot == CENTER || held.isEmpty() || isRecipeIngredient(held)) return false;
+        ItemStack inSlot = gridItems.get(slot);
+        if (!inSlot.isEmpty() && (!ItemStack.isSameItemSameComponents(held, inSlot) || inSlot.getCount() >= inSlot.getMaxStackSize())) return false;
+        if (!this.level.isClientSide) {
+            int n = inSlot.isEmpty() ? held.getCount() : Math.min(held.getCount(), inSlot.getMaxStackSize() - inSlot.getCount());
+            if (inSlot.isEmpty()) gridItems.set(slot, held.copyWithCount(n));
+            else inSlot.grow(n);
+            if (!player.getAbilities().instabuild) held.shrink(n);
+            this.level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8F, 1.0F);
+            syncToClient();
+        }
+        return true;
     }
 
     /** Fee items go on as a whole stack; anything that is not in a fee tag goes on one by one (hammer recipes, like MF). */
@@ -297,8 +318,8 @@ public class ForgeTableBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** Takes the row's fee from the outer slots; the items join paid (the shatter refund covers every fee of the session). */
     private void payFee(GearData.Level row) {
-        paid.clear();
         for (GearData.Cost cost : row.fee()) {
             int left = cost.count();
             for (int i = 0; i < 9 && left > 0; i++) {
@@ -311,6 +332,40 @@ public class ForgeTableBlockEntity extends BlockEntity {
                 left -= n;
             }
         }
+    }
+
+    /** Pays the fee of every level above paidLevel up to target (below +10). False: a fee is missing, paidLevel stays below it. */
+    private boolean payUpTo(int target) {
+        GearData.Grind g = data();
+        for (int lv = paidLevel + 1; lv <= Math.min(target, WeaponData.MAX_LEVEL - 1); lv++) {
+            GearData.Level row = g.level(lv);
+            if (row != null) {
+                if (!feeOk(row)) return false;
+                payFee(row);
+            }
+            paidLevel = lv;
+        }
+        return true;
+    }
+
+    /** Highest +N whose fee this session has paid (-1 outside a session); the HUD shows the next one as due. */
+    public int getPaidLevel() { return paidLevel; }
+
+    private void feeChat(Player player, int lv, boolean ok) {
+        GearData.Level row = data().level(lv);
+        if (row == null || row.fee().isEmpty()) return;
+        player.displayClientMessage(Component.translatable(ok ? "message.lastbastion_core.forge.fee_level_paid" : "message.lastbastion_core.forge.fee_level_missing", lv, feeText(row))
+                .withStyle(ok ? ChatFormatting.GRAY : ChatFormatting.RED), false);
+    }
+
+    /** After a level-up (or before a strike): pay the fees owed up to forgeLevel, one chat line per paid level or the missing one. */
+    private boolean settleFees(Player player) {
+        if (forgeLevel <= paidLevel || forgeLevel >= WeaponData.MAX_LEVEL) return true;
+        int from = paidLevel + 1;
+        boolean ok = payUpTo(forgeLevel);
+        for (int lv = from; lv <= paidLevel; lv++) feeChat(player, lv, true);
+        if (!ok) feeChat(player, paidLevel + 1, false);
+        return ok;
     }
 
     // ------------------------------------------------------------------ strike (MF onHammerStrike)
@@ -350,7 +405,9 @@ public class ForgeTableBlockEntity extends BlockEntity {
                 invalid(player, Component.translatable("message.lastbastion_core.forge.fee_missing", feeText(row)));
                 return;
             }
+            paid.clear();
             payFee(row);
+            paidLevel = lv;
             activeHammerTier = tier;
             clientHitAnimTicks = 14;
             forgingStarted = true;
@@ -377,6 +434,12 @@ public class ForgeTableBlockEntity extends BlockEntity {
             invalid(player, Component.translatable("message.lastbastion_core.forge.max_level_finalize"));
             return;
         }
+        // a fee missing at a level-up blocks the strikes until it lies on the outer slots (finalize still works)
+        if (forgeLevel > paidLevel && !settleFees(player)) {
+            this.level.playSound(null, worldPosition, SoundEvents.ANVIL_HIT, SoundSource.BLOCKS, 0.5F, 1.6F);
+            syncToClient();
+            return;
+        }
         activeHammerTier = tier;
         clientHitAnimTicks = 14;
         totalStrikes++;
@@ -386,7 +449,8 @@ public class ForgeTableBlockEntity extends BlockEntity {
         int outcome;
         if (stone == ForgeCalc.Stone.ICE) {
             outcome = ForgeCalc.roll(random, ForgeCalc.odds(g, forgeLevel, enhancement, tier, quenchedBuffActive, ForgeCalc.Stone.NONE));
-            if (outcome == ForgeCalc.CRACK) {
+            // a crack is stopped with chance ice_save (one stone used); otherwise it happens and the stone stays
+            if (outcome == ForgeCalc.CRACK && random.nextDouble() < g.session().iceSave()) {
                 outcome = ForgeCalc.DOWN;
                 iceSaved = true;
                 if (!player.getAbilities().instabuild) offhand.shrink(1);
@@ -433,6 +497,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
                             .append(Component.translatable("message.lastbastion_core.forge.ascend_to"))
                             .append(ForgeLook.badge(forgeLevel))
                             .append(Component.translatable("message.lastbastion_core.forge.ascend_suffix", enhancement).withStyle(great ? ChatFormatting.GREEN : ChatFormatting.AQUA)), true);
+                    settleFees(player);
                 } else {
                     player.displayClientMessage(Component.translatable(great ? "message.lastbastion_core.forge.great_success" : "message.lastbastion_core.forge.success", gain, oldEnh, enhancement)
                             .withStyle(great ? ChatFormatting.GOLD : ChatFormatting.GREEN).append(ForgeLook.badge(forgeLevel)), true);
@@ -758,6 +823,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
         finishingTicks = 0;
         finalizedResult = ItemStack.EMPTY;
         paid.clear();
+        paidLevel = -1;
         refreshRecipePreview();
     }
 
@@ -811,6 +877,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
     public boolean isQuenchedBuffActive() { return quenchedBuffActive; }
     public int getTotalStrikes() { return totalStrikes; }
     public List<ItemStack> getPaid() { return paid; }
+    public int getPaidCount() { int n = 0; for (ItemStack s : paid) n += s.getCount(); return n; }
     public int getClientHitAnimTicks() { return clientHitAnimTicks; }
     public int getClientQuenchAnimTicks() { return clientQuenchAnimTicks; }
     public int getClientAscensionTicks() { return clientAscensionTicks; }
@@ -819,9 +886,16 @@ public class ForgeTableBlockEntity extends BlockEntity {
     /** Test hook: put the session bar and forgeLevel (server side, then synced). */
     public void debugSet(int newLevel, int newEnhancement) {
         forgeLevel = Mth.clamp(newLevel, 0, WeaponData.MAX_LEVEL);
+        // a jump is not a level-up: the levels it skips count as paid
+        if (forgingStarted) paidLevel = Math.max(paidLevel, Math.min(forgeLevel, WeaponData.MAX_LEVEL - 1));
         enhancement = Mth.clamp(newEnhancement, 0, 100);
         lastStrikeTick = -1000L;
         syncToClient();
+    }
+
+    /** Test hook: clear the cracks of the session. */
+    public void debugClearCracks() {
+        cracks = 0;
     }
 
     /** Test hook: forget the strike cooldown. */
@@ -850,6 +924,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
         tag.putBoolean("ForgingStarted", forgingStarted);
         tag.putInt("Level", forgeLevel);
         tag.putInt("StartLevel", startLevel);
+        tag.putInt("PaidLevel", paidLevel);
         tag.putInt("Enhancement", enhancement);
         tag.putInt("Cracks", cracks);
         tag.putInt("QuenchCount", quenchCount);
@@ -881,6 +956,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
         forgingStarted = tag.getBoolean("ForgingStarted");
         forgeLevel = tag.getInt("Level");
         startLevel = tag.getInt("StartLevel");
+        paidLevel = tag.contains("PaidLevel") ? tag.getInt("PaidLevel") : (forgingStarted ? forgeLevel : -1);
         enhancement = tag.getInt("Enhancement");
         cracks = tag.getInt("Cracks");
         quenchCount = tag.getInt("QuenchCount");

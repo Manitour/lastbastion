@@ -98,9 +98,9 @@ public class ForgeHud implements LayeredDraw.Layer {
             g.drawString(font, hint, centerX - font.width(hint) / 2, readyY + 11, applyAlpha(0xFFFFFF), true);
         } else {
             int panelW = 218;
-            int panelH = 40;
+            int panelH = 48;
             int panelX = centerX - panelW / 2;
-            int panelY = screenHeight - 116;
+            int panelY = screenHeight - 124;
             ItemStack held = mc.player.getMainHandItem();
             HammerTier previewTier = held.getItem() instanceof ForgeHammerItem h ? h.tier() : HammerTier.IRON;
             ForgeCalc.Stone stone = ForgeCalc.Stone.of(mc.player.getOffhandItem());
@@ -144,9 +144,33 @@ public class ForgeHud implements LayeredDraw.Layer {
             g.pose().scale(0.76F, 0.76F, 1.0F);
             g.drawString(font, bottomLine, -font.width(bottomLine) / 2, 0, applyAlpha(0xFFFFFF), true);
             g.pose().popPose();
+            // the fee of the current level: paid once per session, the first time the session reaches that level
+            if (lv < WeaponData.MAX_LEVEL) {
+                MutableComponent feeLine = feeLine(be, lv);
+                g.pose().pushPose();
+                g.pose().translate(contentX + contentW / 2.0F, panelY + 38.0F, 0.0F);
+                g.pose().scale(0.76F, 0.76F, 1.0F);
+                g.drawString(font, feeLine, -font.width(feeLine) / 2, 0, applyAlpha(0xFFFFFF), true);
+                g.pose().popPose();
+            }
         }
         g.pose().popPose();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    /** "Fee +N: 6 x Ring 2 material" in green (paid), yellow (on the table, paid at the next strike) or red (missing, strikes blocked). */
+    private static MutableComponent feeLine(ForgeTableBlockEntity be, int lv) {
+        int due = be.getPaidLevel() + 1;
+        if (lv < due) {
+            GearData.Level row = GearApi.data().grind().level(lv);
+            if (row == null || row.fee().isEmpty()) return Component.translatable("hud.lastbastion_core.forge.fee_none", lv).withStyle(ChatFormatting.GRAY);
+            return Component.translatable("hud.lastbastion_core.forge.fee_paid", lv, ForgeTableBlockEntity.feeText(row)).withStyle(ChatFormatting.GREEN);
+        }
+        GearData.Level row = GearApi.data().grind().level(due);
+        if (row == null || row.fee().isEmpty()) return Component.translatable("hud.lastbastion_core.forge.fee_none", due).withStyle(ChatFormatting.GRAY);
+        boolean ok = be.feeOk(row);
+        return Component.translatable(ok ? "hud.lastbastion_core.forge.fee_ready" : "hud.lastbastion_core.forge.fee_missing", due, ForgeTableBlockEntity.feeText(row))
+                .withStyle(ok ? ChatFormatting.YELLOW : ChatFormatting.RED);
     }
 
     private void drawCylindricalProgressBar(GuiGraphics g, Font font, int x, int y, int w, int h, int enh, float smoothVal) {

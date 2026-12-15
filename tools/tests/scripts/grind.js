@@ -1,4 +1,4 @@
-// FORGE-grind2: Bastion Forge Table (Master Forging rules, +N). Tests: grind (sim 10k strikes per +N), grind2 (session, fee, +1, finalize, Apotheosis rarity kept), grind3 (shatter, ice stone, fire stone, quench limit, hammer mastery)
+// FORGE-grind2: Bastion Forge Table (Master Forging rules, +N). Tests: grind (sim 10k strikes per +N), grind2 (session, fee, +1, finalize, Apotheosis rarity kept, fee per level), grind3 (shatter, ice stone 50 %, fire stone, quench limit, hammer mastery)
 // priority: -8
 ;(() => {
   const $GT = Java.loadClass('net.minecraft.world.level.GameType')
@@ -39,6 +39,9 @@
   }
   const strike = p => { const t = be(p); t.debugCooldown(); const h = p.getMainHandItem(); t.onHammerStrike(p, h, h.getItem()); return t }
   const st = t => `started=${t.isForgingStarted()} +${t.getForgeLevel()} (from +${t.getStartLevel()}) bar=${t.getEnhancement()} cracks=${t.getCracks()} quench=${t.getQuenchCount()}/${t.getMaxQuenchLimit()} strikes=${t.getTotalStrikes()} last=${t.getLastOutcome()}`
+  // the first item of the fee tag of +N
+  const feeItem = n => { const tag = $Api.data().grind().level(n).fee().get(0).tag(); const items = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ITEM.getTag(tag)
+    let id = null; if (items.isPresent()) items.get().forEach(h => { if (id === null) id = String(h.unwrapKey().get().location()) }); return id }
   const OUT = ['GREAT', 'UP', 'HOLD', 'DOWN', 'CRACK']
 
   // grind: /lbgear sim for every +N (10k strikes at bar 0 vs. the table, plus sessions to the next level) and the heat curve at +0 and +5
@@ -79,6 +82,29 @@
     [40, () => { const p = P(); let w = null; const inv = p.getInventory()
       for (let i = 0; i < inv.getContainerSize(); i++) if (String(inv.getItem(i).getId()) === 'minecraft:diamond_sword') w = inv.getItem(i)
       log(`apoth result: level=${w === null ? '-' : $Api.get(w).level()} rarity=${w === null ? '-' : $Compat.rarity(w).map(x => String(x)).orElse('-')} (expect 1, apotheosis:mythic)`) }],
+    // fee per level: start +3 (10 ring_1), climb to +4 (6 ring_2 taken), +5 fee missing (strikes blocked), R-click 9 ring_2 on, strike pays, drop and climb back costs nothing
+    [1, () => { const p = P(); const t = be(p); s.runCommandSilent('kill @e[type=item]'); p.getInventory().clearContent()
+      const r2 = feeItem(4); log(`ring_2 item ${r2}`)
+      const sw = Item.of('minecraft:iron_sword'); $Api.set(sw, $Api.get(sw).withLevel(3))
+      load(p, sw, 10); t.getGridItems().set(1, Item.of(r2, 6)); t.refreshRecipePreview(); strike(p)
+      log(`+3 start (expect started, paidLevel 3, paid 10, slot0 empty): ${st(t)} paidLevel=${t.getPaidLevel()} paid=${t.getPaidCount()} slot0=${t.getGridItems().get(0).getCount()}`)
+      let k = 0; while (t.getForgeLevel() < 4 && t.isForgingStarted() && k < 80) { t.debugSet(3, 99); strike(p); k++ }
+      log(`climb to +4 after ${k} (expect +4, paidLevel 4, paid 16, ring_2 slot1 0): ${st(t)} paidLevel=${t.getPaidLevel()} paid=${t.getPaidCount()} slot1=${t.getGridItems().get(1).getCount()}`)
+      k = 0; while (t.getForgeLevel() < 5 && t.isForgingStarted() && k < 80) { t.debugSet(4, 99); strike(p); k++ }
+      const before = t.getTotalStrikes(); for (let i = 0; i < 3; i++) strike(p)
+      log(`+5 without fee (expect +5, paidLevel 4, 3 strikes blocked): ${st(t)} paidLevel=${t.getPaidLevel()} blocked=${t.getTotalStrikes() === before}`)
+      const h = p.getMainHandItem().copy(); p.getInventory().setItem(0, Item.of(r2, 9))
+      const r = t.interactWithSlot(p, $Hand.MAIN_HAND, 2); p.getInventory().setItem(0, h)
+      log(`R-click 9 ring_2 during the session (expect true, slot2 9): ${r} slot2=${t.getGridItems().get(2).getCount()} hand left=${count(p, r2)}`)
+      strike(p)
+      log(`strike after the fee (expect paidLevel 5, paid 25, slot2 0, strike counted): ${st(t)} paidLevel=${t.getPaidLevel()} paid=${t.getPaidCount()} slot2=${t.getGridItems().get(2).getCount()} counted=${t.getTotalStrikes() === before + 1}`)
+      t.getGridItems().set(3, Item.of(r2, 12)); k = 0
+      while (t.getForgeLevel() < 5 && k < 80 || k === 0) { t.debugSet(4, 99); strike(p); k++ }
+      log(`down to +4 and back to +5 (expect paid 25, ring_2 slot3 still 12): ${st(t)} paidLevel=${t.getPaidLevel()} paid=${t.getPaidCount()} slot3=${t.getGridItems().get(3).getCount()}`)
+      log(`finalize=${t.onFinalize(p)}`) }],
+    [40, () => { const p = P(); let w = null; const inv = p.getInventory()
+      for (let i = 0; i < inv.getContainerSize(); i++) if (String(inv.getItem(i).getId()) === 'minecraft:iron_sword') w = inv.getItem(i)
+      log(`fee session result: level=${w === null ? '-' : $Api.get(w).level()} (expect 5)`) }],
   ]
 
   // grind3: shatter at +9 (weapon gone, gems 50 %, fee refund 50 %), ice stone saves cracks, fire stone used per strike, quench limit 5, hammer mastery
@@ -102,9 +128,11 @@
       log(`shatter after ${k} strikes (expect not started, centre empty): ${st(t)} centre=${t.getGridItems().get(4)} refunded ${ls[0]}/${ls[1]} gems ${ls[2]}/${ls[3]} gems in inv=${count(p, 'apotheosis:gem')}`) }],
     [5, () => { const p = P(); const t = be(p); s.runCommandSilent('kill @e[type=item]')
       load(p, Item.of('minecraft:iron_sword'), 20); strike(p)
-      p.setItemInHand($Hand.OFF_HAND, Item.of('lastbastion_core:ice_stone', 64)); t.debugSet(4, 100); let k = 0; let maxCracks = 0
-      while (t.isForgingStarted() && count(p, 'lastbastion_core:ice_stone') > 54 && k < 400) { strike(p); k++; if (t.getForgeLevel() !== 4 || t.getEnhancement() < 60) t.debugSet(4, 100); if (t.getCracks() > maxCracks) maxCracks = t.getCracks() }
-      log(`ice: ${k} strikes, stones left ${count(p, 'lastbastion_core:ice_stone')} (expect 54 or more saves), cracks max ${maxCracks} (expect 0): ${st(t)}`) }],
+      // ice_save 0.5: about half of the cracks are stopped (one stone each), the rest crack and keep the stone
+      p.setItemInHand($Hand.OFF_HAND, Item.of('lastbastion_core:ice_stone', 64)); t.debugSet(4, 100); let k = 0; let cracked = 0
+      while (t.isForgingStarted() && count(p, 'lastbastion_core:ice_stone') > 44 && k < 800) { strike(p); k++; if (t.getCracks() > 0) { cracked++; t.debugClearCracks() } if (t.getForgeLevel() !== 4 || t.getEnhancement() < 60) t.debugSet(4, 100) }
+      const saved = 64 - count(p, 'lastbastion_core:ice_stone')
+      log(`ice: ${k} strikes, saved ${saved} cracked ${cracked}, save rate ${(100 * saved / Math.max(1, saved + cracked)).toFixed(0)}% (expect about 50) odds +4 bar 100 ice crack ${$Calc.odds($Api.data().grind(), 4, 100, $Tier.IRON, false, $Calc.Stone.ICE).crack().toFixed(3)} vs none ${$Calc.odds($Api.data().grind(), 4, 100, $Tier.IRON, false, $Calc.Stone.NONE).crack().toFixed(3)} (expect half): ${st(t)}`) }],
     [5, () => { const p = P(); const t = be(p)
       p.setItemInHand($Hand.OFF_HAND, Item.of('lastbastion_core:fire_stone', 10)); t.debugSet(2, 30)
       for (let i = 0; i < 5; i++) strike(p)

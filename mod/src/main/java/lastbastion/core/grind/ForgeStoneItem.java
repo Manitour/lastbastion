@@ -26,7 +26,10 @@ public class ForgeStoneItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
         String k = kind == Kind.ICE ? "ice_stone" : "fire_stone";
         tooltip.add(Component.translatable("tooltip.lastbastion_core." + k + ".title").withStyle(kind == Kind.ICE ? ChatFormatting.AQUA : ChatFormatting.GOLD, ChatFormatting.BOLD));
-        tooltip.add(Component.translatable("tooltip.lastbastion_core." + k + ".desc1").withStyle(ChatFormatting.GRAY));
+        Component desc1 = kind == Kind.ICE
+                ? Component.translatable("tooltip.lastbastion_core.ice_stone.desc1", Math.round(lastbastion.core.gear.GearApi.data().grind().session().iceSave() * 100.0))
+                : Component.translatable("tooltip.lastbastion_core." + k + ".desc1");
+        tooltip.add(desc1.copy().withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.lastbastion_core." + k + ".desc2").withStyle(kind == Kind.ICE ? ChatFormatting.DARK_AQUA : ChatFormatting.GRAY));
     }
 }

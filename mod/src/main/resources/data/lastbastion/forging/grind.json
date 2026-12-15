@@ -14,7 +14,7 @@
   ],
   "epic_from": 5,
   "gains": { "up_min": 17, "up_max": 24, "great_min": 45, "great_max": 55, "down_min": 16, "down_max": 25, "quench_min": 1, "quench_max": 10 },
-  "session": { "start_base": 15, "start_rand": 32, "start_min": 10, "start_max": 55, "max_cracks": 2, "quench_limit": 5, "quench_buff": 0.12, "refund": 50, "gem_pop": 50, "cooldown": 6 },
+  "session": { "start_base": 15, "start_rand": 32, "start_min": 10, "start_max": 55, "max_cracks": 2, "quench_limit": 5, "quench_buff": 0.12, "refund": 50, "gem_pop": 50, "cooldown": 6, "ice_save": 0.5 },
   "hammers": [
     { "stability": 0.0,  "great": 0.0,  "quench": 0, "mastery": 60 },
     { "stability": 0.05, "great": 0.03, "quench": 0, "mastery": 0 },

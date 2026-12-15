@@ -73,8 +73,10 @@ public final class ForgeCalc {
         double up = remaining * (row.up() / total);
         double hold = Math.max(0.0, remaining - great - up);
         if (stone == Stone.ICE) {
-            loss += crack;
-            crack = 0.0;
+            // the ice stone stops a crack with chance ice_save (then it slips down instead)
+            double saved = crack * Mth.clamp(g.session().iceSave(), 0.0, 1.0);
+            loss += saved;
+            crack -= saved;
         } else if (stone == Stone.FIRE) {
             double halfCrack = crack * 0.5;
             double halfLoss = loss * 0.5;
