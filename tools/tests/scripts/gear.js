@@ -59,7 +59,7 @@
 
   // Commands with the bot as source, so the replies reach its chat (T.cmd replies go to the console).
   const pc = (p, line) => p.server.getCommands().performPrefixedCommand(p.createCommandSourceStack(), line)
-  const dataLine = () => { const d = $Api.data(); return `classes=${d.stats().classes().size()} qualities=${d.qualities().list().size()} grind levels=${d.grind().levels().size()} level1 success=${d.grind().level(1) == null ? '-' : d.grind().level(1).success()}` }
+  const dataLine = () => { const d = $Api.data(); return `classes=${d.stats().classes().size()} qualities=${d.qualities().list().size()} grind levels=${d.grind().levels().size()} level0 great=${d.grind().level(0) == null ? '-' : d.grind().level(0).great()}` }
   const F = 'kubejs/data/lastbastion/forging/'
 
   // gear2: replies of /lbgear, every gem pops at 100 %, then /reload with a changed grind.json and a broken stats.json.
@@ -71,13 +71,14 @@
       p.getInventory().setItem(0, st); const out = $Api.popGems(held(p), $Rand.create(1), 1.0)
       log(`popGems 100%: survivors=${out.size()} ${out.map(x => String(x.getId())).join(',')} left=${$Api.gemCount(held(p))} sockets=${$Sock.getSockets(held(p))}`) }],
     [2, () => { log(`before reload ${dataLine()}`)
-      JsonIO.write(F + 'grind.json', { levels: [
-        { success: 99, cost: [{ tag: 'lastbastion:grind_material/ring_1', count: 4 }] }, { success: 90 }, { success: 80 }, { success: 70 }, { success: 60, down: 10 },
-        { success: 50, down: 20 }, { success: 40, down: 25, break: 5 }, { success: 30, down: 30, break: 10 }, { success: 20, down: 35, break: 15 }, { success: 10, down: 40, break: 20 }] })
+      const row = { look: 0, great: 0.24, up: 0.58, hold: 0.13, down: 0.045, crack: 0.005 }; const rows = []; for (let i = 0; i < 10; i++) rows.push(row)
+      rows[0] = { look: 0, great: 0.99, up: 0.01, hold: 0, down: 0, crack: 0, fee: [{ tag: 'lastbastion:grind_material/ring_1', count: 4 }] }
+      const hm = []; for (let i = 0; i < 6; i++) hm.push({ stability: 0, great: 0, quench: 0, mastery: 60 })
+      JsonIO.write(F + 'grind.json', { levels: rows, hammers: hm })
       JsonIO.write(F + 'stats.json', { classes: [{ id: 'melee', attribute: 'minecraft:generic.attack_damage', per_level: [1, 2, 3] }] })
       s.runCommandSilent('reload') }],
-    [100, () => { log(`after reload, grind changed and stats broken (expect classes=2, level1 success=99) ${dataLine()}`)
+    [100, () => { log(`after reload, grind changed and stats broken (expect classes=2, level0 great=0.99) ${dataLine()}`)
       JsonIO.write(F + 'grind.json', { levels: [] }); s.runCommandSilent('reload') }],
-    [100, () => { log(`after reload with broken grind (expect level1 success=99 kept) ${dataLine()}`) }],
+    [100, () => { log(`after reload with broken grind (expect level0 great=0.99 kept) ${dataLine()}`) }],
   ]
 })()

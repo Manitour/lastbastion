@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "create" }],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["PZP", "ZBZ", "PZP"],
+  "key": {
+    "P": { "item": "minecraft:packed_ice" },
+    "Z": { "item": "create:zinc_nugget" },
+    "B": { "item": "minecraft:blue_ice" }
+  },
+  "result": { "id": "lastbastion_core:ice_stone", "count": 2 }
+}

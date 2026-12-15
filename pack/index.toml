@@ -494,6 +494,22 @@ file = "kubejs/data/lastbastion/gateways/orc_war_camp.json"
 hash = "f0f936c075c69d2523494d9be2b2f8e495809f0da7fc2f3cfe2ef4fc3f16ffce"
 
 [[files]]
+file = "kubejs/data/lastbastion/recipe/forge/fire_stone.json"
+hash = "c4659dec3f984e0b3d5ecdd4d1666ab35bf6f57e1909694216ff2f7c6339afed"
+
+[[files]]
+file = "kubejs/data/lastbastion/recipe/forge/fire_stone_mixing.json"
+hash = "93019eeb2a8d8c3a202904be3f3ec46e47bf0accbeea590b4bee71a5faff7610"
+
+[[files]]
+file = "kubejs/data/lastbastion/recipe/forge/ice_stone.json"
+hash = "d588a09ec6edb6f8ab51a3d757f58cf5b6eee9452cf0d9ce329da770aca32458"
+
+[[files]]
+file = "kubejs/data/lastbastion/recipe/forge/ice_stone_mixing.json"
+hash = "de4c4f0ff699603d95240b3c89c1072545abd2f0396e26753d547a6be9c6c6f5"
+
+[[files]]
 file = "kubejs/data/lastbastion/tags/entity_type/only_aimed_hits.json"
 hash = "0d308e7db4800655841645017582ded9e691289496777e5b0cb20efecac7c8f7"
 
@@ -516,10 +532,6 @@ hash = "fd2f16600f88b9aa68f39b74ed162c31e4172e88f3aeecacf0352ccf15e48f0a"
 [[files]]
 file = "kubejs/data/lastbastion/tags/item/not_weapons.json"
 hash = "f74498097708215ee46031db7467ce3abed880ed8188eff156e81993d9787e31"
-
-[[files]]
-file = "kubejs/data/lastbastion/tags/item/protection_runes.json"
-hash = "47c5e4397f94a798704257d30ef9b82d9fedac7c1f28b4890e35654b119adb05"
 
 [[files]]
 file = "kubejs/data/lastbastion/tags/item/weapons.json"
@@ -1138,8 +1150,8 @@ hash = "87761c7546a40d43764d7a53253267530b3be88ddc248006e173de1311e26b03"
 metafile = true
 
 [[files]]
-file = "mods/lastbastion_core-1.2.0.jar"
-hash = "4c522eacd582222da47256e5ec5ec720a5395ed1b821dd695cc2947857e38631"
+file = "mods/lastbastion_core-1.3.0.jar"
+hash = "6bd620fa16a7ad59ec0826d67d4f706552b49d92a6d3a4e9763722f256c23f52"
 
 [[files]]
 file = "mods/libtooltips.pw.toml"
