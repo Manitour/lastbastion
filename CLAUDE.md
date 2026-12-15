@@ -23,7 +23,7 @@ Read only `docs/STATUS.md` and `docs/PLAN.md`. Open other files only when a deci
 
 ## Big projects (user, 2026-12-15)
 1. Restate the user's idea in max 3 lines and get his OK.
-2. Prototype heavily before building: 5 to 10 varied options (minimal to wild), playable or clickable where possible (interactive pages, real in-game layouts), not static sketches.
+2. Prototype heavily before building: 5 to 10 varied options (minimal to wild) as quick, low-effort pictures (inline sketches, several options in one picture is fine) so he sees what is meant.
 3. He picks, then the design pass (Fable), then the build.
 
 ## Who does what

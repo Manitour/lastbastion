@@ -184,43 +184,24 @@ public final class GrindNet {
     }
 
     /**
-     * No client classes are linked here: the payload goes into the client's open GrindMenu and to the screen's
-     * {@code lastbastion.core.grind.client.GrindClientState.accept(payload)} (looked up by name, client dist only;
-     * may become a direct call when the client package is merged).
+     * The payload goes into the client's open GrindMenu and to {@code grind.client.GrindClientState}. The client class is
+     * only reached behind the dist check through {@link ClientHook} (the JVM resolves it on the first call), so a
+     * dedicated server never loads it.
      */
     private static void client(IPayloadContext c, CustomPacketPayload payload, java.util.function.Consumer<GrindMenu> action) {
         c.enqueueWork(() -> {
             Player p = c.player();
             if (p != null && p.containerMenu instanceof GrindMenu m) action.accept(m);
-            clientHook(payload);
+            if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) ClientHook.accept(payload);
         });
     }
 
-    private static volatile java.util.Map<Class<?>, java.lang.reflect.Method> hooks;
-
-    private static void clientHook(CustomPacketPayload payload) {
-        if (!net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) return;
-        if (hooks == null) {
-            java.util.Map<Class<?>, java.lang.reflect.Method> found = new java.util.HashMap<>();
-            try {
-                Class<?> cls = Class.forName("lastbastion.core.grind.client.GrindClientState");
-                for (Class<?> type : List.of(GrindOddsPayload.class, GrindSpinPayload.class, GrindResultPayload.class))
-                    for (java.lang.reflect.Method mt : cls.getMethods())
-                        if (mt.getName().equals("accept") && java.lang.reflect.Modifier.isStatic(mt.getModifiers()) && mt.getParameterCount() == 1
-                                && mt.getParameterTypes()[0].isAssignableFrom(type)
-                                && (!found.containsKey(type) || found.get(type).getParameterTypes()[0].isAssignableFrom(mt.getParameterTypes()[0])))
-                            found.put(type, mt); // the most specific overload wins
-            } catch (ClassNotFoundException e) {
-                com.mojang.logging.LogUtils.getLogger().warn("grind: lastbastion.core.grind.client.GrindClientState not found, the screen reads the menu only");
-            }
-            hooks = found;
-        }
-        java.lang.reflect.Method mt = hooks.get(payload.getClass());
-        if (mt == null) return;
-        try {
-            mt.invoke(null, payload);
-        } catch (ReflectiveOperationException e) {
-            throw new RuntimeException("grind client hook failed for " + payload.type().id(), e);
+    /** Client-only bridge: loaded only on the client dist. */
+    private static final class ClientHook {
+        static void accept(CustomPacketPayload payload) {
+            if (payload instanceof GrindOddsPayload o) lastbastion.core.grind.client.GrindClientState.accept(o);
+            else if (payload instanceof GrindSpinPayload s) lastbastion.core.grind.client.GrindClientState.accept(s);
+            else if (payload instanceof GrindResultPayload r) lastbastion.core.grind.client.GrindClientState.accept(r);
         }
     }
 }
