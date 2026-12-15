@@ -55,7 +55,8 @@ public final class ForgeCalc {
             extraLoss = 0.08 * normEnh + 0.08 * Math.pow(normEnh, 2.0);
         }
         double mitigation = h.stability() * 0.65 + (buff ? g.session().quenchBuff() : 0.0);
-        double crack = Math.max(belowEpic ? 0.005 : 0.01, row.crack() + extraCrack - mitigation * 0.65);
+        double crackFloor = row.crackMin() >= 0 ? row.crackMin() : (belowEpic ? 0.005 : 0.01);
+        double crack = Math.max(crackFloor, row.crack() + extraCrack - mitigation * 0.65);
         double loss = Math.max(0.02, row.down() + extraLoss - mitigation * 0.35);
         double totalNeg = crack + loss;
         if (totalNeg > 0.9) {

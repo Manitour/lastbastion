@@ -146,9 +146,11 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
 
     /**
      * One +N row. MF base odds (great, up, hold, down, crack) before the heat curve; look = MF quality style 0..6
-     * (Rough..??) for colours and effects. fee: paid once per session at the first strike.
+     * (Rough..??) for colours and effects. fee: paid once per session at the first strike. crack_min: the lowest crack
+     * chance per strike after hammer and quench (-1 = MF default 0.005 below epic_from, 0.01 from it); keeps a small
+     * shatter risk on low levels even with the best hammer.
      */
-    public record Level(int look, double great, double up, double hold, double down, double crack, List<Cost> fee) {
+    public record Level(int look, double great, double up, double hold, double down, double crack, double crackMin, List<Cost> fee) {
         public static final Codec<Level> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.optionalFieldOf("look", 0).forGetter(Level::look),
                 Codec.DOUBLE.fieldOf("great").forGetter(Level::great),
@@ -156,6 +158,7 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
                 Codec.DOUBLE.fieldOf("hold").forGetter(Level::hold),
                 Codec.DOUBLE.fieldOf("down").forGetter(Level::down),
                 Codec.DOUBLE.fieldOf("crack").forGetter(Level::crack),
+                Codec.DOUBLE.optionalFieldOf("crack_min", -1.0).forGetter(Level::crackMin),
                 Cost.CODEC.listOf().optionalFieldOf("fee", List.of()).forGetter(Level::fee)
         ).apply(i, Level::new));
     }
