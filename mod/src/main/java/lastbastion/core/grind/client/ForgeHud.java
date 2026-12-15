@@ -89,11 +89,13 @@ public class ForgeHud implements LayeredDraw.Layer {
                     readyLine.append(Component.translatable("hud.lastbastion_core.forge.ready_fee", ForgeTableBlockEntity.feeText(row)).withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED));
                 }
             }
-            readyLine.append(Component.translatable("hud.lastbastion_core.forge.ready_hint").withStyle(ChatFormatting.GRAY));
-            int w = font.width(readyLine) + 20;
+            // the hint goes on its own line (like MF): one line with the fee ran off small screens
+            Component hint = Component.translatable("hud.lastbastion_core.forge.ready_hint").withStyle(ChatFormatting.GRAY);
+            int w = Math.max(font.width(readyLine), font.width(hint)) + 20;
             int x0 = centerX - w / 2;
-            drawBeveledAnvilPlate(g, x0, readyY - 4, w, 16, ForgeLook.RARE, false);
+            drawBeveledAnvilPlate(g, x0, readyY - 4, w, 27, ForgeLook.RARE, false);
             g.drawString(font, readyLine, centerX - font.width(readyLine) / 2, readyY, applyAlpha(0xFFFFFF), true);
+            g.drawString(font, hint, centerX - font.width(hint) / 2, readyY + 11, applyAlpha(0xFFFFFF), true);
         } else {
             int panelW = 218;
             int panelH = 40;

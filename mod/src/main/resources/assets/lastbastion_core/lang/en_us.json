@@ -49,7 +49,7 @@
   "tooltip.lastbastion_core.fire_stone.desc1": "  In the offhand while striking, half of the crack and down chance",
   "tooltip.lastbastion_core.fire_stone.desc2": "  turns into great and up. Used up on every strike.",
   "hud.lastbastion_core.forge.ready_prefix": "⚒ Ready to forge: ",
-  "hud.lastbastion_core.forge.ready_hint": "  [L-click strike | Sneak+R-click take back]",
+  "hud.lastbastion_core.forge.ready_hint": "[L-click strike | Sneak+R-click take back]",
   "hud.lastbastion_core.forge.ready_fee": " · Fee: %s",
   "hud.lastbastion_core.forge.ready_max": " · already +10",
   "hud.lastbastion_core.forge.ice_stone_tag": " ❄Ice",
