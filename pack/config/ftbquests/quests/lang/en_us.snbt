@@ -1,0 +1,101 @@
+{
+	chapter.12F8CF6B8CF29F22.chapter_subtitle: ["What waits beyond the border."]
+	chapter.12F8CF6B8CF29F22.title: "Coming Next"
+	chapter.167FD985DFE6647F.chapter_subtitle: ["Gear up and start the andesite age."]
+	chapter.167FD985DFE6647F.title: "First Steps"
+	chapter.517D05033FBE9FF6.chapter_subtitle: ["Know your city. Every service lives inside these walls."]
+	chapter.517D05033FBE9FF6.title: "The Bastion"
+	chapter.583AAFBD22168CB6.chapter_subtitle: ["Take back the land up to 5,000 blocks. Two keys open ring 2."]
+	chapter.583AAFBD22168CB6.title: "Ring 1"
+	chapter.70321BC047A9A44A.chapter_subtitle: ["Sign up and stand your first watch."]
+	chapter.70321BC047A9A44A.title: "Conscription"
+	chapter_group.59286DA343015CF8.title: "Chapter 1: The First Ring"
+	quest.116B84E0925A3515.quest_desc: ["Build a shelter on your land and sleep in a bed.", "It also sets where you wake after death."]
+	quest.116B84E0925A3515.quest_subtitle: "Sleep outside the walls."
+	quest.116B84E0925A3515.title: "A Bed of Your Own"
+	quest.1290396D00EDABAE.quest_desc: ["Monsters grow stronger the farther you go from the Bastion.", "An iron chestplate is a start."]
+	quest.1290396D00EDABAE.quest_subtitle: "The wilds hit hard."
+	quest.1290396D00EDABAE.title: "Armor Up"
+	quest.1512F8CD7560E94F.quest_desc: ["A press turns ingots into sheets. Put a basin under it for more."]
+	quest.1512F8CD7560E94F.quest_subtitle: "Sheets for every machine."
+	quest.1512F8CD7560E94F.title: "Mechanical Press"
+	quest.189E3B4F057836F0.quest_desc: ["The Memory Heart replays the first stand of the Bastion.", "Press its button and survive three waves."]
+	quest.189E3B4F057836F0.quest_subtitle: "Hold the Memory Heart."
+	quest.189E3B4F057836F0.title: "First Defense"
+	quest.18B6C7C7586A8C77.quest_desc: ["Gear with coloured names carries special powers. Keep the best.", "Break the rest down at a Salvaging Table in the Forge Hall."]
+	quest.18B6C7C7586A8C77.quest_subtitle: "Gear with a name is worth something."
+	quest.18B6C7C7586A8C77.title: "Salvage"
+	quest.1C26394D3BB52D0A.quest_desc: ["A prisoner of the old wars, freed by the Unmaker.", "He waits in the catacombs of ring 2."]
+	quest.1C26394D3BB52D0A.quest_subtitle: "Ring 2."
+	quest.1C26394D3BB52D0A.title: "The Dead King"
+	quest.1EC6811EF38F1345.quest_desc: ["Andesite and iron nuggets make alloy. Everything in Create starts here.", "Ring 2 opens only when the depot holds 256 of it."]
+	quest.1EC6811EF38F1345.quest_subtitle: "The metal of the city."
+	quest.1EC6811EF38F1345.title: "Andesite Alloy"
+	quest.1F44104DBE69E31D.quest_desc: ["The Orc Lord holds a camp far to the east, near the edge of ring 1.", "Find it. Do not touch the altar alone."]
+	quest.1F44104DBE69E31D.quest_subtitle: "Find the Orc Lord."
+	quest.1F44104DBE69E31D.title: "The War Camp"
+	quest.31FD5B9A9F3484DB.quest_desc: ["No monster spawns near the castle. Go past it after dark.", "Slay 5 zombies."]
+	quest.31FD5B9A9F3484DB.quest_subtitle: "Thin the dead."
+	quest.31FD5B9A9F3484DB.title: "Night Watch"
+	quest.33482C228A2D69CF.quest_desc: ["Put food into the depot chest in the War Room. You are paid per batch.", "1,000 food and 256 alloy turn the civilians' key."]
+	quest.33482C228A2D69CF.quest_subtitle: "Food for the depot."
+	quest.33482C228A2D69CF.title: "Feed the Bastion"
+	quest.35CCAAED398D3605.quest_desc: ["Read the rules board in the Conscription Hall and press the button.", "You get a sword, a shield, bread and this book."]
+	quest.35CCAAED398D3605.quest_subtitle: "Accept the rules of the Bastion."
+	quest.35CCAAED398D3605.title: "Sign Up"
+	quest.37B26F63BF31568A.quest_desc: ["The sign shows how far the rings are pushed back.", "The depot chests count every delivery for the next ring.", "TODO location: the room has no coordinates yet. Replace the checkmark with a location task."]
+	quest.37B26F63BF31568A.quest_subtitle: "Ring status and the depot."
+	quest.37B26F63BF31568A.title: "War Room"
+	quest.3817CDD491872C20.quest_desc: ["Gather your party, use the altar and survive three waves.", "His first death turns the warriors' key of ring 1."]
+	quest.3817CDD491872C20.quest_subtitle: "The warriors' key."
+	quest.3817CDD491872C20.title: "The Orc Lord"
+	quest.3BC6F038FB09DE8A.quest_desc: ["Whoever first slays a ring boss is named here.", "There is room on the wall.", "TODO location: the room has no coordinates yet. Replace the checkmark with a location task."]
+	quest.3BC6F038FB09DE8A.quest_subtitle: "The names of the first."
+	quest.3BC6F038FB09DE8A.title: "Hall of Relics"
+	quest.3C39C91DADCB7806.quest_desc: ["The city heart beats in the plaza. Monsters come for it.", "When the alarm sounds, this is where we hold.", "TODO location: the room has no coordinates yet. Replace the checkmark with a location task."]
+	quest.3C39C91DADCB7806.quest_subtitle: "The last Heartstone."
+	quest.3C39C91DADCB7806.title: "The Heart Plaza"
+	quest.3CFF018636FBC7F3.quest_desc: ["Orc bands roam ring 1. Slay 5 orcs."]
+	quest.3CFF018636FBC7F3.quest_subtitle: "Green skin, iron blades."
+	quest.3CFF018636FBC7F3.title: "Orc Hunt"
+	quest.50EF3F1234D2C7C3.quest_desc: ["The tavern in the lower quarter. Play cards, bet a few crowns.", "A clear head lives longer.", "TODO location: the room has no coordinates yet. Replace the checkmark with a location task."]
+	quest.50EF3F1234D2C7C3.quest_subtitle: "Cards and a warm seat."
+	quest.50EF3F1234D2C7C3.title: "The Rusty Flagon"
+	quest.55BD0FBC3087A8AE.quest_desc: ["Reforge, salvage, cut gems, augment: only here.", "Bring the gear you find out there.", "TODO location: the room has no coordinates yet. Replace the checkmark with a location task."]
+	quest.55BD0FBC3087A8AE.quest_subtitle: "Make good gear better."
+	quest.55BD0FBC3087A8AE.title: "Forge Hall"
+	quest.5E855904090B1004.quest_desc: ["A beast of the ice with a brass gear in its chest.", "It guards the pass into ring 3."]
+	quest.5E855904090B1004.quest_subtitle: "Ring 3."
+	quest.5E855904090B1004.title: "Frostmaw"
+	quest.718AFD7EBD9BD16B.quest_desc: ["Put andesite alloy into the depot chest. You are paid per batch.", "Check the War Room sign for what is still missing."]
+	quest.718AFD7EBD9BD16B.quest_subtitle: "Alloy for the depot."
+	quest.718AFD7EBD9BD16B.title: "Alloy for the Walls"
+	quest.758C6D33211F92B2.quest_desc: ["Old trial halls lie buried all over ring 1. Find one and go in.", "The spawners fight back. Bring food."]
+	quest.758C6D33211F92B2.quest_subtitle: "Copper halls under the ground."
+	quest.758C6D33211F92B2.title: "Trial Chambers"
+	quest.7753A34B473956F7.quest_desc: ["Wheels turn the Bastion. Build one for your own works."]
+	quest.7753A34B473956F7.quest_subtitle: "Free power from the river."
+	quest.7753A34B473956F7.title: "Water Wheel"
+	quest.79B08B7823AACEC5.quest_desc: ["Find iron outside the castle and make a pickaxe that lasts."]
+	quest.79B08B7823AACEC5.quest_subtitle: "Stone breaks too fast."
+	quest.79B08B7823AACEC5.title: "Iron Tools"
+	quest.7ACD5D3E08AFF636.quest_desc: ["The Labyrinth entrance lies northwest of the Bastion, near -1800 -1848.", "Train there before the real fights. Sleep in your own bed first: you come back there."]
+	quest.7ACD5D3E08AFF636.quest_subtitle: "A trial without real danger."
+	quest.7ACD5D3E08AFF636.title: "The Labyrinth"
+	quest.7F1AC9E44CE4A889.quest_desc: ["There are no warps. Distance is crossed by rail.", "Trains need brass, and brass needs the Nether: they run once ring 2 is open.", "TODO location: the room has no coordinates yet. Replace the checkmark with a location task."]
+	quest.7F1AC9E44CE4A889.quest_subtitle: "Trains come later."
+	quest.7F1AC9E44CE4A889.title: "The Station"
+	quest.7F3EE455183AFCE2.quest_desc: ["Nobody builds inside the castle. Pick a spot outside it.", "Stand in the chunk and type /openpac-claims claim. Party members share the claim."]
+	quest.7F3EE455183AFCE2.quest_subtitle: "Build outside the walls."
+	quest.7F3EE455183AFCE2.title: "Claim Land"
+	task.15BAE9D2B3F062AB.title: "Visit the Forge Hall"
+	task.322EA7298CDE737F.title: "Find the Orc War Camp"
+	task.33275B7288D331CA.title: "Visit the Station"
+	task.3A5A00F58B1F4E12.title: "Visit the Heart Plaza"
+	task.56B289909CD3A2A2.title: "Visit the Hall of Relics"
+	task.5D08F72B45E2705F.title: "Visit the Rusty Flagon"
+	task.5DD177775FEFD819.title: "Deliver food at the depot"
+	task.5ED541BED924320C.title: "Claim a chunk"
+	task.755027C4DD31ADD5.title: "Visit the War Room"
+	task.7FB506221488CF5A.title: "Deliver andesite alloy at the depot"
+}

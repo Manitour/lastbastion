@@ -1,0 +1,47 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "coming_next"
+	group: "59286DA343015CF8"
+	icon: {
+		id: "minecraft:spyglass"
+	}
+	id: "12F8CF6B8CF29F22"
+	images: [ ]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3817CDD491872C20"]
+			icon: {
+				id: "minecraft:wither_skeleton_skull"
+			}
+			id: "1C26394D3BB52D0A"
+			optional: true
+			tasks: [{
+				advancement: "lastbastion:dead_king"
+				criterion: ""
+				id: "3BF272AB738D52EE"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1C26394D3BB52D0A"]
+			icon: {
+				id: "minecraft:blue_ice"
+			}
+			id: "5E855904090B1004"
+			optional: true
+			tasks: [{
+				advancement: "lastbastion:frostmaw"
+				criterion: ""
+				id: "764D0E4BC0D3FF9D"
+				type: "advancement"
+			}]
+			x: 1.5d
+			y: 0.0d
+		}
+	]
+}

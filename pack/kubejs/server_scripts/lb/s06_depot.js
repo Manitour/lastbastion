@@ -6,7 +6,6 @@
   const $SignBlockEntity = Java.loadClass('net.minecraft.world.level.block.entity.SignBlockEntity')
   const $ChestBlock = Java.loadClass('net.minecraft.world.level.block.ChestBlock')
   const $ChestType = Java.loadClass('net.minecraft.world.level.block.state.properties.ChestType')
-  const $SignText = Java.loadClass('net.minecraft.world.level.block.entity.SignText')
   const $ListTag = Java.loadClass('net.minecraft.nbt.ListTag')
   const $Compound = Java.loadClass('net.minecraft.nbt.CompoundTag')
   const $Pos = Java.loadClass('net.minecraft.core.BlockPos')
@@ -18,6 +17,7 @@
   const harmful = instance => String(instance.getEffect().value().getCategory()) === 'HARMFUL'
 
   const isFood = stack => {
+    if (!stack.has('minecraft:food')) return false // a lunch basket shows the food inside it
     const food = stack.getFoodProperties(null)
     if (!food || food.nutrition() < CONFIG.minFood) return false
     let good = true
@@ -49,7 +49,8 @@
   }
 
   // Books goods for the open ring. The last delivery turns the civilians' key.
-  const deliver = (server, goods) => {
+  // taken: what came out of which container, { 'dim x y z': { good: count } } (s11_income.js pays the players who put it there)
+  const deliver = (server, goods, taken) => {
     const ring = lb.openRingOf(server)
     const data = lb.ringData(server, ring)
     const stored = lb.child(data, 'depot')
@@ -57,7 +58,7 @@
     const delivered = {}
     Object.keys(goods).forEach(good => {
       let amount = Math.min(goods[good], missing[good] || 0)
-      if (amount <= 0) return
+      if (!(amount > 0)) return
       stored.putInt(good, stored.getInt(good) + amount)
       delivered[good] = amount
     })
@@ -72,7 +73,7 @@
       lb.tellAll(server, (full ? lb.text('lastbastion.depot.full', [String(ring)]) : lb.text('lastbastion.depot.progress', [String(ring), String(step)])).green())
     }
     lb.fireDepotBatch({
-      server: server, ring: ring, delivered: delivered, counters: lb.counters(server, ring), goals: lb.goals(ring), percent: percent, full: full
+      server: server, ring: ring, delivered: delivered, taken: taken || {}, counters: lb.counters(server, ring), goals: lb.goals(ring), percent: percent, full: full
     })
     if (full) lb.turnKey(server, ring, 'civilians', '')
     refreshSigns(server)
@@ -94,13 +95,9 @@
     if (!depot.contains(kind, 9)) depot.put(kind, new $ListTag())
     return depot.getList(kind, 10)
   }
-  const levelOf = (server, place) => {
-    const id = String(place.getString('dim'))
-    let found = null
-    server.getAllLevels().forEach(level => { if (lb.levelId(level) === id) found = level })
-    return found
-  }
+  const levelOf = (server, place) => lb.levelOf(server, String(place.getString('dim')))
   const posOf = place => new $Pos(place.getInt('x'), place.getInt('y'), place.getInt('z'))
+  const keyOf = place => `${place.getString('dim')} ${place.getInt('x')} ${place.getInt('y')} ${place.getInt('z')}`
   const handlerAt = (level, pos) => level.getCapability($ItemHandlers.BLOCK, pos, null)
   const signAt = (level, pos) => {
     const entity = level.getBlockEntity(pos)
@@ -145,10 +142,10 @@
       let place = list.getCompound(i)
       let level = levelOf(server, place)
       let pos = posOf(place)
-      if (!level || !level.isLoaded(pos)) continue
+      if (!level || !lb.isLoaded(level, pos)) continue
       let target = kind === 'signs' ? signAt(level, pos) : handlerAt(level, pos)
       if (target) {
-        callback(target)
+        callback(target, keyOf(place))
         continue
       }
       list.remove(i)
@@ -176,14 +173,7 @@
 
   const refreshSigns = server => {
     const lines = signLines(server)
-    eachLoaded(server, 'signs', sign => {
-      let old = sign.getText(true)
-      if (sign.isWaxed() && lines.every((line, i) => String(old.getMessage(i, false).getString()) === String(line.getString()))) return
-      let front = new $SignText()
-      lines.forEach((line, i) => { front = front.setMessage(i, line) })
-      sign.setText(front, true)
-      sign.setWaxed(true) // nobody can edit it by hand
-    })
+    eachLoaded(server, 'signs', sign => lb.writeSign(sign, lines))
   }
 
   // --- collecting ---
@@ -191,19 +181,28 @@
     const missing = needed(server)
     if (Object.keys(missing).length === 0) return
     const taken = {}
-    eachLoaded(server, 'containers', handler => {
-      for (let slot = 0; slot < handler.getSlots(); slot++) {
-        let good = goodOf(handler.getStackInSlot(slot))
-        if (!good) continue
-        while (missing[good] > 0) {
-          let got = Number(handler.extractItem(slot, missing[good], false).getCount())
-          if (got <= 0) break
-          missing[good] -= got
-          taken[good] = (taken[good] || 0) + got
-        }
+    const takenAt = {}
+    const empty = (handler, slot, here) => {
+      const good = goodOf(handler.getStackInSlot(slot))
+      while (good && missing[good] > 0) {
+        let got = Number(handler.extractItem(slot, missing[good], false).getCount())
+        if (got <= 0) return
+        missing[good] -= got
+        taken[good] = (taken[good] || 0) + got
+        here[good] = (here[good] || 0) + got
       }
-    })
-    deliver(server, taken)
+    }
+    // What is taken must be booked, whatever a modded item or container does.
+    try {
+      eachLoaded(server, 'containers', (handler, key) => {
+        if (!takenAt[key]) takenAt[key] = {}
+        for (let slot = 0; slot < handler.getSlots(); slot++) {
+          try { empty(handler, slot, takenAt[key]) } catch (error) { console.error(`Depot: slot ${slot} failed: ${error}`) }
+        }
+      })
+    } finally {
+      deliver(server, taken, takenAt)
+    }
   }
 
   ServerEvents.tick(event => {
@@ -213,5 +212,9 @@
   })
 
   lb.refreshSigns = refreshSigns
-  lb.depot = { deliver: deliver, reset: reset, toggle: toggle, goodOf: goodOf, count: (server, kind) => places(server, kind).size() }
+  lb.depot = {
+    deliver: deliver, reset: reset, toggle: toggle, goodOf: goodOf, keyOf: keyOf, count: (server, kind) => places(server, kind).size(),
+    // The registered containers, read only ({ dim, x, y, z }): the castle and the income script ask here, they never read lb.depot themselves.
+    containers: server => lb.ledger(server).getCompound('depot').getList('containers', 10)
+  }
 })()

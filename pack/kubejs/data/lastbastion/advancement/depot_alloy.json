@@ -1,0 +1,10 @@
+{
+  "parent": "lastbastion:conscripted",
+  "display": {
+    "icon": { "id": "create:andesite_alloy" },
+    "title": { "translate": "lastbastion.advancement.depot_alloy", "fallback": "Arming the Bastion" },
+    "description": { "translate": "lastbastion.advancement.depot_alloy.text", "fallback": "Get paid for a batch of andesite alloy at the depot" },
+    "announce_to_chat": false
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

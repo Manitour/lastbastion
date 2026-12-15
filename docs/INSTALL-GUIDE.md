@@ -38,12 +38,14 @@ For players who have never used Prism Launcher. Set-up takes about 30 minutes, m
 4. Type `/rules` in chat any time to read the rules again.
 
 ## Keys that matter
-Defaults of this pack (only atlas and roll are set by the pack). Change them in "Options", "Controls", "Key Binds".
+The pack sets them on a new install, so that no two mods share a key. Change them in "Options", "Controls", "Key Binds".
 - Atlas (map): `,` (comma).
 - Combat roll: the key left of `1` (`` ` `` or `^`, depends on your keyboard).
-- Voice chat menu: `V`. Mute microphone: `M`. Group menu: `G`. Push-to-talk is set in the voice chat menu.
-- Race and skill menu (Tensura): `B`. Skills in slots: `Z`, `X`, `C`.
-- Land claims menu: `'` (apostrophe).
+- Voice chat menu (also groups): `.` (period). Mute microphone: `M`. Push-to-talk: Caps Lock, switched on in the voice chat menu.
+- Race and skill menu (Tensura): `B`. Skills in slots: `Z`, `X`, `C`. Next mode of a skill: `K`. Race ability: `J`. Dodge: `H`. Name a monster: `N`.
+- Spells (Iron's): spell wheel `R`, cast `V`. Curios: `G`.
+- Quiver: hold `O`. Create toolboxes nearby: hold right `Alt`.
+- Land claims menu: `'` (apostrophe, next to Enter on a US keyboard). On another keyboard look it up under "Open Parties and Claims".
 
 ## Updates
 Every start of "Last Bastion" checks for new mods and updates them. Always start the game from Prism and wait for the "packwiz" window. If the server says "mod mismatch", just restart the game once.

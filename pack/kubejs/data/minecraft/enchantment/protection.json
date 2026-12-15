@@ -10,8 +10,8 @@
           "type": "minecraft:add",
           "value": {
             "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 1.0
+            "base": 1,
+            "per_level_above_first": 1
           }
         },
         "requirements": {
@@ -21,6 +21,10 @@
               {
                 "expected": false,
                 "id": "minecraft:bypasses_invulnerability"
+              },
+              {
+                "expected": false,
+                "id": "tensura:bypass_protection_enchantment"
               }
             ]
           }

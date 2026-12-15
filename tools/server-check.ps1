@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
   Boots the AI test server headless, stops it as soon as it is up, then prints only the errors.
-  Exit code 0 = the server reached "Done". 1 = it crashed or timed out. 2 = it was not started (one line says why).
+  First runs tools/script-check.js (the scripts without a server) and stops on its errors.
+  Exit code 0 = the server reached "Done". 1 = it crashed or timed out, or script-check found errors. 2 = it was not started (one line says why).
   With -Commands or -CommandFile it sends console commands after "Done" and prints the log lines they caused.
   -World and -Seed start another world folder with that seed; server.properties is put back afterwards.
   -ServerDir: absolute, or relative to the repo. Default: the AI server in server-common.ps1. One run at a time per folder;
@@ -52,6 +53,21 @@ if (-not $java) {
   if ($found.Count -gt 0) { $java = $found[0].FullName }
 }
 if (-not $java) { Write-Output 'Java 21 not found (JAVA_HOME, PATH and C:\Program Files\Eclipse Adoptium)'; exit 2 }
+
+# The scripts without a server first (one second): a broken script would cost a whole boot.
+$node = Get-Command node.exe -ErrorAction SilentlyContinue
+$rhino = Get-ChildItem -LiteralPath (Join-Path $root 'mods') -Filter 'rhino-*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $node) { Write-Output 'script-check skipped: node.exe not found' }
+else {
+  $checkArgs = @((Join-Path $PSScriptRoot 'script-check.js'), '--java', $java)
+  if ($rhino) { $checkArgs += @('--rhino', $rhino.FullName) }
+  $ErrorActionPreference = 'Continue' # a line on stderr must not end this script
+  $checkOut = @(& $node.Source @checkArgs 2>&1 | ForEach-Object { "$_" })
+  $checkCode = $LASTEXITCODE
+  $ErrorActionPreference = 'Stop'
+  $checkOut | Where-Object { $_ -match '^(ERROR|script-check)' } | ForEach-Object { Write-Output $_ }
+  if ($checkCode -eq 1) { Write-Output 'Not started: fix the script-check errors first (node tools/script-check.js shows the warnings too)'; exit 1 }
+}
 
 $cmdList = @()
 if ($CommandFile) { $cmdList += @(Get-Content -LiteralPath $CommandFile) }

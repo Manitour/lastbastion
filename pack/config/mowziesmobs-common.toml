@@ -1,0 +1,5 @@
+# R1: nobody steals the ice crystal from the sleeping Frostmaw with an invisibility potion (its main loot, without a fight).
+# Missing keys are filled with the mod's defaults on first start.
+[mobs]
+	[mobs.frostmaw]
+		stealable_ice_crystal = false

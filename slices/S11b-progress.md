@@ -1,0 +1,7 @@
+# S11b progress (builder)
+Done: book in pack/config/ftbquests/quests/ (data, chapter_groups, 5 chapters, lang/en_us). Group "Chapter 1: The First Ring": Conscription 2, The Bastion 6, First Steps 8, Ring 1 8, Coming Next 2 (optional) = 26 quests, 30 copper crowns + torches, shafts, cogwheels, 1 golden apple.
+Files are in the exact form FTB Quests 2101.1.41 rewrote them on the AI server (lang file written by the builder, same key format). packwiz refreshed, AI server synced (identical).
+Tested (mock player LBQuest, AI world copy, 2026-12-15): book loads with no FTB Quests errors; player team without party progresses; rules accept -> Sign Up; first_defense -> First Defense; 3 Bastion checkmarks; first 5 rewards = 7 copper, second claim nothing; item task (iron pickaxe) counts; kill task 5 zombies 3/5 then 5/5; a kill while locked does not count. Final plain server-check clean (one earlier run hit a Java heap OOM at boot, rerun clean).
+Test files only in the builder scratchpad; world copy deleted; nothing left on the AI server.
+TODO for the user: 6 castle-room checkmarks -> location tasks (TODO line in text); 2 depot checkmarks wait for a hook; Claim Land is a checkmark; War Camp box = 4044/108 +-48 (s09 site); texts in the editor.
+Hooks wanted (not written): advancements on a player's first paid depot batch of food / alloy (via LB.onDepotBatch); optional advancement on first claim.

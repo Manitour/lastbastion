@@ -1,0 +1,10 @@
+{
+  "parent": "lastbastion:conscripted",
+  "display": {
+    "icon": { "id": "minecraft:blue_ice" },
+    "title": { "translate": "lastbastion.advancement.frostmaw", "fallback": "Bound Beast" },
+    "description": { "translate": "lastbastion.advancement.frostmaw.text", "fallback": "Defeat Frostmaw in its den" },
+    "announce_to_chat": false
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

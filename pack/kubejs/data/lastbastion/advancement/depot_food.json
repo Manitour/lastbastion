@@ -1,0 +1,10 @@
+{
+  "parent": "lastbastion:conscripted",
+  "display": {
+    "icon": { "id": "minecraft:bread" },
+    "title": { "translate": "lastbastion.advancement.depot_food", "fallback": "Feeding the Bastion" },
+    "description": { "translate": "lastbastion.advancement.depot_food.text", "fallback": "Get paid for a batch of food at the depot" },
+    "announce_to_chat": false
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

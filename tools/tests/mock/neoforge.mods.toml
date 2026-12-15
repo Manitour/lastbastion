@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="none"
+[[mods]]
+modId="lbmock"
+version="1"
+displayName="lbmock"

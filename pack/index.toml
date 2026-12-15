@@ -26,6 +26,38 @@ file = "config/bettercombat/server.json5"
 hash = "8c7655c5e41dd7830c8f9ff12f400eb1184427e657371d9b298c004298f89253"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "60e86b83a430c8150681f090fe6ad5bc12c0aa454aeac1fe83fbc5e29dc81d8d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/coming_next.snbt"
+hash = "5fd9e8a3376aa44b77a830818ed81b444d6c42dad011e68715f1401c6ad91be2"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/conscription.snbt"
+hash = "21c6f69deb20e6a71399cba5504b0064cba116f0521c3e7786426033eecf9c93"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/first_steps.snbt"
+hash = "aba29e807cffe9d423c70f5a8595df2651492aec72cf2efaaa39a93701bb8cd0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ring_1.snbt"
+hash = "02f068a4b3d2b54f032d1a46b1817329944315345df803ddbbda7fff68d05c53"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/the_bastion.snbt"
+hash = "2b55a28e3b9adfb057cef3cb43ed7376bc75cd63cdaa9ef5aa7e3b1908d343cc"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "29d47ae6d733546ee2443b53597cb260bc70327d34cc7ef8491e66d3cb5500e0"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us.snbt"
+hash = "6d26fbe39cfef1b071069837760643039ca82a2e2c187be47ab76b5e44ed6bf0"
+
+[[files]]
 file = "config/gravestone-server.toml"
 hash = "dc735fb3c3dd772afe362ee176714752d9eaa9f762f73eb08de82e2cdca31b31"
 
@@ -34,12 +66,16 @@ file = "config/lootr-common.toml"
 hash = "bece69ab8e056295f680f873d50a777a628ddd786639b54eefb816fd9f598c94"
 
 [[files]]
+file = "config/mowziesmobs-common.toml"
+hash = "ef05130a434ab4a59a43116a26301f2d5447c3713ef10be2eba03db5665e7c49"
+
+[[files]]
 file = "config/mysticism/general.toml"
 hash = "9fb706e2885a815fe29e2fdbf3edc42f6559ca54ee9d2f0be0341b24aaa8feb7"
 
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "62d82b333db00f10102c545e10cf47c3b1e2f8b6cbbdbabc9ce43ba37bfb114e"
+hash = "afc47cef41095b29f6ac4e1bd750edc0c1f5706a4fa21bd0dce674c62cefeb93"
 
 [[files]]
 file = "config/progressivestages/progressivestages.toml"
@@ -115,7 +151,7 @@ hash = "2769e15821f5d0c3552fc8da7b42153ade391bf921ff326ab0a70d72af3effdc"
 
 [[files]]
 file = "config/tensura/reincarnation_config.toml"
-hash = "c6c4345315fd1371c2ba9e795afc1270dea426c38801fc014642fc59d27e38a4"
+hash = "dacfe6ea1308c6045d77222e88de4a6e8772274cd372d784e1b0256ac944281e"
 
 [[files]]
 file = "config/terrablender.toml"
@@ -127,7 +163,31 @@ hash = "81c33c34b1e93b77ed33be143e90dca6cb36677aef61018e4a8c355f66e18511"
 
 [[files]]
 file = "kubejs/assets/lastbastion/lang/en_us.json"
-hash = "0acbefa85d29e992449730b17e49ca7d61be5895e6e6226f44f38ac9a8a04cb1"
+hash = "65e34b76fc8bdd72ecbcd70cec18788611ec39eaf086c1a17589f779a6257009"
+
+[[files]]
+file = "kubejs/assets/lastbastion/models/item/copper_crown.json"
+hash = "60f8642281c82bb2fc338f0ba62a94f4111b3d47bd43ce65d24dd9379718521f"
+
+[[files]]
+file = "kubejs/assets/lastbastion/models/item/gold_crown.json"
+hash = "920e6d27770063b6a99926ef837e26500014ff009d458f37995cb9441fee4bc9"
+
+[[files]]
+file = "kubejs/assets/lastbastion/models/item/silver_crown.json"
+hash = "3037fa7f8fba1adb8e8f5d2b736b50fb5eb22607b11ff87b120e86fff8130748"
+
+[[files]]
+file = "kubejs/assets/lastbastion/textures/item/copper_crown.png"
+hash = "e4cb8680279e5115bd973bcaffa0f3c7f486670ddba3b6032e47bcf0c442520a"
+
+[[files]]
+file = "kubejs/assets/lastbastion/textures/item/gold_crown.png"
+hash = "da42a4aa304f4a72c782b8637d1f7a6b0a618a89d391a428ff4ba87025000500"
+
+[[files]]
+file = "kubejs/assets/lastbastion/textures/item/silver_crown.png"
+hash = "143032da06eade1f570f91c7cc31384bc298b956bc1c8b8c7b964c6e33eed05c"
 
 [[files]]
 file = "kubejs/assets/tensura/blockstates/labyrinth_lamp.json"
@@ -362,6 +422,10 @@ file = "kubejs/data/irons_spellbooks/loot_table/chests/mountain_tower/mountain_t
 hash = "55f8dc373419d4f7d8c78b27207798ed3fe5f3f4765ad6b21526c59202d8bc65"
 
 [[files]]
+file = "kubejs/data/irons_spellbooks/loot_table/chests/pyromancer_tower/pyromancer_supplies.json"
+hash = "3fb27abd07350eed5e99dcea7d5152795061fc40c1b5d0bd9774897e66d543e7"
+
+[[files]]
 file = "kubejs/data/irons_spellbooks/worldgen/structure_set/mangrove_hut.json"
 hash = "b5de588a89ab16fbed5a5fdc25c03a62acd4d6c61a8a807ae50bac7d4b5b538e"
 
@@ -378,8 +442,28 @@ file = "kubejs/data/lastbastion/advancement/conscripted.json"
 hash = "d56e790033730930197c2136df45f600e276b1a04ad690823d261758834bf227"
 
 [[files]]
+file = "kubejs/data/lastbastion/advancement/dead_king.json"
+hash = "c2b6e573575de6a49bdadb11162ee534850f026669fd61ec9c224f5f9e627581"
+
+[[files]]
+file = "kubejs/data/lastbastion/advancement/depot_alloy.json"
+hash = "048549a2e3b593dc6289b0cbc968cd7f4826e1e2a54218319757b7babb848713"
+
+[[files]]
+file = "kubejs/data/lastbastion/advancement/depot_food.json"
+hash = "5c4ee3ea8db01809e1b7dc79c0d8289868ce0bf18946f3bb14bacf166b9afcda"
+
+[[files]]
 file = "kubejs/data/lastbastion/advancement/first_defense.json"
 hash = "1e4441263171ed7cb4aec71efad5cda9f51b0d55829df07d99e2cf5a4d2e4dbe"
+
+[[files]]
+file = "kubejs/data/lastbastion/advancement/frostmaw.json"
+hash = "53ab44e6f726e3959b616b9cc6002e4c0d7078939bcc09c810bbb5742e2d8cfb"
+
+[[files]]
+file = "kubejs/data/lastbastion/advancement/orc_lord.json"
+hash = "f9f9e0bae742b1587f0ec3726513f6cde779c74faefa580cb4e7d1f0d05e49b1"
 
 [[files]]
 file = "kubejs/data/lastbastion/gateways/city_heart_large.json"
@@ -398,8 +482,16 @@ file = "kubejs/data/lastbastion/gateways/memory_heart.json"
 hash = "737a251cca2078c6278acd59c09a35ce0d5751e35a8065632f9ac1cec8cb342c"
 
 [[files]]
+file = "kubejs/data/lastbastion/gateways/orc_war_camp.json"
+hash = "f0f936c075c69d2523494d9be2b2f8e495809f0da7fc2f3cfe2ef4fc3f16ffce"
+
+[[files]]
 file = "kubejs/data/lastbastion/tags/entity_type/only_aimed_hits.json"
 hash = "0d308e7db4800655841645017582ded9e691289496777e5b0cb20efecac7c8f7"
+
+[[files]]
+file = "kubejs/data/lastbastion/tags/item/coins.json"
+hash = "edcecfd6804b61e0b0f7890ca79c2eac09776f85e574d3e2a70448746ac085e7"
 
 [[files]]
 file = "kubejs/data/lastbastion/tags/worldgen/structure_set/large.json"
@@ -415,7 +507,7 @@ hash = "583b78030defa8467cd328e43208485ca8d70a6902dcee13eb5cdff1a64aaad2"
 
 [[files]]
 file = "kubejs/data/minecraft/enchantment/protection.json"
-hash = "5f9d6280dfca32334d21c2d95343080f82ead923bb0cd4ac46f30ac1d498fcb0"
+hash = "c61bc3ea003cc82e2c0a496e48c499d0df370fc575d32e640f164d669c9fc8f9"
 
 [[files]]
 file = "kubejs/data/minecraft/enchantment/sharpness.json"
@@ -590,8 +682,16 @@ file = "kubejs/data/twilightforest/weapon_attributes/stale_bread.json"
 hash = "b86ad53f7f73ab97153cff9ac5474da9271695c194e5314fbe06df029e09bc2e"
 
 [[files]]
+file = "kubejs/server_scripts/lb/s00_claims.js"
+hash = "ea8c7dbc5a92a4e099ba900904d13a086bc37baebfe5f382d98ac049855dbf21"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s00_core.js"
+hash = "6c2a252499d891d67246deece14f51504951badbd4aaabd344166f2797e705df"
+
+[[files]]
 file = "kubejs/server_scripts/lb/s04_apothic_recipes.js"
-hash = "8d3be85995f0f52b059b0a3037662f5ddbbf9539651eb3a0484392da88f0f8b7"
+hash = "493c5812c5e0fdd9e39983de397cc40f563c3a311c8d963c6972ce8ec1c81695"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s04_starcatcher_rod.js"
@@ -611,19 +711,19 @@ hash = "ed13e74a9f39dee2cadd19f5267089a2a65996b441578b7a622c301f6723d81f"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s05_world_spawn.js"
-hash = "4144dcb46ec4273acc86da7cc99846d8535bcef893c79b62ffdaed867e74d91f"
+hash = "3e92cb10a6c640788216959b3cedfd634543c9b9e43ed8c90c8e4675e5300764"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_commands.js"
-hash = "6df55adc1005380ffc435e19f7fc20a27ff7621853fa9d6ddd359c8f886b6259"
+hash = "bd8928c5e9f3298b16d4e515706b89359f00217b88368cb5eadf95e79dd05696"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_depot.js"
-hash = "2f8e33a3e498bb43ce199ce85f7daae18b8964e0ea7518ab118b364048faa434"
+hash = "3fe220176fff8c71a020efbe9e4d1b0f779989cd20149a69d573f6bca830b8dc"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_ledger.js"
-hash = "c49550aa0fc3d1133bb806796e209321df692d1238d20922ff9165ffcfb30f43"
+hash = "a766111d6f7b70af3668fc1fe564af4660dbe417c49261b0f2b196a2b4eaeca4"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s06_rings_config.js"
@@ -631,35 +731,79 @@ hash = "03724f9be0a45a9f262e0290dd878070f129818f55a93cd433645d2fa2dcf7c3"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s07_castle.js"
-hash = "917481cf7e64a8ec6f7a2a650fd22b513712b867225250e11dea4f954b553b2e"
+hash = "aadda14c8842734f10f325008b41b62ce8189f8d900b31d7523057e8d5dc0941"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s07_danger.js"
-hash = "0693321ffeeb4812eded366ab8e19a8da45822645a27133ba95526d83a8e59b8"
+hash = "f667e7f2be37a48e063e7386e083abb4d0968dee0a3fff3825bfd6c35d492676"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s07_danger_config.js"
-hash = "ea7b60345010de15a51a57c5e41c8c2e03f74b785481f32a475b0a611a048fb3"
+hash = "69da7b64b29c8d5c4d0befb9e1e9fb2895d29526e1259ee3a9f7763cda330c1e"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s08_commands.js"
-hash = "9a3784f7f563b57dab22b306094961697534a9466459c799844d30cee3811194"
+hash = "cfeb48784048d1354999979f1b3d07f54a962a1959e445df399fb4d542e40ed7"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s08_defense.js"
-hash = "f2ff8a9a902fde3dbb855f5e38abdc3cf77a0d9b36134b8523fb0813c98e0195"
+hash = "2428d21275fdaac04b1c9a2c9160710710c827d626550c09e7cac63af391916c"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s08_tutorial.js"
-hash = "b9e035f1c2dd54cfbb1a728e9020c594e4463ad2398fd84deb255040234955a3"
+hash = "f8a9e9a1850dedb35d8bef510ceeca8866301220ff4556baf05b103c64068c1f"
 
 [[files]]
 file = "kubejs/server_scripts/lb/s08_tutorial_config.js"
 hash = "646bb82db306a4b33fc0ed9ace819f339c24f69522621751a4617b64c6404285"
 
 [[files]]
+file = "kubejs/server_scripts/lb/s09_bosses.js"
+hash = "23c6d03dcbb1843ac97928e2cdaeb126168c8d100c578c282d1571fc6bef5b95"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s09_bosses_config.js"
+hash = "f5efe710957cf65c2f2e64b14034a9dd3cffe4696556cb9b49e99d77c8a695e5"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s09_commands.js"
+hash = "0ecb739fabd9714ec57d98212be12c5da59a3f2853cb068afeacae47642ccdd1"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s09_sites.js"
+hash = "b3a9189d8fbe3e9a634e3a376ae8c8316aa199e55ef3ba09dc6fa6e93525d1c5"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s11_coins.js"
+hash = "b03c926cad2cae0e4b8a30369c81bf903100788a589ea34408b5b1edb0fcf019"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s11_coins_config.js"
+hash = "8441dcbdfa0701080b29ea802fab6da22f2edc64b457e6388de334ef8bc644fa"
+
+[[files]]
+file = "kubejs/server_scripts/lb/s11_income.js"
+hash = "0ca5776f31fb5b6e44d835b0d9aac4b7aaaa902612f7d89b2a82afd720376fad"
+
+[[files]]
 file = "kubejs/startup_scripts/lb/s04_final_evolutions.js"
 hash = "71c4f173e4f562c17f663086d7111f9fb098c307be57308ee891bb38369e68bb"
+
+[[files]]
+file = "kubejs/startup_scripts/lb/s07_spawn_check.js"
+hash = "e539597669461b6db10e4996884108e078794aed013a4ee7dfbf1d124546eee1"
+
+[[files]]
+file = "kubejs/startup_scripts/lb/s08_reload.js"
+hash = "7d8ba4570f4d6f60a3dc01944f40d1bf80977401407e167a5bcd9c0709b14305"
+
+[[files]]
+file = "kubejs/startup_scripts/lb/s09_altar_clicks.js"
+hash = "631aa7cec7145c7db907b42ac53c45eea74315aaca2b7c04bcd304cc7f0300a7"
+
+[[files]]
+file = "kubejs/startup_scripts/lb/s11_coins.js"
+hash = "f48bdae354b3f3080cbe4de70ee2cd9de4fce8659282e3ef8d3be0d4a6a0f6df"
 
 [[files]]
 file = "mods/3dskinlayers.pw.toml"
@@ -1193,7 +1337,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "5e2631afb294faf8ab3456fa1e09e9376ddcf187953f289b068be343af918bdf"
+hash = "63c77778c0a359ac9f602dbeacc18a75dd6cf9b0b9732006b217df5b56992e20"
 preserve = true
 
 [[files]]

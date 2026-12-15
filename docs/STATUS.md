@@ -1,14 +1,12 @@
 # Status
-Current: S09 Story bosses (brief `slices/S09-bosses.md`, builder started 2026-12-14, test pending). Install guide drafted: `docs/INSTALL-GUIDE.md`, unverified points listed at its end (zip name, Prism button names, voice, race and claim keys, memory advice, server address), settle them in S13. Day plan in `docs/PLAN.md`. The user builds the castle (S10, guide `slices/S10-castle.md`) in singleplayer. **Worldgen is frozen since 2026-12-13**
+Current: S11c Wallet (`slices/S11c-wallet.md`, user approved our own mod "Last Bastion Core" before launch, 2026-12-15): coin wallet under the crafting grid, smaller coins, inventory tab, progression map and recipe book buttons removed. Next: UI overhaul, to be scoped with the user (he hates the current look). Then the decisions in `slices/NIGHT-2026-12-15.md` and S12 closed test with `docs/RUNBOOK.md`. Open AI test: ledger freeze and restore (`tools/tests/run.ps1 -Tests r3ledger`, needs 7 GB free RAM). Install guide draft `docs/INSTALL-GUIDE.md` (open points at its end, S13). The user builds the castle (S10, `slices/S10-castle.md`) in singleplayer. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
-Local LLM: off (since 2026-12-14)
-
 ## Done
-- S07 Danger and castle rules (2026-12-13): monsters scale with distance, quiet castle zone, 90 % fewer spawns in liberated rings, castle protected at X -111 to 175, Z -415 to 79 (`/lb castle`). User passed the test; he did not say whether the fishing rod works in the castle
-- S08 Tutorial (2026-12-13): hall with rules panel and accept button, kit once, Memory Heart (3 waves, reward once), city heart event in three sizes, no losses on death in the castle, `/lb hall`, `/lb heart`, `/lb plaza`, `/lb defense`, `/rules`. Quest hooks: advancements `lastbastion:conscripted` and `lastbastion:first_defense`. User passed the test
-- Older slices (S00 to S06): `docs/STATUS-archive.md`
+- S09 Story bosses, S11 Coins and quests, R1 Review fixes (2026-12-15): Orc War Camp, Dead King and Frostmaw wired to the ledger (first kill counts once), coins with income, FTB Quests chapter 1, the R1 fixes. User passed the combined test; coins a little too big (fixed in S11c)
+- Older slices (S00 to S08): `docs/STATUS-archive.md`
 
 ## Open issues
+- S09 limits: bosses only killed by command so far. Orc Lord (600 health, 55 damage, heals about 10 per second) is probably too hard for one player: tune after the user test in `s09_bosses_config.js`. The first kill is stored for good (no key twice per world). Scripts must never load chunks directly (deadlock with the S07 spawn event). Altar clicks need a full restart, not `/reload`. Untested (S12): spells, PvP, 3 or more players S07 fix in the same commit: tamed monsters lose the distance bonus
 - FPS without shaders: 280 to 300 (user, 2026-12-13, new terrain, a test server was running beside it); S03 had 600. Measure again without a server running. With shaders: no number yet. Freezes under a second every few seconds in singleplayer (2026-12-13): suspected Java memory cleanup (8 GB, default G1) plus Distant Horizons on 16 threads; user tries 12 GB, generational ZGC and a lower Distant Horizons CPU load. If it helps, put both into the player instance (S13)
 - S08 limits: untested are two real players (S12), the hall door as a non-admin, ravagers trampling. Memory Heart wave 2 stays as it is (user passed it, 2026-12-13; a simple bot with the kit won 2 of 4 on easy): watch it in the closed test. Event kills count for the soul star of Bosses of Mass Destruction (1 per 50 kills). The places are saved with the world, so set them again on the live server (commands in `slices/S10-castle.md`). Local difficulty is easy; the live difficulty is not decided
 - S12: some test servers with a brand-new world hung at "Saving worlds" on stop. Run 4 could not reproduce it (7 stops of 4 worlds, 1 to 14 s); S06 saw it once more (1 of 7 boots of a new world, 6 repeats clean); cause unknown, watch it on the live server. Structurify forgets its overlap list at a restart, so pregenerate in one run. A far `/locate` blocks the server for up to 150 s: never use it on the live server
@@ -33,6 +31,7 @@ Local LLM: off (since 2026-12-14)
 - Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- Review answers (user, 2026-12-14): no craftable gateways, bosses hard but doable for 2 to 3 players, no Traveler as starting skill, liberated rings 70 % fewer monsters, packages allowed in the castle, email out of all public commits (new commits done, old ones: cleaned copy in `C:/lastbastion-ai/backup/rewrite`, force-push still open), seed and story stay public (details `slices/R1-review-fixes.md`)
 - New workflow (user, 2026-12-14): `server/` is the user's, AI tests only on `C:/lastbastion-ai/server`; one game-code worker at a time; the AI writes the first quest file; closed test on a separate world; no AI-generated houses (he may stamp his own with Create schematics)
 - A ring opens by itself as soon as both keys are done (`openMode` auto, switchable); user, 2026-12-13
 - **Worldgen frozen**: no change to seed, terrain, climate, biomes, structure sets or Structurify, and no mod that adds worldgen to the Overworld or the Nether; user, 2026-12-13

@@ -1,0 +1,37 @@
+{
+  "size": "medium",
+  "color": "#6B8E23",
+  "waves": [
+    {
+      "entities": [
+        { "entity": "tensura:orc", "count": 5, "finalize_spawn": false }
+      ],
+      "modifiers": [],
+      "rewards": [],
+      "max_wave_time": 6000,
+      "setup_time": 100
+    },
+    {
+      "entities": [
+        { "entity": "tensura:orc", "count": 7, "finalize_spawn": false }
+      ],
+      "modifiers": [],
+      "rewards": [],
+      "max_wave_time": 6000,
+      "setup_time": 160
+    },
+    {
+      "entities": [
+        { "entity": "tensura:orc", "count": 9, "finalize_spawn": false }
+      ],
+      "modifiers": [],
+      "rewards": [],
+      "max_wave_time": 6000,
+      "setup_time": 160
+    }
+  ],
+  "rewards": [],
+  "failures": [],
+  "rules": { "spawn_range": 10, "leash_range": 40, "allow_discarding": false, "remove_mobs_on_failure": true, "default_drop_chance": 0 },
+  "boss_event": { "mode": "boss_bar", "fog": false }
+}

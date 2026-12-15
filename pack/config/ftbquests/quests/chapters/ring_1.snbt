@@ -1,0 +1,223 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ring_1"
+	group: "59286DA343015CF8"
+	icon: {
+		id: "minecraft:iron_sword"
+	}
+	id: "583AAFBD22168CB6"
+	images: [ ]
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["116B84E0925A3515"]
+			icon: {
+				id: "minecraft:mossy_stone_bricks"
+			}
+			id: "7ACD5D3E08AFF636"
+			rewards: [{
+				id: "7B29D85AFCED23E1"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				dimension: "tensura:labyrinth"
+				id: "19092B283DA9B783"
+				type: "dimension"
+			}]
+			x: 0.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1290396D00EDABAE"]
+			icon: {
+				id: "minecraft:trial_key"
+			}
+			id: "758C6D33211F92B2"
+			rewards: [{
+				id: "7979B8AA9C5B27E6"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "779DC97AEE634C33"
+				structure: "minecraft:trial_chambers"
+				type: "structure"
+			}]
+			x: 0.0d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"758C6D33211F92B2"
+				"55BD0FBC3087A8AE"
+			]
+			icon: {
+				id: "apotheosis:mysterious_scrap_metal"
+			}
+			id: "18B6C7C7586A8C77"
+			rewards: [{
+				id: "33E70EE39F66AB80"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "74558F44926C522A"
+				item: { count: 1, id: "apotheosis:mysterious_scrap_metal" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["31FD5B9A9F3484DB"]
+			icon: {
+				id: "minecraft:stone_sword"
+			}
+			id: "3CFF018636FBC7F3"
+			rewards: [{
+				id: "16C28AF8B6784296"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				entity: "tensura:orc"
+				id: "59035A06A3D5FCFE"
+				type: "kill"
+				value: 5L
+			}]
+			x: 1.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["3CFF018636FBC7F3"]
+			icon: {
+				id: "minecraft:campfire"
+			}
+			id: "1F44104DBE69E31D"
+			rewards: [{
+				id: "11161F86F49D2335"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				dimension: "minecraft:overworld"
+				id: "322EA7298CDE737F"
+				ignore_dimension: false
+				position: [I;
+					3996
+					-64
+					60
+				]
+				size: [I;
+					97
+					384
+					97
+				]
+				type: "location"
+			}]
+			x: 3.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1F44104DBE69E31D"]
+			icon: {
+				id: "minecraft:iron_axe"
+			}
+			id: "3817CDD491872C20"
+			rewards: [
+				{
+					count: 3
+					id: "70C3E5645D2655AB"
+					item: {
+						count: 1
+						id: "lastbastion:copper_crown"
+					}
+					type: "item"
+				}
+				{
+					id: "1B715DBBDFC9FE55"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "lastbastion:orc_lord"
+				criterion: ""
+				id: "139D2E3AFCB2AF7B"
+				type: "advancement"
+			}]
+			x: 4.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["37B26F63BF31568A"]
+			icon: {
+				id: "minecraft:bread"
+			}
+			id: "33482C228A2D69CF"
+			rewards: [{
+				id: "72779BCB6612D152"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "lastbastion:depot_food"
+				criterion: ""
+				id: "5DD177775FEFD819"
+				type: "advancement"
+			}]
+			x: 3.0d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"33482C228A2D69CF"
+				"1EC6811EF38F1345"
+			]
+			icon: {
+				id: "create:andesite_alloy"
+			}
+			id: "718AFD7EBD9BD16B"
+			rewards: [{
+				id: "5374F75B68B2560F"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "lastbastion:depot_alloy"
+				criterion: ""
+				id: "7FB506221488CF5A"
+				type: "advancement"
+			}]
+			x: 4.5d
+			y: 1.0d
+		}
+	]
+}

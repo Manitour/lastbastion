@@ -1,20 +1,17 @@
 // S06 war ledger: open ring, keys, borders, stages and world tier. State: server.persistentData.lb. Numbers: s06_rings_config.js
 // priority: 90
 //
-// Server scripts share their top-level names, so other scripts (S09 boss, S11 statistics) call:
+// The ledger itself (saving, copy, freezing) is in s00_core.js. This file adds LB.rings, and the same names directly on LB:
 //   LB.turnKey(server, ring, 'warriors', 'Player name')   turns a key once; returns false when it was already turned
 //   LB.state(server)                                      plain copy: { ring, mode, ready, rings: { '1': { warriors, civilians, depot, goals, percent } } }
 //   LB.onDepotBatch(batch => ...)                         after every delivery: { server, ring, delivered, counters, goals, percent, full }
-const LB = (() => {
+;(() => {
   const $StageApi = Java.loadClass('com.enviouse.progressivestages.common.api.ProgressiveStagesAPI')
   const $StageId = Java.loadClass('com.enviouse.progressivestages.common.api.StageId')
   const $StageCause = Java.loadClass('com.enviouse.progressivestages.common.api.StageCause')
   const $StageOperation = Java.loadClass('com.enviouse.progressivestages.common.stage.StageOperation')
   const $WorldTier = Java.loadClass('dev.shadowsoffire.apotheosis.tiers.WorldTier')
   const $InitBorder = Java.loadClass('net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket')
-  const $TitleTimes = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket')
-  const $TitleText = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket')
-  const $SubtitleText = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket')
   const $ChangedDimension = Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent')
   const $Compound = Java.loadClass('net.minecraft.nbt.CompoundTag')
   const $Uuid = Java.loadClass('java.util.UUID')
@@ -24,23 +21,18 @@ const LB = (() => {
   const KEYS = ['warriors', 'civilians']
   const NO_BORDER = 59999968 // vanilla's largest border
   const SERVER_ACTOR = $Uuid.fromString('1a57ba57-0000-4000-8000-000000000006') // stands in for a player when nobody is online
-  const LANG = JsonIO.read('kubejs/assets/lastbastion/lang/en_us.json')
-
-  // Console and log have no resource pack, so every text carries its English line as fallback.
-  const text = (key, args) => Text.translatableWithFallback(key, String(LANG.get(key) || key), args || [])
-  const num = value => String(Math.floor(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  const lb = LB
+  const text = lb.text
+  const num = lb.num
+  const child = lb.child
+  const ledger = lb.ledger
+  const isFrozen = lb.isFrozen
+  const players = lb.players
+  const tellAll = lb.tellAll
+  const levelId = lb.levelId
   const ringConfig = ring => CONFIG.rings[ring - 1]
 
   // --- state ---
-  const child = (parent, key) => {
-    if (!parent.contains(key, 10)) parent.put(key, new $Compound())
-    return parent.getCompound(key)
-  }
-  const ledger = server => {
-    const lb = child(server.persistentData, 'lb')
-    if (!lb.contains('ring')) lb.putInt('ring', 1)
-    return lb
-  }
   const ringData = (server, ring) => child(child(ledger(server), 'rings'), String(ring))
   const openRingOf = server => Math.max(1, Math.min(LAST_RING, Number(ledger(server).getInt('ring'))))
   const mode = server => String(ledger(server).getString('mode') || CONFIG.openMode)
@@ -66,21 +58,10 @@ const LB = (() => {
   }
 
   // --- players ---
-  const players = server => {
-    const list = []
-    server.playerList.players.forEach(player => { list.push(player) })
-    return list
-  }
-  const tellAll = (server, message) => server.playerList.broadcastSystemMessage(message, false)
   const soundForAll = (server, id) => server.runCommandSilent(`execute as @a at @s run playsound ${id} master @s ~ ~ ~ 1 1 1`)
-  const titleForAll = (server, title, subtitle) => players(server).forEach(player => {
-    player.connection.send(new $TitleTimes(10, 100, 30))
-    player.connection.send(new $SubtitleText(subtitle))
-    player.connection.send(new $TitleText(title))
-  })
+  const titleForAll = (server, title, subtitle) => players(server).forEach(player => lb.title(player, title, subtitle, [10, 100, 30]))
 
   // --- borders ---
-  const levelId = level => String(level.dimension)
   const scaleOf = level => Number(level.dimensionType().coordinateScale())
   const sendBorder = player => player.connection.send(new $InitBorder(player.serverLevel().getWorldBorder()))
 
@@ -140,6 +121,8 @@ const LB = (() => {
 
   const isSealed = (server, id) => CONFIG.rings.some((config, index) => index + 1 > openRingOf(server) && config.dimensions.indexOf(id) >= 0)
 
+  // Builders in creative mode stay where they are.
+  const isBuilder = player => player.isCreative() || player.isSpectator()
   const sendHomeIfOutside = (server, player) => {
     const level = player.serverLevel()
     if (!isSealed(server, levelId(level)) && level.getWorldBorder().isWithinBounds(player.getX(), player.getZ())) return false
@@ -167,7 +150,7 @@ const LB = (() => {
     soundForAll(server, CONFIG.openSound)
     tellAll(server, text(bothTurned(server, ring - 1) ? 'lastbastion.ring.chat' : 'lastbastion.ring.chat.admin', [String(ring), distance]).gold())
     for (let opened = first; opened <= ring; opened++) tellAll(server, text(`lastbastion.ring.chat.${opened}`).yellow())
-    if (api.refreshSigns) api.refreshSigns(server)
+    if (lb.refreshSigns) lb.refreshSigns(server)
     return true
   }
 
@@ -176,11 +159,11 @@ const LB = (() => {
     if (ring < 2 || ring > openRingOf(server)) return false
     ledger(server).putInt('ring', ring - 1)
     setBorder(server, ring - 1, 0)
-    players(server).forEach(player => sendHomeIfOutside(server, player))
+    players(server).forEach(player => { if (!isBuilder(player)) sendHomeIfOutside(server, player) })
     syncStages(server)
     players(server).forEach(player => syncPlayer(server, player))
     tellAll(server, text('lastbastion.ring.closed', [String(ring), num(ringConfig(ring - 1).border)]).red())
-    if (api.refreshSigns) api.refreshSigns(server)
+    if (lb.refreshSigns) lb.refreshSigns(server)
     return true
   }
 
@@ -239,9 +222,9 @@ const LB = (() => {
     state: state,
     onDepotBatch: listener => { batchListeners.push(listener) },
     // used by s06_depot.js and s06_commands.js
-    LAST_RING: LAST_RING, KEYS: KEYS, text: text, num: num, tellAll: tellAll, keyName: keyName, ledger: ledger, ringData: ringData, child: child,
+    LAST_RING: LAST_RING, KEYS: KEYS, keyName: keyName, ringData: ringData,
     openRingOf: openRingOf, isTurned: isTurned, isReady: isReady, mode: mode, goals: goals, counters: counters, percent: percent,
-    turnKeyBack: turnKeyBack, openRing: openRing, closeRing: closeRing, levelId: levelId,
+    turnKeyBack: turnKeyBack, openRing: openRing, closeRing: closeRing,
     fireDepotBatch: batch => batchListeners.forEach(listener => {
       try { listener(batch) } catch (error) { console.error(`Depot listener failed: ${error}`) }
     })
@@ -250,6 +233,7 @@ const LB = (() => {
   // --- events ---
   // The ledger is the truth: a stop during the growth ends in the final size, and stages follow the open ring.
   ServerEvents.loaded(event => {
+    if (isFrozen(event.server)) return
     setBorder(event.server, openRingOf(event.server), 0)
     syncStages(event.server)
   })
@@ -261,13 +245,20 @@ const LB = (() => {
 
   PlayerEvents.loggedIn(event => {
     const player = event.player
-    syncPlayer(event.server, player)
-    // Logged out in a ring that was closed meanwhile. Builders in creative mode stay where they are.
-    if (!player.isCreative() && !player.isSpectator()) sendHomeIfOutside(event.server, player)
+    if (!isFrozen(event.server)) {
+      syncPlayer(event.server, player)
+      if (!isBuilder(player)) sendHomeIfOutside(event.server, player) // logged out in a ring that was closed meanwhile
+    }
     sendBorder(player)
   })
-  PlayerEvents.respawned(event => sendBorder(event.player))
-  NativeEvents.onEvent($ChangedDimension, event => sendBorder(event.getEntity()))
+  PlayerEvents.respawned(event => {
+    const player = event.player
+    if (!isFrozen(event.server) && !isBuilder(player)) sendHomeIfOutside(event.server, player) // his bed is in a closed ring
+    sendBorder(player)
+  })
+  NativeEvents.onEvent($ChangedDimension, lb.safe('border after a portal', event => sendBorder(event.getEntity())))
 
-  return api
+  // The old short names (LB.turnKey, LB.state, ...) stay for every other script.
+  Object.keys(api).forEach(name => { lb[name] = api[name] })
+  lb.rings = api
 })()

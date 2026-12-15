@@ -1,0 +1,10 @@
+{
+  "parent": "lastbastion:conscripted",
+  "display": {
+    "icon": { "id": "minecraft:skeleton_skull" },
+    "title": { "translate": "lastbastion.advancement.dead_king", "fallback": "Freed Prisoner" },
+    "description": { "translate": "lastbastion.advancement.dead_king.text", "fallback": "Defeat the Dead King in the Catacombs" },
+    "announce_to_chat": false
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

@@ -44,6 +44,8 @@
       line(key, pos && at(pos))
     })
     if (spawn && !hall.workingArea(server)) source.sendSystemMessage(text('lastbastion.place.area.useless').red())
+    // Vanilla stops every click near the world spawn, and the hall spawn is the world spawn.
+    if (!server.isSingleplayer() && server.getSpawnProtectionRadius() > 0) source.sendSystemMessage(text('lastbastion.place.spawn_protection', [String(server.getSpawnProtectionRadius())]).red())
     return 1
   }
 

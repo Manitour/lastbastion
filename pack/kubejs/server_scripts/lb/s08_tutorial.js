@@ -3,7 +3,7 @@
 //
 // State: server.persistentData.lb
 //   hall    = { spawn, area, board, accept, heart_button, heart, plaza, displays: { board: [uuid], accept: [uuid] } }
-//   players = { <uuid>: { name, accepted, heart_reward, kept } }
+//   players = { <uuid>: { name, accepted, heart_reward, kept, ... } }   (lb.record: s11_income.js keeps "unpaid" there too)
 // Without hall.spawn the whole flow is off. All places are in the Overworld.
 (() => {
   const $Reincarnation = Java.loadClass('io.github.manasmods.tensura.menu.ReincarnationMenu')
@@ -20,11 +20,9 @@
   const $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
   const $DimensionTransition = Java.loadClass('net.minecraft.world.level.portal.DimensionTransition')
   const $InteractionHand = Java.loadClass('net.minecraft.world.InteractionHand')
-  const $TitleTimes = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket')
-  const $TitleText = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket')
-  const $SubtitleText = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket')
   const $EventPriority = Java.loadClass('net.neoforged.bus.api.EventPriority')
   const $RightClickBlock = Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock')
+  const $ChangedDimension = Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent')
   const $RespawnPosition = Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerRespawnPositionEvent')
   const $Clone = Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone')
   const $EntityJoin = Java.loadClass('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent')
@@ -41,8 +39,9 @@
 
   // --- state ---
   const hall = server => lb.child(lb.ledger(server), 'hall')
+  const OWN_KEYS = ['name', 'accepted', 'heart_reward', 'kept'] // what /lb hall reset forgets
   const record = (server, player) => {
-    const entry = lb.child(lb.child(lb.ledger(server), 'players'), String(player.getUuid()))
+    const entry = lb.record(server, player.getUuid())
     entry.putString('name', String(player.getGameProfile().getName()))
     return entry
   }
@@ -109,34 +108,12 @@
   const isLocked = (server, player) => spawnOf(server) !== null && !hasAccepted(server, player)
   const isBuilder = player => player.isCreative() || player.isSpectator()
 
-  // --- small helpers, also for s08_defense.js ---
-  const playersOf = server => {
-    const list = []
-    server.playerList.players.forEach(player => { list.push(player) })
-    return list
-  }
-  const sound = (player, id) => player.server.runCommandSilent(`execute as ${player.getUuid()} at @s run playsound ${id} master @s ~ ~ ~ 1 1 1`)
-  const title = (player, top, bottom) => {
-    player.connection.send(new $TitleTimes(10, 60, 20))
-    player.connection.send(new $SubtitleText(bottom || Text.empty()))
-    player.connection.send(new $TitleText(top))
-  }
-  // What doesn't fit into the inventory falls at his feet, and only he can pick it up.
-  const giveItems = (player, items) => items.forEach(entry => {
-    const stack = Item.of(entry.item, entry.count)
-    player.getInventory().add(stack)
-    if (stack.isEmpty()) return
-    const dropped = player.drop(stack, false)
-    if (!dropped) return
-    dropped.setNoPickUpDelay()
-    dropped.setTarget(player.getUuid())
-  })
-  const advancement = (player, id, grant) => {
-    const holder = player.server.getAdvancements().get(id)
-    if (!holder) return console.error(`Advancement ${id} is missing`)
-    if (grant) player.getAdvancements().award(holder, 'done')
-    else player.getAdvancements().revoke(holder, 'done')
-  }
+  // --- small helpers (s00_core.js) ---
+  const playersOf = lb.players
+  const sound = lb.sound
+  const title = lb.title
+  const giveItems = lb.giveItems
+  const advancement = lb.advancement
 
   // --- hall ---
   const sendToHall = (server, player) => {
@@ -193,7 +170,12 @@
   }
 
   const reset = (server, player) => {
-    lb.child(lb.ledger(server), 'players').remove(String(player.getUuid()))
+    const all = lb.child(lb.ledger(server), 'players')
+    const uuid = String(player.getUuid())
+    if (all.contains(uuid, 10)) {
+      OWN_KEYS.forEach(key => all.getCompound(uuid).remove(key))
+      if (all.getCompound(uuid).isEmpty()) all.remove(uuid)
+    }
     advancement(player, CONSCRIPTED, false)
     advancement(player, FIRST_DEFENSE, false)
     if (spawnOf(server) && !isBuilder(player)) sendToHall(server, player)
@@ -348,19 +330,30 @@
       spawn.yaw, spawn.pitch, transition.missingRespawnBlock(), transition.postDimensionTransition()))
   }))
 
+  // The way out of the Labyrinth asks vanilla directly, without the event above. So whoever comes from there over the hall spawn goes down into the hall.
+  NativeEvents.onEvent($ChangedDimension, lb.safe('back to the hall', event => {
+    const player = event.getEntity()
+    const spawn = spawnOf(player.server)
+    if (String(event.getFrom().location()) !== 'tensura:labyrinth') return
+    if (!spawn || lb.levelId(player.serverLevel()) !== 'minecraft:overworld') return
+    if (Math.abs(player.getX() - spawn.x) < 2 && Math.abs(player.getZ() - spawn.z) < 2) player.server.scheduleInTicks(1, () => sendToHall(player.server, player))
+  }))
+
   NativeEvents.onEvent($EntityJoin, lb.safe('hall display', event => {
     if (!event.loadedFromDisk()) return
     const entity = event.getEntity()
     if (!entity.getTags().contains(DISPLAY_TAG)) return
     const server = event.getLevel().getServer()
+    if (lb.isFrozen(server)) return // the stand-in ledger knows no displays
     const uuid = String(entity.getUuid())
     if (displaysOf(server, 'board').indexOf(uuid) < 0 && displaysOf(server, 'accept').indexOf(uuid) < 0) event.setCanceled(true)
   }))
 
   // s08_defense.js adds the Memory Heart button here.
   const buttons = { accept: tryAccept }
-  // Runs after the castle protection and only sees what it allowed.
+  // Runs after the castle protection. KubeJS calls all our handlers of one priority, also when an earlier one has cancelled the event.
   NativeEvents.onEvent($EventPriority.HIGHEST, $RightClickBlock, lb.safe('tutorial buttons', event => {
+    if (event.isCanceled()) return
     const level = event.getLevel()
     if (level.isClientSide() || event.getHand() !== $InteractionHand.MAIN_HAND) return
     const pos = event.getPos()
@@ -387,7 +380,6 @@
     spawnOf: spawnOf, areaOf: areaOf, workingArea: workingArea, posOf: posOf, setPos: setPos, setSpawn: setSpawn, setArea: setArea,
     setBoard: setBoard, setAcceptButton: setAcceptButton, buttons: buttons, hasAccepted: hasAccepted, isLocked: isLocked,
     showRules: showRules, tryAccept: tryAccept, reset: reset, record: record, peek: peek, state: hall,
-    playersOf: playersOf, sound: sound, title: title, giveItems: giveItems,
     firstDefense: player => advancement(player, FIRST_DEFENSE, true)
   }
 })()

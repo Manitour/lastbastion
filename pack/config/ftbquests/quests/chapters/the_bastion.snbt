@@ -1,0 +1,144 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "the_bastion"
+	group: "59286DA343015CF8"
+	icon: {
+		id: "minecraft:stone_bricks"
+	}
+	id: "517D05033FBE9FF6"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["35CCAAED398D3605"]
+			icon: {
+				id: "minecraft:heart_of_the_sea"
+			}
+			id: "3C39C91DADCB7806"
+			rewards: [{
+				id: "143A29350ADACC91"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "3A5A00F58B1F4E12"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C39C91DADCB7806"]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			id: "37B26F63BF31568A"
+			rewards: [{
+				id: "5342A47A308F551C"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "755027C4DD31ADD5"
+				type: "checkmark"
+			}]
+			x: 1.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["3C39C91DADCB7806"]
+			icon: {
+				id: "minecraft:anvil"
+			}
+			id: "55BD0FBC3087A8AE"
+			rewards: [{
+				id: "3CBC2F5F6C0607AF"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15BAE9D2B3F062AB"
+				type: "checkmark"
+			}]
+			x: 1.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["37B26F63BF31568A"]
+			icon: {
+				id: "minecraft:oak_sign"
+			}
+			id: "3BC6F038FB09DE8A"
+			rewards: [{
+				id: "5A1D127CD7AB2B16"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "56B289909CD3A2A2"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["55BD0FBC3087A8AE"]
+			icon: {
+				id: "minecraft:barrel"
+			}
+			id: "50EF3F1234D2C7C3"
+			rewards: [{
+				id: "5718BDA87E9BCF61"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "5D08F72B45E2705F"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"3BC6F038FB09DE8A"
+				"50EF3F1234D2C7C3"
+			]
+			icon: {
+				id: "create:track"
+			}
+			id: "7F1AC9E44CE4A889"
+			rewards: [{
+				id: "75F909BD479D6088"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "33275B7288D331CA"
+				type: "checkmark"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+	]
+}

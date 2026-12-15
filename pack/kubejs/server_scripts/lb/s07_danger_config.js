@@ -12,6 +12,8 @@ const LB_DANGER = {
     // Never scaled: everything in the tag bossTag plus these. S09 tunes bosses.
     bossTag: 'c:bosses',
     bosses: [],
+    // No bonus in these dimensions: their coordinates have nothing to do with the rings.
+    notIn: ['tensura:labyrinth', 'tensura:boss_area', 'mysticism:kamui_dimension'],
     // Summons and copies of players, and the training dummy. Tamed mobs and Tensura subordinates are found by their owner.
     never: ['irons_spellbooks:summoned_zombie', 'irons_spellbooks:summoned_skeleton', 'irons_spellbooks:summoned_vex',
       'twilightforest:loyal_zombie', 'mowziesmobs:umvuthana_follower_player', 'mowziesmobs:umvuthana_crane_player',
@@ -29,11 +31,11 @@ const LB_DANGER = {
     spawnTypes: ['NATURAL', 'CHUNK_GENERATION', 'PATROL', 'EVENT', 'REINFORCEMENT', 'JOCKEY'] // EVENT: sieges and raids, bosses excepted
   },
 
-  // A ring is liberated once the next ring is open (/lb close takes it back). Structures with their own mobs (Nether fortress,
+  // A ring of the Overworld is liberated once the next ring is open (/lb close takes it back). Other dimensions never are. Structures with their own mobs (Nether fortress,
   // pillager outpost, ocean monument, witch hut) keep them.
   liberatedRings: {
-    chance: 0.1,            // this share of the natural hostile spawns stays
-    maxNearby: 5,           // ... and only while fewer hostile mobs than this are around (vanilla fills up to 70 per player; groups go a bit over it)
+    chance: 0.3,            // this share of the natural hostile spawns stays
+    maxNearby: 21,          // ... and only while fewer hostile mobs than this are around (vanilla fills up to 70 per player; groups go a bit over it)
     nearbyRadius: 192,      // blocks around the new mob, so that the whole area around a player counts
     spawnTypes: ['NATURAL', 'CHUNK_GENERATION', 'PATROL']
   },
@@ -59,9 +61,10 @@ const LB_DANGER = {
       'claims.protection.exceptions.groups.entity.anyItemInteract.Castle': 'E'
     },
 
-    // Blocks with these tags open only where /lb depot set registered them.
+    // Blocks with these tags open only where /lb depot set registered them, except the second list: an ender chest holds only its user's things.
     containers: ['c:chests', 'c:barrels'],
-    // Never used on a castle block, whatever the block allows.
-    bannedItems: ['create:wrench']
+    openContainers: ['c:chests/ender'],
+    // Items with these tags are never used on a castle block, whatever the block allows. Create takes every wrench for its own.
+    bannedItems: ['c:tools/wrench']
   }
 }

@@ -1,0 +1,228 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "first_steps"
+	group: "59286DA343015CF8"
+	icon: {
+		id: "minecraft:iron_pickaxe"
+	}
+	id: "167FD985DFE6647F"
+	images: [ ]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["35CCAAED398D3605"]
+			icon: {
+				id: "minecraft:iron_pickaxe"
+			}
+			id: "79B08B7823AACEC5"
+			rewards: [
+				{
+					id: "7EB1C18C3CCDEC9B"
+					item: {
+						count: 1
+						id: "lastbastion:copper_crown"
+					}
+					type: "item"
+				}
+				{
+					count: 16
+					id: "3E3E4B87710302C9"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "5721B51845A15116"
+				item: { count: 1, id: "minecraft:iron_pickaxe" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["79B08B7823AACEC5"]
+			icon: {
+				id: "minecraft:iron_chestplate"
+			}
+			id: "1290396D00EDABAE"
+			rewards: [{
+				id: "3D6DC003D45DC364"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "59F772FD8DC810E6"
+				item: { count: 1, id: "minecraft:iron_chestplate" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1290396D00EDABAE"]
+			icon: {
+				id: "minecraft:rotten_flesh"
+			}
+			id: "31FD5B9A9F3484DB"
+			rewards: [{
+				id: "53E3FE727897E10B"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				entity: "minecraft:zombie"
+				id: "5B2D4BCCE2518569"
+				type: "kill"
+				value: 5L
+			}]
+			x: 3.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["79B08B7823AACEC5"]
+			icon: {
+				id: "minecraft:oak_fence"
+			}
+			id: "7F3EE455183AFCE2"
+			rewards: [{
+				id: "188F000E701427AA"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "5ED541BED924320C"
+				type: "checkmark"
+			}]
+			x: 1.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7F3EE455183AFCE2"]
+			icon: {
+				id: "minecraft:red_bed"
+			}
+			id: "116B84E0925A3515"
+			rewards: [{
+				id: "374652A617C19979"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "minecraft:adventure/sleep_in_bed"
+				criterion: ""
+				id: "703BDF0F9AE24805"
+				type: "advancement"
+			}]
+			x: 3.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["79B08B7823AACEC5"]
+			icon: {
+				id: "create:andesite_alloy"
+			}
+			id: "1EC6811EF38F1345"
+			rewards: [
+				{
+					count: 2
+					id: "5C3684FDAB4C4FC5"
+					item: {
+						count: 1
+						id: "lastbastion:copper_crown"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "7CAB6FC2F1B2A0C3"
+					item: {
+						count: 1
+						id: "create:shaft"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				count: 16L
+				id: "52DE4EEAD2440FCF"
+				item: { count: 1, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1EC6811EF38F1345"]
+			icon: {
+				id: "create:water_wheel"
+			}
+			id: "7753A34B473956F7"
+			rewards: [
+				{
+					id: "74AE3EA4D7F78E87"
+					item: {
+						count: 1
+						id: "lastbastion:copper_crown"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "3F297FE3CB06CD19"
+					item: {
+						count: 1
+						id: "create:cogwheel"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "5ADB56279139E3ED"
+				item: { count: 1, id: "create:water_wheel" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1EC6811EF38F1345"]
+			icon: {
+				id: "create:mechanical_press"
+			}
+			id: "1512F8CD7560E94F"
+			rewards: [{
+				count: 2
+				id: "3D4E97D85988084D"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "5A78CB230626DD7D"
+				item: { count: 1, id: "create:mechanical_press" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.0d
+		}
+	]
+}

@@ -9,7 +9,7 @@
 		[serverConfig.claims.protection]
 			#GraveStone already lets only the owner and admins break a grave, so he can get it back from somebody else's land too.
 			forcedBlockProtectionExceptionList = ["minecraft:crafting_table", "break$gravestone:gravestone"]
-			# S07: the last group of each list is for the castle (settings in kubejs/server_scripts/lb/s07_danger_config.js). It only adds an
+			# S07: the groups named "Castle" are for the castle (settings in kubejs/server_scripts/lb/s07_danger_config.js). It only adds an
 			# option to every claim, which stays off elsewhere. The other groups are the mod's defaults. In the castle the script
 			# s07_castle.js closes the chests, barrels and display cloths again, except for the depot.
 			blockProtectionOptionalExceptionGroups = [
@@ -34,7 +34,9 @@
 				"Beacons{minecraft:beacon}",
 				"Enchanting_Tables{minecraft:enchanting_table}",
 				"break$Crops{#minecraft:crops}",
-				"anything$Castle{#minecraft:doors, #minecraft:fence_gates, #minecraft:trapdoors, #minecraft:buttons, minecraft:lever, minecraft:bell, #minecraft:beds, minecraft:crafting_table, minecraft:enchanting_table, #minecraft:anvil, minecraft:lectern, minecraft:grindstone, minecraft:smithing_table, minecraft:stonecutter, minecraft:cartography_table, minecraft:loom, apotheosis:*_table, apothic_enchanting:*_table, charta:*, charta_casino:*, create:*_seat, create:*_table_cloth, create:stock_ticker, create:blaze_burner, #c:chests, #c:barrels}"
+				"anything$Castle{#minecraft:doors, #minecraft:fence_gates, #minecraft:trapdoors, #minecraft:buttons, minecraft:lever, minecraft:bell, #minecraft:beds, minecraft:crafting_table, minecraft:enchanting_table, #minecraft:anvil, minecraft:lectern, minecraft:grindstone, minecraft:smithing_table, minecraft:stonecutter, minecraft:cartography_table, minecraft:loom, apotheosis:*_table, apothic_enchanting:*_table, charta:*, charta_casino:*, create:*_seat, create:*_table_cloth, create:stock_ticker, create:blaze_burner, #c:chests, #c:barrels}",
+				# S09: the vaults of the Catacombs, for the boss arenas (s09_bosses_config.js).
+				"anything$Arena{minecraft:vault, irons_spellbooks:*_vault}"
 			]
 			entityProtectionOptionalExceptionGroups = [
 				"Traders{minecraft:villager, minecraft:wandering_trader}",
@@ -42,12 +44,14 @@
 				"break$Livestock{minecraft:cow, minecraft:mooshroom, minecraft:sheep, minecraft:chicken, minecraft:pig, minecraft:rabbit, minecraft:goat}",
 				"Armor_Stands{minecraft:armor_stand}",
 				"Players{minecraft:player}",
-				"anything$Castle{easy_npc:*, create:seat, create:carriage_contraption, minecraft:villager, minecraft:wandering_trader}"
+				"anything$Castle{easy_npc:*, create:seat, create:carriage_contraption, create:package, minecraft:villager, minecraft:wandering_trader}"
 			]
 			# S07: books, maps, cameras, rods and spell items may be used in the castle.
 			itemUseProtectionOptionalExceptionGroups = [
 				"Books{minecraft:written_book, minecraft:writable_book}",
-				"Castle{minecraft:written_book, minecraft:writable_book, minecraft:filled_map, minecraft:map, minecraft:goat_horn, minecraft:fishing_rod, ftbquests:book, patchouli:guide_book, starcatcher:*rod*, exposure:*camera*, exposure:*photo*, create:shopping_list, create:schedule, irons_spellbooks:scroll, irons_spellbooks:*spell_book*, irons_spellbooks:*staff*}"
+				"Castle{minecraft:written_book, minecraft:writable_book, minecraft:filled_map, minecraft:map, minecraft:goat_horn, minecraft:fishing_rod, ftbquests:book, patchouli:guide_book, starcatcher:*rod*, exposure:*camera*, exposure:*photo*, create:shopping_list, #create:packages, create:schedule, lastbastion:*_crown, irons_spellbooks:scroll, irons_spellbooks:*spell_book*, irons_spellbooks:*staff*}"
 			]
+			# S11: coins can be changed everywhere, also at a shop on another team's land (the default is only the firework rocket).
+			itemUseProtectionExceptionList = ["minecraft:firework_rocket", "lastbastion:*_crown"]
 			# S07: Easy NPCs that look like monsters are protected too.
 			hostileChunkProtectedEntityList = ["easy_npc:*"]

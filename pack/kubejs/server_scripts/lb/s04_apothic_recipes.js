@@ -10,4 +10,7 @@ ServerEvents.recipes(event => {
 
   event.remove({ type: 'apothic_spawners:spawner_modifier' })
   event.remove({ output: /^apotheosis:.*spawner_(upgrade_)?rune$/ })
+
+  // Gates are no goods: their pearls give blazes, and with them brass, long before the Nether. Those of Apotheosis check the world tier.
+  event.remove({ id: /^gateways:/ })
 })

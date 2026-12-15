@@ -31,6 +31,7 @@ $devMods = @(
 $serverProps = [ordered]@{
   'view-distance'       = '8'
   'simulation-distance' = '6'
+  'spawn-protection'    = '0'        # vanilla stops every click near the world spawn, and that is the conscription hall (S08)
   'level-seed'          = '3931107'  # the world of the pack (S05), only used when a new world is created
 }
 
@@ -63,6 +64,13 @@ try {
 
   $lock = Enter-ServerLock $server
   if (-not $lock) { exit 2 }
+
+  # A running server keeps its jars open, and its scripts must not change under it.
+  $port = 25565
+  $propsFile = Join-Path $server 'server.properties'
+  if ((Test-Path -LiteralPath $propsFile) -and (Get-Content -LiteralPath $propsFile -Raw) -match '(?m)^server-port=(\d+)') { $port = [int]$Matches[1] }
+  $used = @(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue)
+  if ($used.Count -gt 0) { Write-Output "Port $port is in use by PID $($used[0].OwningProcess): the server is running, nothing was changed"; exit 2 }
 
   # Keep the index in step with the files in pack/.
   Push-Location $pack

@@ -1,0 +1,61 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "conscription"
+	group: "59286DA343015CF8"
+	icon: {
+		id: "minecraft:shield"
+	}
+	id: "70321BC047A9A44A"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			id: "35CCAAED398D3605"
+			rewards: [{
+				id: "79A31D3BA9B628ED"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "lastbastion:conscripted"
+				criterion: ""
+				id: "5847AFC9A9CE9CF5"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35CCAAED398D3605"]
+			icon: {
+				id: "minecraft:crying_obsidian"
+			}
+			id: "189E3B4F057836F0"
+			rewards: [{
+				count: 3
+				id: "76AA9849944FF4D6"
+				item: {
+					count: 1
+					id: "lastbastion:copper_crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "lastbastion:first_defense"
+				criterion: ""
+				id: "3E41321701AA11FE"
+				type: "advancement"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+}

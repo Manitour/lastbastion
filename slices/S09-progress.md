@@ -1,0 +1,6 @@
+# S09 progress (builder)
+Done (21:05): config, sites, fights, commands, altar click listener (startup script), gateway, 3 advancements, 54 lang keys; packwiz index refreshed; AI server synced, all 3 sites placed in its `world`; harness and world copy removed.
+Tested with mock players on a world copy: placing from fresh land (about 65 s, server blocked 0.2 to 0.8 s per site), second place refused; full fight of each boss, first kill turns the key once, second kill turns nothing, kill outside counts nothing, pause, reset, restart in mid-fight (Orc Lord, Frostmaw), 2 players = 840 health, ring 2 opens, signs, advancements, protection (camp), grave (camp), corpse right-click.
+Not tested: real clients (look, boss bar, sounds), real strength of the fights, PvP, doors and chests in the arenas, spells, graves and explosions in the other two arenas, 3 or more players.
+Rhino rules learned: no `const` inside `{}` blocks of a function that runs twice; never load a chunk synchronously from a script (deadlock with S07's spawn event on the chunk workers); `source.getActual()` instead of `getEntity()`; `attribute['removeModifier(net.minecraft.resources.ResourceLocation)'](id)`.
+Open: user test; Orc Lord heals about 10 health per second (tuning); `s07_danger.js` `unscale` has the ambiguous `removeModifier` call (not changed).

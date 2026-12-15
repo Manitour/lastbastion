@@ -1,0 +1,10 @@
+{
+  "parent": "lastbastion:conscripted",
+  "display": {
+    "icon": { "id": "minecraft:iron_axe" },
+    "title": { "translate": "lastbastion.advancement.orc_lord", "fallback": "Fallen Champion" },
+    "description": { "translate": "lastbastion.advancement.orc_lord.text", "fallback": "Defeat the Orc Lord in his war camp" },
+    "announce_to_chat": false
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

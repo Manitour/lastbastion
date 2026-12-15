@@ -32,6 +32,25 @@ Run packwiz exactly like this (pre-approved):
 - Rhino: methods with clashing vanilla names resolve to vanilla. Read data components with `stack.get('minecraft:...')`.
 - Datapack content goes under `pack/kubejs/data/<namespace>/...` (gateways, structure sets, loot tables, advancements).
 
+## Code map (server_scripts/lb)
+| file (priority) | job | adds | saved under `lb.` | test (tools/tests/scripts) |
+|---|---|---|---|---|
+| s00_core (200) | texts, `LB.safe`, alarm, ledger (copy, freeze, version), players, titles, commands | everything shared | `version`, `players.<uuid>` | ledger.js, r1.js |
+| s00_claims (85) | Open Parties and Claims server claims | `LB.claims` | - | r1.js (r1lab) |
+| s06_ledger (90), s06_commands (70) | rings, keys, borders, stages, `/lb` | `LB.rings` (+ same names on LB) | `ring`, `mode`, `rings` | r1.js |
+| s06_depot (80) | depot chests and signs | `LB.depot` | `depot` | coins2.js |
+| s07_castle (75), s07_danger (60) | castle claim and rules; mob scaling, quiet zone | `LB.castle`, `LB.danger` | `castle` | r1.js, speed.js |
+| s08_tutorial (50), s08_defense (45) | hall, rules, kit, respawn; Memory Heart and city defense | `LB.hall`, `LB.defense` | `hall`, `spawn_set`, `players` | hall.js, hall2.js |
+| s09_sites (44), s09_bosses (43) | boss sites, arenas, relic signs; boss fights | `LB.sites`, `LB.bosses` | `bosses`, `labyrinth` | bosses.js |
+| s11_coins (38), s11_income (37) | coins, `/lb coins`; pay for deliveries and kills; quest hooks `depot_food`, `depot_alloy` | `LB.coins`, `LB.income` | `players.<uuid>.unpaid`, `.drops` | coins.js, coins2.js |
+- A feature calls another one only through `LB.<part>` and never reads its saved data. A file sets its `LB.<part>` as its last step: the core warns admins when one is missing. At the top level of a file only `LB` and `LB_<NAME>` (configs).
+- Priority bands: 200 core, 100 configs, 90-37 features in load order, commands below their feature. Event handlers: castle rules HIGHEST, mob scaling LOWEST.
+- Hand-overs from startup scripts (they run once, /reload never adds a listener twice): `global.lbSpawn`, `global.lbAltar`, `global.lbFights`.
+- Rhino: `const` only directly in a function body; in a loop, `try` or `if` block use `let` (Rhino keeps one `const` per function: first value or "redeclaration"). A closure inside `for (let i ...)` sees the last `i`: copy it into a `let` first. No `{...a}`, `[...a]`, `(...args)`, `class`. KubeJS runs all our handlers of one event and priority, also after one cancelled it: check `event.isCanceled()`.
+- Never load a chunk from a script (`getChunkNow`, `LB.isLoaded`); the killer is `source.getActual()`. Every native handler goes through `LB.safe`.
+- `node tools/script-check.js` checks parse, Rhino traps, top-level names, lang keys and config data in a second; `tools/server-check.ps1` runs it first.
+- Saved data: change its shape only with a new entry in `MIGRATIONS` (s00_core.js). Names that never change after launch: keys under `lb`, advancement and item ids (`lastbastion:*`), stages `lastbastion:ring_*`, gateway ids, claim groups `castle`, `arena`, `labyrinth`, modifier ids `lastbastion:distance_*` and `lastbastion:story_boss_*`, entity tags `lb_event`, `lb_boss_fight`, `lb_story_<id>`, `lb_hall_display`, `lb_no_loot`, the key `lb_judged` in a mob's NeoForge data, command storage `lastbastion:ledger`.
+
 ## Testing
 - After any change that loads in game, run `tools/server-check.ps1`. It boots the AI server headless, stops it after "Done" and prints only errors.
 - One run at a time per server folder: "Another run is busy" means wait and try again. The next run cleans up after a killed one; never stop a java process yourself.
