@@ -1,0 +1,177 @@
+head_id,grip_id,name,better_combat_type,allowed,reason_if_no
+blade_straight,grip_one,Arming Sword,sword,yes,
+blade_straight,grip_hand_half,Longsword,katana,yes,
+blade_straight,grip_two,War Sword,claymore,yes,
+blade_straight,grip_fist,Pata,sword,yes,
+blade_straight,haft_short,,,no,mount: a blade needs a hilt grip
+blade_straight,haft_great,,,no,mount: a blade needs a hilt grip
+blade_straight,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_straight,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_great,grip_one,,,no,blade too heavy for a one-hand grip
+blade_great,grip_hand_half,Bastard Sword,claymore,yes,
+blade_great,grip_two,Greatsword,claymore,yes,
+blade_great,grip_fist,,,no,blade too heavy for a fist grip
+blade_great,haft_short,,,no,mount: a blade needs a hilt grip
+blade_great,haft_great,,,no,mount: a blade needs a hilt grip
+blade_great,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_great,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_leaf,grip_one,Gladius,sword,yes,
+blade_leaf,grip_hand_half,,,no,blade too short for a long grip
+blade_leaf,grip_two,,,no,blade too short for a long grip
+blade_leaf,grip_fist,Broad Katar,dagger,yes,
+blade_leaf,haft_short,,,no,mount: a blade needs a hilt grip
+blade_leaf,haft_great,,,no,mount: a blade needs a hilt grip
+blade_leaf,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_leaf,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_thrust,grip_one,Rapier,rapier,yes,
+blade_thrust,grip_hand_half,Estoc,rapier,yes,
+blade_thrust,grip_two,Panzerstecher,spear,yes,
+blade_thrust,grip_fist,,,no,thin blade on a punch grip snaps; no real form
+blade_thrust,haft_short,,,no,mount: a blade needs a hilt grip
+blade_thrust,haft_great,,,no,mount: a blade needs a hilt grip
+blade_thrust,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_thrust,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_saber,grip_one,Sabre,sword,yes,
+blade_saber,grip_hand_half,Katana,katana,yes,
+blade_saber,grip_two,Odachi,katana,yes,
+blade_saber,grip_fist,,,no,curved cutting blade cannot cut from a punch grip
+blade_saber,haft_short,,,no,mount: a blade needs a hilt grip
+blade_saber,haft_great,,,no,mount: a blade needs a hilt grip
+blade_saber,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_saber,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_chopper,grip_one,Falchion,cutlass,yes,
+blade_chopper,grip_hand_half,Langes Messer,katana,yes,
+blade_chopper,grip_two,Kampilan,claymore,yes,
+blade_chopper,grip_fist,,,no,chopping blade cannot chop from a punch grip
+blade_chopper,haft_short,,,no,mount: a blade needs a hilt grip
+blade_chopper,haft_great,,,no,mount: a blade needs a hilt grip
+blade_chopper,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_chopper,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_hook,grip_one,Khopesh,sickle,yes,
+blade_hook,grip_hand_half,Shotel,sickle,yes,
+blade_hook,grip_two,Falx,scythe,yes,
+blade_hook,grip_fist,,,no,hook points back at the wrist
+blade_hook,haft_short,,,no,mount: a blade needs a hilt grip
+blade_hook,haft_great,,,no,mount: a blade needs a hilt grip
+blade_hook,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_hook,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_dagger,grip_one,Dagger,dagger,yes,
+blade_dagger,grip_hand_half,,,no,blade too short for a long grip
+blade_dagger,grip_two,,,no,blade too short for a long grip
+blade_dagger,grip_fist,Katar,dagger,yes,
+blade_dagger,haft_short,,,no,mount: a blade needs a hilt grip
+blade_dagger,haft_great,,,no,mount: a blade needs a hilt grip
+blade_dagger,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_dagger,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_spike,grip_one,Stiletto,dagger,yes,
+blade_spike,grip_hand_half,,,no,blade too short for a long grip
+blade_spike,grip_two,,,no,blade too short for a long grip
+blade_spike,grip_fist,Emeici,dagger,yes,
+blade_spike,haft_short,,,no,mount: a blade needs a hilt grip
+blade_spike,haft_great,,,no,mount: a blade needs a hilt grip
+blade_spike,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_spike,shaft_long,,,no,mount: a blade needs a hilt grip
+blade_claws,grip_one,,,no,claws need the fist grip
+blade_claws,grip_hand_half,,,no,claws need the fist grip
+blade_claws,grip_two,,,no,claws need the fist grip
+blade_claws,grip_fist,Tiger Claws,claw,yes,
+blade_claws,haft_short,,,no,mount: a blade needs a hilt grip
+blade_claws,haft_great,,,no,mount: a blade needs a hilt grip
+blade_claws,shaft_pole,,,no,mount: a blade needs a hilt grip
+blade_claws,shaft_long,,,no,mount: a blade needs a hilt grip
+head_sickle,grip_one,Karambit,claw,yes,
+head_sickle,grip_hand_half,,,no,small blade on a long grip; no real form
+head_sickle,grip_two,,,no,small blade on a long grip; no real form
+head_sickle,grip_fist,Deer Horn Knife,claw,yes,
+head_sickle,haft_short,Kama,sickle,yes,
+head_sickle,haft_great,War Sickle,scythe,yes,
+head_sickle,shaft_pole,Guisarme,halberd,yes,
+head_sickle,shaft_long,,,no,hook too small to use at 4 m
+head_axe,grip_one,,,no,mount: a head needs a haft or shaft
+head_axe,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_axe,grip_two,,,no,mount: a head needs a haft or shaft
+head_axe,grip_fist,,,no,mount: a head needs a haft or shaft
+head_axe,haft_short,Battle Axe,axe,yes,
+head_axe,haft_great,Dane Axe,heavy_axe,yes,
+head_axe,shaft_pole,Bardiche,halberd,yes,
+head_axe,shaft_long,,,no,head too heavy at 4 m
+head_double_axe,grip_one,,,no,mount: a head needs a haft or shaft
+head_double_axe,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_double_axe,grip_two,,,no,mount: a head needs a haft or shaft
+head_double_axe,grip_fist,,,no,mount: a head needs a haft or shaft
+head_double_axe,haft_short,Labrys,axe,yes,
+head_double_axe,haft_great,Double Axe,double_axe,yes,
+head_double_axe,shaft_pole,Twin Poleaxe,halberd,yes,
+head_double_axe,shaft_long,,,no,head too heavy at 4 m
+head_halberd,grip_one,,,no,mount: a head needs a haft or shaft
+head_halberd,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_halberd,grip_two,,,no,mount: a head needs a haft or shaft
+head_halberd,grip_fist,,,no,mount: a head needs a haft or shaft
+head_halberd,haft_short,Sagaris,axe,yes,
+head_halberd,haft_great,Poleaxe,halberd,yes,
+head_halberd,shaft_pole,Halberd,halberd,yes,
+head_halberd,shaft_long,,,no,head too heavy at 4 m
+head_spear,grip_one,,,no,mount: a head needs a haft or shaft
+head_spear,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_spear,grip_two,,,no,mount: a head needs a haft or shaft
+head_spear,grip_fist,,,no,mount: a head needs a haft or shaft
+head_spear,haft_short,Assegai,trident,yes,
+head_spear,haft_great,Short Spear,spear,yes,
+head_spear,shaft_pole,Spear,spear,yes,
+head_spear,shaft_long,Pike,spear,yes,
+head_trident,grip_one,,,no,mount: a head needs a haft or shaft
+head_trident,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_trident,grip_two,,,no,mount: a head needs a haft or shaft
+head_trident,grip_fist,,,no,mount: a head needs a haft or shaft
+head_trident,haft_short,Trishula,trident,yes,
+head_trident,haft_great,Fuscina,trident,yes,
+head_trident,shaft_pole,Trident,trident,yes,
+head_trident,shaft_long,Military Fork,spear,yes,
+head_glaive,grip_one,,,no,mount: a head needs a haft or shaft
+head_glaive,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_glaive,grip_two,,,no,mount: a head needs a haft or shaft
+head_glaive,grip_fist,,,no,mount: a head needs a haft or shaft
+head_glaive,haft_short,,,no,long blade on a one-hand haft cannot be controlled
+head_glaive,haft_great,Nagamaki,glaive,yes,
+head_glaive,shaft_pole,Glaive,glaive,yes,
+head_glaive,shaft_long,,,no,head too heavy at 4 m
+head_scythe,grip_one,,,no,mount: a head needs a haft or shaft
+head_scythe,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_scythe,grip_two,,,no,mount: a head needs a haft or shaft
+head_scythe,grip_fist,,,no,mount: a head needs a haft or shaft
+head_scythe,haft_short,,,no,scythe blade needs a long haft to cut
+head_scythe,haft_great,Rhomphaia,scythe,yes,
+head_scythe,shaft_pole,War Scythe,scythe,yes,
+head_scythe,shaft_long,,,no,head too heavy at 4 m
+head_hammer,grip_one,,,no,mount: a head needs a haft or shaft
+head_hammer,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_hammer,grip_two,,,no,mount: a head needs a haft or shaft
+head_hammer,grip_fist,,,no,mount: a head needs a haft or shaft
+head_hammer,haft_short,War Hammer,mace,yes,
+head_hammer,haft_great,Maul,hammer,yes,
+head_hammer,shaft_pole,Lucerne Hammer,halberd,yes,
+head_hammer,shaft_long,,,no,head too heavy at 4 m
+head_mace,grip_one,,,no,mount: a head needs a haft or shaft
+head_mace,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_mace,grip_two,,,no,mount: a head needs a haft or shaft
+head_mace,grip_fist,,,no,mount: a head needs a haft or shaft
+head_mace,haft_short,Mace,mace,yes,
+head_mace,haft_great,Great Mace,hammer,yes,
+head_mace,shaft_pole,Pole Mace,halberd,yes,
+head_mace,shaft_long,,,no,head too heavy at 4 m
+head_morningstar,grip_one,,,no,mount: a head needs a haft or shaft
+head_morningstar,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_morningstar,grip_two,,,no,mount: a head needs a haft or shaft
+head_morningstar,grip_fist,,,no,mount: a head needs a haft or shaft
+head_morningstar,haft_short,Morning Star,mace,yes,
+head_morningstar,haft_great,Gada,hammer,yes,
+head_morningstar,shaft_pole,Holy Water Sprinkler,halberd,yes,
+head_morningstar,shaft_long,,,no,head too heavy at 4 m
+head_club,grip_one,,,no,mount: a head needs a haft or shaft
+head_club,grip_hand_half,,,no,mount: a head needs a haft or shaft
+head_club,grip_two,,,no,mount: a head needs a haft or shaft
+head_club,grip_fist,,,no,mount: a head needs a haft or shaft
+head_club,haft_short,Bian,mace,yes,
+head_club,haft_great,Kanabo,hammer,yes,
+head_club,shaft_pole,Lang Ya Bang,halberd,yes,
+head_club,shaft_long,,,no,head too heavy at 4 m
