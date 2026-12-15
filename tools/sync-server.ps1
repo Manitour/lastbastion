@@ -97,6 +97,8 @@ try {
     $side = if ($text -match '(?m)^side\s*=\s*"([^"]+)"') { $Matches[1] } else { 'both' }
     if ($side -ne 'client' -and $text -match '(?m)^filename\s*=\s*"([^"]+)"') { $keep[$Matches[1]] = $true }
   }
+  # Our own jars (Last Bastion Core) sit in pack/mods/ as plain files, for both sides.
+  Get-ChildItem -LiteralPath (Join-Path $pack 'mods') -Filter '*.jar' -File | ForEach-Object { $keep[$_.Name] = $true }
   $packCount = $keep.Count
   $modsDir = Join-Path $server 'mods'
 

@@ -6,3 +6,5 @@ tools/bin/*
 *.log
 .claude/settings.local.json
 tools/tests/mock/*.jar
+mod/build/
+mod/.gradle/

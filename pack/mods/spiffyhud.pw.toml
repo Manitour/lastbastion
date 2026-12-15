@@ -1,0 +1,13 @@
+name = "SpiffyHUD"
+filename = "spiffyhud_neoforge_3.2.0_MC_1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/wtOPHICQ/versions/rrmTevas/spiffyhud_neoforge_3.2.0_MC_1.21.1.jar"
+hash-format = "sha512"
+hash = "621b450440d1451de0ebf76c6882112703877bb05f5ffe19d03f8242b77676956b7993200fb25e9f5a8e04b0df951f2dcacd4ee316516eb7d306fb165db1aa6a"
+
+[update]
+[update.modrinth]
+mod-id = "wtOPHICQ"
+version = "rrmTevas"

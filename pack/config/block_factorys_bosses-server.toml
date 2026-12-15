@@ -1,0 +1,3 @@
+# S11d: Combat Roll is the only roll in the pack; the Bosses Rise roll (and its HUD icons) is off.
+["Gameplay Changes"]
+	"Can players use the Roll ability" = false

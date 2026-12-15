@@ -1,7 +1,8 @@
 # Status
-Current: S11c Wallet (`slices/S11c-wallet.md`, user approved our own mod "Last Bastion Core" before launch, 2026-12-15): coin wallet under the crafting grid, smaller coins, inventory tab, progression map and recipe book buttons removed. Next: UI overhaul, to be scoped with the user (he hates the current look). Then the decisions in `slices/NIGHT-2026-12-15.md` and S12 closed test with `docs/RUNBOOK.md`. Open AI test: ledger freeze and restore (`tools/tests/run.ps1 -Tests r3ledger`, needs 7 GB free RAM). Install guide draft `docs/INSTALL-GUIDE.md` (open points at its end, S13). The user builds the castle (S10, `slices/S10-castle.md`) in singleplayer. **Worldgen is frozen since 2026-12-13**
+Current: S12 live server and closed test with `docs/RUNBOOK.md` (host friend: disk, start date, pregeneration ring 1 first). Open user decisions: email in old commits (clean or leave), live difficulty. HUD parked until January (three Spiffy layouts rejected, kept in `C:/lastbastion-ai/backup/spiffy-layouts/`; FancyMenu and Spiffy HUD stay installed, unused). Open AI test: ledger freeze and restore (`tools/tests/run.ps1 -Tests r3ledger`, needs 7 GB free RAM). Install guide draft `docs/INSTALL-GUIDE.md` (open points at its end, S13). The user builds the castle (S10, `slices/S10-castle.md`) in singleplayer. **Worldgen is frozen since 2026-12-13**
 Launch: 2026-12-26 · Freeze: 2026-12-23
 ## Done
+- S11c Wallet (2026-12-15): own mod Last Bastion Core 1.1.2 (source `mod/`): coin wallet under the crafting grid (scroll up stores all coins, down takes 1, Shift 10, kept on death, `/lb wallet`), smaller coins, ManasCore tab bar, Apothic Attributes button, progression map button and recipe book hidden. Bosses Rise roll and Quark hotbar helpers off. User passed the test
 - S09 Story bosses, S11 Coins and quests, R1 Review fixes (2026-12-15): Orc War Camp, Dead King and Frostmaw wired to the ledger (first kill counts once), coins with income, FTB Quests chapter 1, the R1 fixes. User passed the combined test; coins a little too big (fixed in S11c)
 - Older slices (S00 to S08): `docs/STATUS-archive.md`
 
@@ -31,6 +32,8 @@ Launch: 2026-12-26 · Freeze: 2026-12-23
 - Key defaults (atlas on comma, roll left of 1) reach only fresh installs; the user's own instance keeps its old keys
 
 ## Decisions
+- Coins (user, 2026-12-15): about 1 silver per hour of normal play, monster coins capped at 20 copper per player and day; both stay changeable in `s11_coins_config.js`
+- HUD (user, 2026-12-15): our own resource row rejected, Tensura's HUD back. FancyMenu + Spiffy HUD (+ Konkrete, Melody) approved; the user designs the HUD and menus himself in game, layout ships in `pack/config/fancymenu/`. Bosses Rise roll and Quark hotbar helpers off. Full HUD rework in January
 - Review answers (user, 2026-12-14): no craftable gateways, bosses hard but doable for 2 to 3 players, no Traveler as starting skill, liberated rings 70 % fewer monsters, packages allowed in the castle, email out of all public commits (new commits done, old ones: cleaned copy in `C:/lastbastion-ai/backup/rewrite`, force-push still open), seed and story stay public (details `slices/R1-review-fixes.md`)
 - New workflow (user, 2026-12-14): `server/` is the user's, AI tests only on `C:/lastbastion-ai/server`; one game-code worker at a time; the AI writes the first quest file; closed test on a separate world; no AI-generated houses (he may stamp his own with Create schematics)
 - A ring opens by itself as soon as both keys are done (`openMode` auto, switchable); user, 2026-12-13

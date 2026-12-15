@@ -4,3 +4,7 @@
 
 [messages]
 	type_locked = "&c{type} is sealed. &7It opens with: &f{stage}"
+
+# S11c: no progression map button in the survival inventory, the coin wallet sits there (/stage and the keybind still work).
+[client]
+	show_inventory_button = false

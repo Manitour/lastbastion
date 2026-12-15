@@ -5,3 +5,11 @@
 [mobs]
 	[mobs.stonelings]
 		"Weald Pathfinder Maps" = false
+
+# S11d: calm launch HUD, no extra item counters or indicators around the hotbar.
+[management]
+	"Hotbar Changer" = false
+
+[client]
+	"Elytra Indicator" = false
+	"Usage Ticker" = false

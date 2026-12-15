@@ -1,0 +1,11 @@
+# S11c progress (builder)
+Done: mod/ (Gradle 9.2.1 wrapper, ModDevGradle 2.0.150, NeoForge 21.1.268); jar pack/mods/lastbastion_core-1.0.0.jar, index refreshed, AI server synced.
+Done: wallet attachment lastbastion_core:wallet (copyOnDeath), payloads wallet_action / wallet_sync, /lb wallet <player> (read) and /lb wallet <player> <coin> <count> (set, ops), panel + scroll + tooltip under the 2x2 grid.
+Done: recipe book button removed and book forced shut; ManasCore tab bar (grass block, "Page 1 of 1", ManasCore inventory module via Tensura) removed in code (no config exists); ProgressiveStages "Open Progression Map" button off by config client.show_inventory_button=false.
+Done: silver and gold textures 12x12 with 2 px margin (copper already was). sync-server.ps1 keeps plain jars of pack/mods. MODLIST row, CONVENTIONS section, .gitignore mod/build, tests README.
+Tested (AI server, tools/tests/scripts/wallet.js, world copy deleted): deposit all types incl. offhand, withdraw 1/10, bad requests ignored, more than wallet has, full inventory (nothing out, nothing on ground), partial room (4 of 10), set 1234, death outside castle, nether and back, restart: wallet kept. /lb merged with the KubeJS /lb. server-check: no new errors.
+Not tested: anything client-side (panel, scroll, hidden buttons, textures): user steps.
+Fix 1 (user test fail, 1.1.1): wallet row without background, frame or highlight; coins drawn at half size (8 px), half-size count under each, cells 13 px at x 96-134, y 58-76 (clear of offhand slot box x 76-93 and the right side). Hit area = cell.
+Fix 1: grey "hammer" on the player preview = Apothic Attributes Attributes-GUI sword button: off via pack/config/apotheosis/apothic_attributes.cfg (Enable Attributes GUI=false; the attributes screen is gone with it).
+Fix 1: 1.1.1 built, pack jar + index updated, AI server synced, server-check: no new errors. Client jars + 3 configs in C:/lastbastion-ai/client-update/.
+Fix 2 (1.1.2): row centred x 95-156 (offhand box right edge to Quark sort button at x 158, y 71), coin y 67-74; counts right of coins, vanilla font 0x404040 no shadow, scale 1 -> 0.75 -> 0.5 only if the row doesn't fit. Pack jar, index, client-update core jar replaced; server-check clean.

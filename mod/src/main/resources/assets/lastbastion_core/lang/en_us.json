@@ -1,0 +1,5 @@
+{
+  "lastbastion_core.wallet.count": "%s: %s in the wallet",
+  "lastbastion_core.wallet.deposit": "Scroll up: put all your coins in",
+  "lastbastion_core.wallet.withdraw": "Scroll down: take 1 out (Shift: 10)"
+}

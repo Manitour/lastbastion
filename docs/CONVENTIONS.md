@@ -51,6 +51,12 @@ Run packwiz exactly like this (pre-approved):
 - `node tools/script-check.js` checks parse, Rhino traps, top-level names, lang keys and config data in a second; `tools/server-check.ps1` runs it first.
 - Saved data: change its shape only with a new entry in `MIGRATIONS` (s00_core.js). Names that never change after launch: keys under `lb`, advancement and item ids (`lastbastion:*`), stages `lastbastion:ring_*`, gateway ids, claim groups `castle`, `arena`, `labyrinth`, modifier ids `lastbastion:distance_*` and `lastbastion:story_boss_*`, entity tags `lb_event`, `lb_boss_fight`, `lb_story_<id>`, `lb_hall_display`, `lb_no_loot`, the key `lb_judged` in a mob's NeoForge data, command storage `lastbastion:ledger`.
 
+## Last Bastion Core (own mod, `mod/`)
+- Java code that KubeJS can't do (S11c: coin wallet in the inventory screen, recipe book button and ManasCore tab bar hidden). Modid `lastbastion_core`, package `lastbastion.core`, client-only code in `lastbastion.core.client`.
+- Build (Gradle wrapper, first run downloads about 1 GB, then 30 s): `cd mod && ./gradlew build --console=plain -q`. The jar is `mod/build/libs/lastbastion_core-<version>.jar`.
+- Release: raise `mod_version` in `mod/gradle.properties`, build, delete the old jar from `pack/mods/`, copy the new one there, then `tools/bin/packwiz.exe --pack-file pack/pack.toml refresh`. Plain jars in `pack/mods/` go to client and server; `tools/sync-server.ps1` keeps them.
+- Coin ids live twice: `LB_COINS.coins` (s11_coins_config.js) and `Coins.IDS` (mod). Change both. The wallet is the player attachment `lastbastion_core:wallet` (never rename). Tests: `tools/tests/scripts/wallet.js` (`walletA`, restart, `walletB`).
+
 ## Testing
 - After any change that loads in game, run `tools/server-check.ps1`. It boots the AI server headless, stops it after "Done" and prints only errors.
 - One run at a time per server folder: "Another run is busy" means wait and try again. The next run cleans up after a killed one; never stop a java process yourself.

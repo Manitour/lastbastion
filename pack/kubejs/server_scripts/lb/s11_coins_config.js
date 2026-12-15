@@ -3,7 +3,8 @@
 
 // Anchor: ordinary work earns about 1 silver crown (10 copper) in 10 minutes.
 const LB_COINS = {
-  // From the smallest to the largest. changeRate of one kind are worth 1 of the next (also written in the tooltips in the lang file).
+  // From the smallest to the largest. The wallet (mod/src/main/java/lastbastion/core/Coins.java) lists the same ids: change both.
+  // changeRate of one kind are worth 1 of the next (also written in the tooltips in the lang file).
   coins: ['lastbastion:copper_crown', 'lastbastion:silver_crown', 'lastbastion:gold_crown'],
   changeRate: 10,
 

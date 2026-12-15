@@ -1,0 +1,8 @@
+# S11e progress (Spiffy HUD starter layouts)
+Done: 3 layouts in pack/config/fancymenu/customization/ (lb_hud_a_clean enabled, lb_hud_b_frame + lb_hud_c_calm disabled), screen id `spiffy_overlay`. Generator: built by a node script from FancyMenu 3.11.2 / Spiffy 3.2.0 source (branch 1.21.1); edit in game from now on.
+Each layout hides the vanilla dummies (hotbar, xp, health, food, armor, air, mount, jump; `vanilla_button` is_hidden) and redraws spiffy_vanillalike_* on a 10 px row grid above a 2 px bottom margin; XP = 2 px progress_bar + level text on the hearts row.
+B: shape panel + spiffy_player portrait bottom-left, kept below the chat line (H-40). C: Ticker (100 ms) stamps change times in FM variables lbhud_*_t via switch_case; elements fade in on change (4 s) or when low (hearts <= 50 %, food <= 12).
+Magicule/aura: nbt_data_get on ManasCoreStorage.manascore_registry_storage[{manascore_registry_storage_id:'tensura:existence_storage'}].magicule/.aura, rounded, in B and C right of the hotbar. Max (attribute) and Iron's mana not readable: left to their own HUDs.
+Tested: packwiz refresh (3 files in index), parser mimic (containers, keys, braces), server-check (Done, only old errors; FancyMenu is client-only). Copies in C:/lastbastion-ai/client-update/config/fancymenu/customization/.
+Open: in-game check by the user (not possible here). Tensura HUD (tensuraHud=true default) still draws its frame, food/armor icons and skill bar: hearts/food show twice until Tensura hud_config is changed (manager decision).
+Test variant (manager): C:/lastbastion-ai/client-update/config/tensura/client/hud_config.toml (tensuraHud=true, vanillaHud=true, status/statusBars/decorations render=false, abilities+analysis on). Not in pack/.

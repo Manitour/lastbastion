@@ -32,6 +32,7 @@ FTB Chunks, Serene Seasons (+ GlitchCore), Stardew Fishing, Xaero's Minimap, Xae
 |---|---|---|---|---|---|
 | Create | create | UjX6dr61 (6.0.10+mc1.21.1) | client opt / server req | Modrinth | Create Mod License |
 | KubeJS | kubejs | GDXCpKlp (2101.7.2-build.381) | both opt | Modrinth | needs Rhino, Better Advanced Tooltips |
+| Last Bastion Core | (own, not on Modrinth) | 1.1.2, jar in `pack/mods/` | both | `mod/` in this repo | S11c coin wallet in the inventory; hides the recipe book button and the ManasCore tab bar. Build: docs/CONVENTIONS.md |
 | Rhino | rhino | SqkDvOLG (2101.2.8-build.91) | both opt | Modrinth | beta |
 | Architectury API | architectury-api | xGfBrBzj (13.0.12+neoforge) | req/req | Modrinth | needed by FTB, Tensura Compat: OPAC (needs >=13.0.8) |
 | FTB Library | ftb-library-forge | CF file 10116940 (2101.1.41) | both | CF only | https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge ; ARR |
@@ -170,6 +171,15 @@ Fabric-origin mods run on NeoForge through Sinytra Connector (jars carry `neofor
 |---|---|---|---|---|---|
 | EMI | emi | 5sIPA1To (1.1.24+1.21.1+neoforge) | req/opt | Modrinth | chosen over JEI |
 | Jade | jade | j3kLnyzH (15.11.0+neoforge) | opt/opt | Modrinth | beta |
+
+## HUD (added 2026-12-15, user approved, all client)
+Spiffy HUD layouts are FancyMenu layouts (`config/fancymenu/`). Facts: slices/spiffyhud-check.md.
+| name | slug | version id | side | source | notes |
+|---|---|---|---|---|---|
+| FancyMenu | fancymenu | 5tFSgsvL (3.11.2-1.21.1-neoforge) | client | Modrinth | DSMSLv3.1 (custom licence, launcher downloads, no bundled jar); needs Konkrete, Melody |
+| Spiffy HUD | spiffyhud | rrmTevas (3.2.0-1.21.1-neoforge) | client | Modrinth | DSMSLv3 (custom); needs FancyMenu, Konkrete >=1.9.0, Melody |
+| Konkrete | konkrete | stJDU839 (1.9.9-1.21-neoforge) | client | Modrinth | library of FancyMenu and Spiffy HUD |
+| Melody | melody | efcdRVZP (1.0.10-1.21-neoforge) | client | Modrinth | library of FancyMenu and Spiffy HUD |
 
 ## Performance
 | name | slug | version id | side | source | notes |
