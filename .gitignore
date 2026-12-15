@@ -8,3 +8,4 @@ tools/bin/*
 tools/tests/mock/*.jar
 mod/build/
 mod/.gradle/
+mod/run/

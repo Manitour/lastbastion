@@ -25,6 +25,8 @@ public class LastBastionCore {
         ATTACHMENTS.register(modBus);
         modBus.addListener(LastBastionCore::registerPayloads);
         NeoForge.EVENT_BUS.register(WalletServer.class);
+        lastbastion.core.gear.GearInit.register(modBus);
+        lastbastion.core.grind.GrindInit.register(modBus);
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {

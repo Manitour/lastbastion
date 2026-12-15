@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["IAI", "IBI", "SLS"],
+  "key": {
+    "I": { "item": "minecraft:iron_block" },
+    "A": { "item": "minecraft:anvil" },
+    "B": { "item": "minecraft:blast_furnace" },
+    "S": { "item": "minecraft:smooth_stone" },
+    "L": { "item": "minecraft:lava_bucket" }
+  },
+  "result": { "id": "lastbastion_core:grindstone", "count": 1 }
+}

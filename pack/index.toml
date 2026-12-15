@@ -494,12 +494,48 @@ file = "kubejs/data/lastbastion/gateways/orc_war_camp.json"
 hash = "f0f936c075c69d2523494d9be2b2f8e495809f0da7fc2f3cfe2ef4fc3f16ffce"
 
 [[files]]
+file = "kubejs/data/lastbastion/recipe/forge/fire_stone.json"
+hash = "c4659dec3f984e0b3d5ecdd4d1666ab35bf6f57e1909694216ff2f7c6339afed"
+
+[[files]]
+file = "kubejs/data/lastbastion/recipe/forge/fire_stone_mixing.json"
+hash = "93019eeb2a8d8c3a202904be3f3ec46e47bf0accbeea590b4bee71a5faff7610"
+
+[[files]]
+file = "kubejs/data/lastbastion/recipe/forge/ice_stone.json"
+hash = "d588a09ec6edb6f8ab51a3d757f58cf5b6eee9452cf0d9ce329da770aca32458"
+
+[[files]]
+file = "kubejs/data/lastbastion/recipe/forge/ice_stone_mixing.json"
+hash = "de4c4f0ff699603d95240b3c89c1072545abd2f0396e26753d547a6be9c6c6f5"
+
+[[files]]
 file = "kubejs/data/lastbastion/tags/entity_type/only_aimed_hits.json"
 hash = "0d308e7db4800655841645017582ded9e691289496777e5b0cb20efecac7c8f7"
 
 [[files]]
 file = "kubejs/data/lastbastion/tags/item/coins.json"
 hash = "edcecfd6804b61e0b0f7890ca79c2eac09776f85e574d3e2a70448746ac085e7"
+
+[[files]]
+file = "kubejs/data/lastbastion/tags/item/grind_material/ring_1.json"
+hash = "4735bc472770aaef8625bc3ae2de7bd2eef64e37f9f000e574121b1b2d540c1a"
+
+[[files]]
+file = "kubejs/data/lastbastion/tags/item/grind_material/ring_2.json"
+hash = "abc8a8b27157aa78f275a2f56b6a082f6f64714029360e19a9dee47cf7672fd4"
+
+[[files]]
+file = "kubejs/data/lastbastion/tags/item/grind_material/ring_3.json"
+hash = "fd2f16600f88b9aa68f39b74ed162c31e4172e88f3aeecacf0352ccf15e48f0a"
+
+[[files]]
+file = "kubejs/data/lastbastion/tags/item/not_weapons.json"
+hash = "f74498097708215ee46031db7467ce3abed880ed8188eff156e81993d9787e31"
+
+[[files]]
+file = "kubejs/data/lastbastion/tags/item/weapons.json"
+hash = "f74498097708215ee46031db7467ce3abed880ed8188eff156e81993d9787e31"
 
 [[files]]
 file = "kubejs/data/lastbastion/tags/worldgen/structure_set/large.json"
@@ -1114,8 +1150,8 @@ hash = "87761c7546a40d43764d7a53253267530b3be88ddc248006e173de1311e26b03"
 metafile = true
 
 [[files]]
-file = "mods/lastbastion_core-1.1.2.jar"
-hash = "1fa0368ff6eb0718d9d55e63607e2a227accb80e271098b2f6cc138278d35f76"
+file = "mods/lastbastion_core-1.3.0.jar"
+hash = "afe13208c5bb77aa159bab4555f0728628a06cd490de5f05609774c0816b482f"
 
 [[files]]
 file = "mods/libtooltips.pw.toml"

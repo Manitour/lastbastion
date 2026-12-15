@@ -1,0 +1,23 @@
+{
+  "_doc": "FORGE gear: what +N does. weapon_categories = Apotheosis loot categories that count as weapons. classes: the matching class with the highest priority wins (category or item tag). per_level = cumulative percent for +1..+10. /reload applies changes.",
+  "weapon_categories": ["apotheosis:melee_weapon", "apotheosis:bow", "apotheosis:trident"],
+  "classes": [
+    {
+      "id": "ranged",
+      "priority": 20,
+      "categories": ["apotheosis:bow"],
+      "attribute": "apothic_attributes:arrow_damage",
+      "operation": "add_multiplied_total",
+      "per_level": [3, 6, 9, 12, 15, 20, 26, 33, 41, 50]
+    },
+    {
+      "id": "melee",
+      "priority": 10,
+      "categories": ["apotheosis:melee_weapon", "apotheosis:trident"],
+      "tags": ["lastbastion:weapons"],
+      "attribute": "minecraft:generic.attack_damage",
+      "operation": "add_multiplied_total",
+      "per_level": [3, 6, 9, 12, 15, 20, 26, 33, 41, 50]
+    }
+  ]
+}

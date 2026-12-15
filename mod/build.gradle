@@ -13,6 +13,16 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// FORGE: Apotheosis is only called from lastbastion.core.gear.compat.ApothCompat (pinned, see slices/FORGE-design.md section 8).
+repositories {
+    maven { url = 'https://maven.shadowsoffire.dev/releases' }
+}
+dependencies {
+    compileOnly('dev.shadowsoffire:Apotheosis:1.21.1-8.9.0') { transitive = false }
+    compileOnly('dev.shadowsoffire:ApothicAttributes:1.21.1-2.11.0') { transitive = false }
+    compileOnly('dev.shadowsoffire:Placebo:1.21.1-9.9.4') { transitive = false }
+}
+
 neoForge {
     version = project.neo_version
     parchment {
@@ -22,6 +32,12 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+        }
+    }
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run')
         }
     }
 }

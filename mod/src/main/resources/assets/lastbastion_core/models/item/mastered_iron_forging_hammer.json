@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": { "layer0": "lastbastion_core:item/mastered_iron_forging_hammer" }
+}

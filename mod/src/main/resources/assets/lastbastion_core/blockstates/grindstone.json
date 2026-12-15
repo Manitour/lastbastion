@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=south": { "model": "lastbastion_core:block/grindstone", "y": 0 },
+    "facing=west": { "model": "lastbastion_core:block/grindstone", "y": 90 },
+    "facing=north": { "model": "lastbastion_core:block/grindstone", "y": 180 },
+    "facing=east": { "model": "lastbastion_core:block/grindstone", "y": 270 }
+  }
+}
