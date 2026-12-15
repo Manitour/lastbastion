@@ -63,7 +63,7 @@ public class GrindMenu extends AbstractContainerMenu {
     private GrindNet.GrindOddsPayload sentOdds;
     private GrindNet.GrindSpinPayload spin; // server: the running spin; client: the last spin
     private int graceMs;
-    private long spinTick;
+    private long spinTick, spinStartMs;
     private List<ItemStack> paid = List.of(); // materials of the paid try that started this try or chain
     private ItemStack locked = ItemStack.EMPTY; // the weapon object during a spin or an offer
     private long offerUntil;
@@ -276,7 +276,8 @@ public class GrindMenu extends AbstractContainerMenu {
 
     /** ms since the needle started moving on the server clock (ticks x 50, minus the ready pause); negative before. */
     public long serverElapsedMs() {
-        return spin == null ? Long.MIN_VALUE / 2 : (player.server.getTickCount() - spinTick) * 50L - spin.readyMs();
+        // real milliseconds, not ticks x 50: the client measures real time, and a lagging server runs fewer ticks
+        return spin == null ? Long.MIN_VALUE / 2 : net.minecraft.Util.getMillis() - spinStartMs - spin.readyMs();
     }
 
     // ---------------------------------------------------------------- server: actions (payloads)
@@ -308,6 +309,7 @@ public class GrindMenu extends AbstractContainerMenu {
         spin = new GrindNet.GrindSpinPayload(Math.max(1, n.sweepMs()), Math.max(0, n.readyMs()), start, perfectLen, goodLen, Math.max(0, n.timeoutMs()), dbl);
         graceMs = Math.max(0, n.graceMs());
         spinTick = player.server.getTickCount();
+        spinStartMs = net.minecraft.Util.getMillis();
         state.set(SPIN);
         PacketDistributor.sendToPlayer(player, spin);
         sound(SoundEvents.GRINDSTONE_USE, 1f, dbl ? 1.3f : 1f);
