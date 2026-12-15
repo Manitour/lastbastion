@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["NBN", "DHD", " C "],
+  "key": {
+    "N": { "item": "minecraft:netherite_ingot" },
+    "B": { "item": "minecraft:diamond_block" },
+    "D": { "item": "minecraft:diamond" },
+    "H": { "item": "lastbastion_core:mastered_diamond_forging_hammer" },
+    "C": { "item": "minecraft:crying_obsidian" }
+  },
+  "result": { "id": "lastbastion_core:netherite_forging_hammer", "count": 1 }
+}

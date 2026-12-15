@@ -19,7 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 
-/** /lbgear (op): set, info, top, sim. */
+/** /lbgear (op): set, info, top, sim (level hammer n: n forge strikes at +level with hammer tier 0..5). */
 final class GearCommands {
     private GearCommands() {}
 
@@ -33,8 +33,8 @@ final class GearCommands {
                 .then(Commands.literal("info").executes(GearCommands::info))
                 .then(Commands.literal("top").executes(GearCommands::top))
                 .then(Commands.literal("sim")
-                        .then(Commands.argument("target", IntegerArgumentType.integer(1, WeaponData.MAX_LEVEL))
-                                .then(Commands.argument("fails", IntegerArgumentType.integer(0, 1000))
+                        .then(Commands.argument("level", IntegerArgumentType.integer(0, WeaponData.MAX_LEVEL - 1))
+                                .then(Commands.argument("hammer", IntegerArgumentType.integer(0, 5))
                                         .then(Commands.argument("n", IntegerArgumentType.integer(1, 10_000_000))
                                                 .executes(GearCommands::sim))))));
     }
@@ -123,6 +123,6 @@ final class GearCommands {
             c.getSource().sendFailure(Component.translatable("lastbastion_core.gear.cmd.no_sim"));
             return 0;
         }
-        return h.run(c.getSource(), IntegerArgumentType.getInteger(c, "target"), IntegerArgumentType.getInteger(c, "fails"), IntegerArgumentType.getInteger(c, "n"));
+        return h.run(c.getSource(), IntegerArgumentType.getInteger(c, "level"), IntegerArgumentType.getInteger(c, "hammer"), IntegerArgumentType.getInteger(c, "n"));
     }
 }

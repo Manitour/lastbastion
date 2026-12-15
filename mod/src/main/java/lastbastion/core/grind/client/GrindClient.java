@@ -1,21 +1,28 @@
 package lastbastion.core.grind.client;
 
+import lastbastion.core.LastBastionCore;
 import lastbastion.core.grind.GrindInit;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
-/** Grind client: the grindstone screen for {@code lastbastion_core:grindstone} and the client state reset on logout. */
+/** Grind client: the Forge Table renderer, the HUD above the hotbar and MF's totem animation on finalize. */
 public final class GrindClient {
     private GrindClient() {}
 
     public static void register(IEventBus modBus) {
-        modBus.addListener(GrindClient::onScreens);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> GrindClientState.clearAll());
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(GrindInit.TABLE_BE.get(), ForgeTableRenderer::new));
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAbove(VanillaGuiLayers.HOTBAR,
+                ResourceLocation.fromNamespaceAndPath(LastBastionCore.MODID, "forging_hud"), new ForgeHud()));
     }
 
-    private static void onScreens(RegisterMenuScreensEvent event) {
-        event.register(GrindInit.MENU.get(), GrindScreen::new);
+    /** MF ClientAnimationHelper.displayTotemActivation (only called on the client side of the block entity tick). */
+    public static void totem(ItemStack stack) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.gameRenderer != null) mc.gameRenderer.displayItemActivation(stack);
     }
 }

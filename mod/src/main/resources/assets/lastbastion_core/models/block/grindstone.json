@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "lastbastion_core:block/forging_table_top",
+    "top": "lastbastion_core:block/forging_table_top",
+    "side": "lastbastion_core:block/forging_table_side",
+    "bottom": "minecraft:block/anvil"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [1, 0, 1],
+      "to": [15, 4, 15],
+      "faces": {
+        "down":  { "uv": [1, 1, 15, 15], "texture": "#bottom", "cullface": "down" },
+        "up":    { "uv": [1, 1, 15, 15], "texture": "#bottom" },
+        "north": { "uv": [1, 12, 15, 16], "texture": "#bottom" },
+        "south": { "uv": [1, 12, 15, 16], "texture": "#bottom" },
+        "west":  { "uv": [1, 12, 15, 16], "texture": "#bottom" },
+        "east":  { "uv": [1, 12, 15, 16], "texture": "#bottom" }
+      }
+    },
+    {
+      "name": "pillar",
+      "from": [3, 4, 3],
+      "to": [13, 10, 13],
+      "faces": {
+        "north": { "uv": [3, 6, 13, 12], "texture": "#side" },
+        "south": { "uv": [3, 6, 13, 12], "texture": "#side" },
+        "west":  { "uv": [3, 6, 13, 12], "texture": "#side" },
+        "east":  { "uv": [3, 6, 13, 12], "texture": "#side" }
+      }
+    },
+    {
+      "name": "top_plate",
+      "from": [0, 10, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#bottom" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#top", "cullface": "up" },
+        "north": { "uv": [0, 0, 16, 6], "texture": "#side" },
+        "south": { "uv": [0, 0, 16, 6], "texture": "#side" },
+        "west":  { "uv": [0, 0, 16, 6], "texture": "#side" },
+        "east":  { "uv": [0, 0, 16, 6], "texture": "#side" }
+      }
+    }
+  ]
+}

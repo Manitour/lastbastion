@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["DBD", "DHD", " O "],
+  "key": {
+    "D": { "item": "minecraft:diamond" },
+    "B": { "item": "minecraft:diamond_block" },
+    "H": { "item": "lastbastion_core:mastered_iron_forging_hammer" },
+    "O": { "item": "minecraft:obsidian" }
+  },
+  "result": { "id": "lastbastion_core:diamond_forging_hammer", "count": 1 }
+}

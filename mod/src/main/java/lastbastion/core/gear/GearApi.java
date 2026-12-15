@@ -24,7 +24,6 @@ import net.minecraft.world.item.ItemStack;
 public final class GearApi {
     public static final TagKey<Item> WEAPONS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("lastbastion", "weapons"));
     public static final TagKey<Item> NOT_WEAPONS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("lastbastion", "not_weapons"));
-    public static final TagKey<Item> PROTECTION_RUNES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("lastbastion", "protection_runes"));
 
     private static volatile GearData data = GearData.EMPTY;
     private static volatile SimHandler simHandler;
@@ -124,10 +123,10 @@ public final class GearApi {
         ForgeRecords.get(p.server).add(p, s);
     }
 
-    /** Handler for "/lbgear sim target fails n"; the grind package sets it. Returns the command result. */
+    /** Handler for "/lbgear sim level hammer n"; the grind package sets it. Returns the command result. */
     @FunctionalInterface
     public interface SimHandler {
-        int run(CommandSourceStack src, int target, int fails, int n);
+        int run(CommandSourceStack src, int level, int hammer, int n);
     }
 
     public static void setSimHandler(SimHandler h) {

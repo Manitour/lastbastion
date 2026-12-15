@@ -1,29 +1,27 @@
 {
-  "_doc": "FORGE grind: odds per target level (+1..+10, percent; stays = rest), cost per try (tag, count). failstack: percent per fail, max fails held. needle: ms; zone size in permille of the bar (good on each side), bonus in percent, max_bonus caps it. rune.consume: on_save or always. break: gem_pop and refund in percent. double: double or nothing. /reload applies changes.",
+  "_doc": "FORGE-grind2 Bastion Forge Table (Master Forging rules, +N instead of qualities). levels: one row per current +N (+0..+9): look = MF quality style 0 Rough .. 6 ?? (colours, effects); great/up/hold/down/crack = MF base odds (fractions) before the heat curve; fee = paid once per session at the first strike from the outer slots. Rows from epic_from use MF's Epic heat curve and crack floor. gains: bar steps min..max. session: start bar = clamp(start_base + rand(start_rand) + hammer tier, start_min, start_max); max_cracks (the last one shatters), quench_limit (+ hammer quench), quench_buff (stability on the next strike), refund and gem_pop in percent per item, cooldown in ticks. hammers: iron, mastered iron, diamond, mastered diamond, netherite, mastered netherite (stability, great, quench bonus, mastery strikes). /reload applies changes.",
   "levels": [
-    { "success": 100, "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 4 }] },
-    { "success": 90,  "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 6 }] },
-    { "success": 80,  "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 8 }] },
-    { "success": 70,  "down": 0,  "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_1", "count": 10 }] },
-    { "success": 60,  "down": 10, "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_2", "count": 6 }] },
-    { "success": 50,  "down": 20, "break": 0,  "cost": [{ "tag": "lastbastion:grind_material/ring_2", "count": 9 }] },
-    { "success": 40,  "down": 25, "break": 5,  "cost": [{ "tag": "lastbastion:grind_material/ring_2", "count": 12 }] },
-    { "success": 30,  "down": 30, "break": 10, "cost": [{ "tag": "lastbastion:grind_material/ring_3", "count": 8 }] },
-    { "success": 20,  "down": 35, "break": 15, "cost": [{ "tag": "lastbastion:grind_material/ring_3", "count": 12 }] },
-    { "success": 10,  "down": 40, "break": 20, "cost": [{ "tag": "lastbastion:grind_material/ring_3", "count": 16 }] }
+    { "look": 0, "great": 0.24, "up": 0.58, "hold": 0.13, "down": 0.045, "crack": 0.005, "fee": [{ "tag": "lastbastion:grind_material/ring_1", "count": 4 }] },
+    { "look": 0, "great": 0.24, "up": 0.58, "hold": 0.13, "down": 0.045, "crack": 0.005, "fee": [{ "tag": "lastbastion:grind_material/ring_1", "count": 6 }] },
+    { "look": 1, "great": 0.21, "up": 0.56, "hold": 0.14, "down": 0.08,  "crack": 0.01,  "fee": [{ "tag": "lastbastion:grind_material/ring_1", "count": 8 }] },
+    { "look": 2, "great": 0.19, "up": 0.52, "hold": 0.15, "down": 0.125, "crack": 0.015, "fee": [{ "tag": "lastbastion:grind_material/ring_1", "count": 10 }] },
+    { "look": 2, "great": 0.19, "up": 0.52, "hold": 0.15, "down": 0.125, "crack": 0.015, "fee": [{ "tag": "lastbastion:grind_material/ring_2", "count": 6 }] },
+    { "look": 3, "great": 0.16, "up": 0.45, "hold": 0.16, "down": 0.16,  "crack": 0.07,  "fee": [{ "tag": "lastbastion:grind_material/ring_2", "count": 9 }] },
+    { "look": 3, "great": 0.16, "up": 0.45, "hold": 0.16, "down": 0.16,  "crack": 0.07,  "fee": [{ "tag": "lastbastion:grind_material/ring_2", "count": 12 }] },
+    { "look": 4, "great": 0.14, "up": 0.40, "hold": 0.16, "down": 0.20,  "crack": 0.10,  "fee": [{ "tag": "lastbastion:grind_material/ring_3", "count": 8 }] },
+    { "look": 5, "great": 0.12, "up": 0.35, "hold": 0.15, "down": 0.24,  "crack": 0.14,  "fee": [{ "tag": "lastbastion:grind_material/ring_3", "count": 12 }] },
+    { "look": 6, "great": 0.10, "up": 0.30, "hold": 0.15, "down": 0.27,  "crack": 0.18,  "fee": [{ "tag": "lastbastion:grind_material/ring_3", "count": 16 }] }
   ],
-  "failstack": { "per_fail": 2, "max": 25 },
-  "needle": {
-    "sweep_ms": 550,
-    "ready_ms": 800,
-    "perfect": { "size": 100, "bonus": 10 },
-    "good": { "size": 150, "bonus": 5 },
-    "timeout_ms": 8000,
-    "grace_ms": 100,
-    "max_bonus": 10
-  },
-  "rune": { "consume": "on_save" },
-  "break": { "gem_pop": 50, "refund": 30, "refund_min": 1 },
-  "double": { "success_mult": 0.75, "break_mult": 2, "min_break": 10, "chain_add": 5, "max_chain": 3, "offer_ticks": 200 },
+  "epic_from": 5,
+  "gains": { "up_min": 17, "up_max": 24, "great_min": 45, "great_max": 55, "down_min": 16, "down_max": 25, "quench_min": 1, "quench_max": 10 },
+  "session": { "start_base": 15, "start_rand": 32, "start_min": 10, "start_max": 55, "max_cracks": 2, "quench_limit": 5, "quench_buff": 0.12, "refund": 50, "gem_pop": 50, "cooldown": 6 },
+  "hammers": [
+    { "stability": 0.0,  "great": 0.0,  "quench": 0, "mastery": 60 },
+    { "stability": 0.05, "great": 0.03, "quench": 0, "mastery": 0 },
+    { "stability": 0.09, "great": 0.06, "quench": 1, "mastery": 150 },
+    { "stability": 0.14, "great": 0.09, "quench": 1, "mastery": 0 },
+    { "stability": 0.19, "great": 0.13, "quench": 2, "mastery": 300 },
+    { "stability": 0.25, "great": 0.18, "quench": 3, "mastery": 0 }
+  ],
   "announce_from": 7
 }

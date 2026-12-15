@@ -103,53 +103,64 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
     // ---------------------------------------------------------------- grind.json (owner grind; parsed here)
 
     /**
-     * @param levels       exactly 10 entries, index 0 = target +1
-     * @param announceFrom chat line to all for every finished try with this target level or higher
+     * Bastion Forge Table (Master Forging rules, +N instead of qualities). Chances are fractions (0.24 = 24 %).
+     * @param levels       exactly 10 rows, index = the weapon's current +N (0..9)
+     * @param epicFrom     rows from this +N use MF's Epic heat curve and crack floor
+     * @param hammers      6 rows: iron, mastered iron, diamond, mastered diamond, netherite, mastered netherite
+     * @param announceFrom chat line to all when a finalize ends at this +N or higher
      */
-    public record Grind(List<Level> levels, Failstack failstack, Needle needle, Rune rune, Break brk,
-                        DoubleOrNothing dbl, int announceFrom) {
-        public static final Grind EMPTY = new Grind(List.of(), Failstack.DEFAULT, Needle.DEFAULT, Rune.DEFAULT, Break.DEFAULT, DoubleOrNothing.DEFAULT, 7);
+    public record Grind(List<Level> levels, int epicFrom, Gains gains, Session session, List<Hammer> hammers, int announceFrom) {
+        public static final Grind EMPTY = new Grind(List.of(), 5, Gains.DEFAULT, Session.DEFAULT, List.of(), 7);
         public static final Codec<Grind> CODEC = RecordCodecBuilder.<Grind>create(i -> i.group(
                 Level.CODEC.listOf().fieldOf("levels").forGetter(Grind::levels),
-                Failstack.CODEC.optionalFieldOf("failstack", Failstack.DEFAULT).forGetter(Grind::failstack),
-                Needle.CODEC.optionalFieldOf("needle", Needle.DEFAULT).forGetter(Grind::needle),
-                Rune.CODEC.optionalFieldOf("rune", Rune.DEFAULT).forGetter(Grind::rune),
-                Break.CODEC.optionalFieldOf("break", Break.DEFAULT).forGetter(Grind::brk),
-                DoubleOrNothing.CODEC.optionalFieldOf("double", DoubleOrNothing.DEFAULT).forGetter(Grind::dbl),
+                Codec.INT.optionalFieldOf("epic_from", 5).forGetter(Grind::epicFrom),
+                Gains.CODEC.optionalFieldOf("gains", Gains.DEFAULT).forGetter(Grind::gains),
+                Session.CODEC.optionalFieldOf("session", Session.DEFAULT).forGetter(Grind::session),
+                Hammer.CODEC.listOf().fieldOf("hammers").forGetter(Grind::hammers),
                 Codec.INT.optionalFieldOf("announce_from", 7).forGetter(Grind::announceFrom)
         ).apply(i, Grind::new));
 
         /** Null when fine, else what is wrong (the loader keeps the last good file). */
         public String problem() {
-            if (levels.size() != WeaponData.MAX_LEVEL) return "levels needs " + WeaponData.MAX_LEVEL + " entries, has " + levels.size();
+            if (levels.size() != WeaponData.MAX_LEVEL) return "levels needs " + WeaponData.MAX_LEVEL + " entries (+0..+9), has " + levels.size();
+            if (hammers.size() != 6) return "hammers needs 6 entries, has " + hammers.size();
             for (int n = 0; n < levels.size(); n++) {
                 Level l = levels.get(n);
-                if (l.success() + l.down() + l.brk() > 100.0001 || l.success() < 0 || l.down() < 0 || l.brk() < 0) return "level +" + (n + 1) + ": success + down + break must be 0..100";
+                double sum = l.great() + l.up() + l.hold() + l.down() + l.crack();
+                if (l.great() < 0 || l.up() < 0 || l.hold() < 0 || l.down() < 0 || l.crack() < 0 || sum <= 0) return "level +" + n + ": chances must be >= 0";
+                if (l.look() < 0 || l.look() > 6) return "level +" + n + ": look must be 0..6";
             }
             return null;
         }
 
-        /** The row for target level 1..10, or null when not loaded or out of range. */
-        public Level level(int target) {
-            return target >= 1 && target <= levels.size() ? levels.get(target - 1) : null;
+        /** The row for current level 0..9, or null when not loaded or out of range. */
+        public Level level(int current) {
+            return current >= 0 && current < levels.size() ? levels.get(current) : null;
+        }
+
+        /** Hammer row by tier ordinal 0..5 (falls back to an all-zero hammer when not loaded). */
+        public Hammer hammer(int tier) {
+            return tier >= 0 && tier < hammers.size() ? hammers.get(tier) : Hammer.NONE;
         }
     }
 
-    /** One target level. Percent; "stays" is the rest (100 - success - down - break). */
-    public record Level(double success, double down, double brk, List<Cost> cost) {
+    /**
+     * One +N row. MF base odds (great, up, hold, down, crack) before the heat curve; look = MF quality style 0..6
+     * (Rough..??) for colours and effects. fee: paid once per session at the first strike.
+     */
+    public record Level(int look, double great, double up, double hold, double down, double crack, List<Cost> fee) {
         public static final Codec<Level> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.DOUBLE.fieldOf("success").forGetter(Level::success),
-                Codec.DOUBLE.optionalFieldOf("down", 0.0).forGetter(Level::down),
-                Codec.DOUBLE.optionalFieldOf("break", 0.0).forGetter(Level::brk),
-                Cost.CODEC.listOf().optionalFieldOf("cost", List.of()).forGetter(Level::cost)
+                Codec.INT.optionalFieldOf("look", 0).forGetter(Level::look),
+                Codec.DOUBLE.fieldOf("great").forGetter(Level::great),
+                Codec.DOUBLE.fieldOf("up").forGetter(Level::up),
+                Codec.DOUBLE.fieldOf("hold").forGetter(Level::hold),
+                Codec.DOUBLE.fieldOf("down").forGetter(Level::down),
+                Codec.DOUBLE.fieldOf("crack").forGetter(Level::crack),
+                Cost.CODEC.listOf().optionalFieldOf("fee", List.of()).forGetter(Level::fee)
         ).apply(i, Level::new));
-
-        public double stays() {
-            return Math.max(0, 100 - success - down - brk);
-        }
     }
 
-    /** Items of a tag, taken from the player's inventory per try. */
+    /** Items of a tag, taken from the outer table slots. */
     public record Cost(TagKey<Item> tag, int count) {
         public static final Codec<Cost> CODEC = RecordCodecBuilder.create(i -> i.group(
                 TagKey.codec(Registries.ITEM).fieldOf("tag").forGetter(Cost::tag),
@@ -157,76 +168,52 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
         ).apply(i, Cost::new));
     }
 
-    /** @param perFail percent success per fail · @param max most failstacks an item can hold */
-    public record Failstack(double perFail, int max) {
-        public static final Failstack DEFAULT = new Failstack(2, 25);
-        public static final Codec<Failstack> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.DOUBLE.optionalFieldOf("per_fail", 2.0).forGetter(Failstack::perFail),
-                Codec.INT.optionalFieldOf("max", 25).forGetter(Failstack::max)
-        ).apply(i, Failstack::new));
+    /** Bar steps, inclusive min..max (MF config successGain, greatSuccessGain, lossPenalty, quenchReduce). */
+    public record Gains(int upMin, int upMax, int greatMin, int greatMax, int downMin, int downMax, int quenchMin, int quenchMax) {
+        public static final Gains DEFAULT = new Gains(17, 24, 45, 55, 16, 25, 1, 10);
+        public static final Codec<Gains> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.INT.optionalFieldOf("up_min", 17).forGetter(Gains::upMin),
+                Codec.INT.optionalFieldOf("up_max", 24).forGetter(Gains::upMax),
+                Codec.INT.optionalFieldOf("great_min", 45).forGetter(Gains::greatMin),
+                Codec.INT.optionalFieldOf("great_max", 55).forGetter(Gains::greatMax),
+                Codec.INT.optionalFieldOf("down_min", 16).forGetter(Gains::downMin),
+                Codec.INT.optionalFieldOf("down_max", 25).forGetter(Gains::downMax),
+                Codec.INT.optionalFieldOf("quench_min", 1).forGetter(Gains::quenchMin),
+                Codec.INT.optionalFieldOf("quench_max", 10).forGetter(Gains::quenchMax)
+        ).apply(i, Gains::new));
     }
 
     /**
-     * Timing needle. Times in ms; {@code sweepMs} is one way across the bar.
-     * @param maxBonus the ring bonus is capped at this percent
+     * Session rules. Start bar = clamp(startBase + rand(startRand) + hammer tier, startMin, startMax).
+     * @param refund   percent chance per paid fee item to come back on a shatter
+     * @param gemPop   percent chance per socketed gem to survive a shatter
+     * @param cooldown ticks between two strikes
      */
-    public record Needle(int sweepMs, int readyMs, Zone perfect, Zone good, int timeoutMs, int graceMs, double maxBonus) {
-        public static final Needle DEFAULT = new Needle(550, 800, new Zone(100, 10), new Zone(150, 5), 8000, 100, 10);
-        public static final Codec<Needle> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.INT.optionalFieldOf("sweep_ms", 550).forGetter(Needle::sweepMs),
-                Codec.INT.optionalFieldOf("ready_ms", 800).forGetter(Needle::readyMs),
-                Zone.CODEC.optionalFieldOf("perfect", new Zone(100, 10)).forGetter(Needle::perfect),
-                Zone.CODEC.optionalFieldOf("good", new Zone(150, 5)).forGetter(Needle::good),
-                Codec.INT.optionalFieldOf("timeout_ms", 8000).forGetter(Needle::timeoutMs),
-                Codec.INT.optionalFieldOf("grace_ms", 100).forGetter(Needle::graceMs),
-                Codec.DOUBLE.optionalFieldOf("max_bonus", 10.0).forGetter(Needle::maxBonus)
-        ).apply(i, Needle::new));
-
+    public record Session(int startBase, int startRand, int startMin, int startMax, int maxCracks, int quenchLimit, double quenchBuff,
+                          double refund, double gemPop, int cooldown) {
+        public static final Session DEFAULT = new Session(15, 32, 10, 55, 2, 5, 0.12, 50, 50, 6);
+        public static final Codec<Session> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.INT.optionalFieldOf("start_base", 15).forGetter(Session::startBase),
+                Codec.INT.optionalFieldOf("start_rand", 32).forGetter(Session::startRand),
+                Codec.INT.optionalFieldOf("start_min", 10).forGetter(Session::startMin),
+                Codec.INT.optionalFieldOf("start_max", 55).forGetter(Session::startMax),
+                Codec.INT.optionalFieldOf("max_cracks", 2).forGetter(Session::maxCracks),
+                Codec.INT.optionalFieldOf("quench_limit", 5).forGetter(Session::quenchLimit),
+                Codec.DOUBLE.optionalFieldOf("quench_buff", 0.12).forGetter(Session::quenchBuff),
+                Codec.DOUBLE.optionalFieldOf("refund", 50.0).forGetter(Session::refund),
+                Codec.DOUBLE.optionalFieldOf("gem_pop", 50.0).forGetter(Session::gemPop),
+                Codec.INT.optionalFieldOf("cooldown", 6).forGetter(Session::cooldown)
+        ).apply(i, Session::new));
     }
 
-    /** @param size permille of the bar (good: on each side of PERFECT) · @param bonus percent success */
-    public record Zone(int size, double bonus) {
-        public static final Codec<Zone> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.INT.fieldOf("size").forGetter(Zone::size),
-                Codec.DOUBLE.fieldOf("bonus").forGetter(Zone::bonus)
-        ).apply(i, Zone::new));
-    }
-
-    /** @param consume "on_save" (used up only when it turns a break into down) or "always" */
-    public record Rune(String consume) {
-        public static final Rune DEFAULT = new Rune("on_save");
-        public static final Codec<Rune> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.STRING.optionalFieldOf("consume", "on_save").forGetter(Rune::consume)
-        ).apply(i, Rune::new));
-
-        public boolean onlyOnSave() {
-            return !"always".equals(consume);
-        }
-    }
-
-    /** @param gemPop percent per gem to survive · @param refund percent of this try's materials back · @param refundMin at least */
-    public record Break(double gemPop, double refund, int refundMin) {
-        public static final Break DEFAULT = new Break(50, 30, 1);
-        public static final Codec<Break> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.DOUBLE.optionalFieldOf("gem_pop", 50.0).forGetter(Break::gemPop),
-                Codec.DOUBLE.optionalFieldOf("refund", 30.0).forGetter(Break::refund),
-                Codec.INT.optionalFieldOf("refund_min", 1).forGetter(Break::refundMin)
-        ).apply(i, Break::new));
-    }
-
-    /**
-     * Double or nothing. break = max(table break x breakMult, minBreak) + chainAdd per earlier link;
-     * success = table success x successMult + ring bonus, capped at 100 - break.
-     */
-    public record DoubleOrNothing(double successMult, double breakMult, double minBreak, double chainAdd, int maxChain, int offerTicks) {
-        public static final DoubleOrNothing DEFAULT = new DoubleOrNothing(0.75, 2, 10, 5, 3, 200);
-        public static final Codec<DoubleOrNothing> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.DOUBLE.optionalFieldOf("success_mult", 0.75).forGetter(DoubleOrNothing::successMult),
-                Codec.DOUBLE.optionalFieldOf("break_mult", 2.0).forGetter(DoubleOrNothing::breakMult),
-                Codec.DOUBLE.optionalFieldOf("min_break", 10.0).forGetter(DoubleOrNothing::minBreak),
-                Codec.DOUBLE.optionalFieldOf("chain_add", 5.0).forGetter(DoubleOrNothing::chainAdd),
-                Codec.INT.optionalFieldOf("max_chain", 3).forGetter(DoubleOrNothing::maxChain),
-                Codec.INT.optionalFieldOf("offer_ticks", 200).forGetter(DoubleOrNothing::offerTicks)
-        ).apply(i, DoubleOrNothing::new));
+    /** MF HammerTier numbers. mastery = strikes until it turns into the mastered hammer (0 = already mastered). */
+    public record Hammer(double stability, double great, int quench, int mastery) {
+        public static final Hammer NONE = new Hammer(0, 0, 0, 0);
+        public static final Codec<Hammer> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.DOUBLE.optionalFieldOf("stability", 0.0).forGetter(Hammer::stability),
+                Codec.DOUBLE.optionalFieldOf("great", 0.0).forGetter(Hammer::great),
+                Codec.INT.optionalFieldOf("quench", 0).forGetter(Hammer::quench),
+                Codec.INT.optionalFieldOf("mastery", 0).forGetter(Hammer::mastery)
+        ).apply(i, Hammer::new));
     }
 }
