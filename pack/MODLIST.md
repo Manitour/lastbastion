@@ -32,7 +32,7 @@ FTB Chunks, Serene Seasons (+ GlitchCore), Stardew Fishing, Xaero's Minimap, Xae
 |---|---|---|---|---|---|
 | Create | create | UjX6dr61 (6.0.10+mc1.21.1) | client opt / server req | Modrinth | Create Mod License |
 | KubeJS | kubejs | GDXCpKlp (2101.7.2-build.381) | both opt | Modrinth | needs Rhino, Better Advanced Tooltips |
-| Last Bastion Core | (own, not on Modrinth) | 1.1.2, jar in `pack/mods/` | both | `mod/` in this repo | S11c coin wallet in the inventory; hides the recipe book button and the ManasCore tab bar. Build: docs/CONVENTIONS.md |
+| Last Bastion Core | (own, not on Modrinth) | 1.3.0, jar in `pack/mods/` | both | `mod/` in this repo | S11c coin wallet in the inventory; hides the recipe book button and the ManasCore tab bar; forging (+N, Bastion Forge Table). Build: docs/CONVENTIONS.md. Credit: the Forge Table is a port of Master Forging by Jiji (MIT); its table, hammer and stone textures are reused, notice in `assets/lastbastion_core/LICENSE-masterforging.txt` in the jar |
 | Rhino | rhino | SqkDvOLG (2101.2.8-build.91) | both opt | Modrinth | beta |
 | Architectury API | architectury-api | xGfBrBzj (13.0.12+neoforge) | req/req | Modrinth | needed by FTB, Tensura Compat: OPAC (needs >=13.0.8) |
 | FTB Library | ftb-library-forge | CF file 10116940 (2101.1.41) | both | CF only | https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge ; ARR |
