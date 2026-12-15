@@ -1,0 +1,11 @@
+{
+  "_doc": "FORGE gear: smith quality. bonus = percent on the weapon class attribute (same operation as the class). name = lang key.",
+  "qualities": [
+    { "id": "lastbastion:crude",      "name": "lastbastion_core.gear.quality.crude",      "color": "#8B7B6B", "bonus": -10 },
+    { "id": "lastbastion:rough",      "name": "lastbastion_core.gear.quality.rough",      "color": "#A89F91", "bonus": -5 },
+    { "id": "lastbastion:standard",   "name": "lastbastion_core.gear.quality.standard",   "color": "#D8D8D8", "bonus": 0 },
+    { "id": "lastbastion:fine",       "name": "lastbastion_core.gear.quality.fine",       "color": "#7FD37F", "bonus": 5 },
+    { "id": "lastbastion:superior",   "name": "lastbastion_core.gear.quality.superior",   "color": "#5FA8FF", "bonus": 10 },
+    { "id": "lastbastion:masterwork", "name": "lastbastion_core.gear.quality.masterwork", "color": "#FFB830", "bonus": 15 }
+  ]
+}
