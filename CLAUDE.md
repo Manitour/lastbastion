@@ -21,6 +21,11 @@ Read only `docs/STATUS.md` and `docs/PLAN.md`. Open other files only when a deci
    **Fail:** give the user's report to a builder with the slice id. Repeat from step 5.
 7. Blocked, or a decision only the user can make: ask one short question.
 
+## Big projects (user, 2026-12-15)
+1. Restate the user's idea in max 3 lines and get his OK.
+2. Prototype heavily before building: 5 to 10 varied options (minimal to wild), playable or clickable where possible (interactive pages, real in-game layouts), not static sketches.
+3. He picks, then the design pass (Fable), then the build.
+
 ## Who does what
 - **User:** everything that needs no code and that he can do himself: installing programs, launcher clicks, in-game building, placing structures with given commands, editing the generated quests in the FTB Quests editor, play tests, talking to the host friend. Never automate these.
 - **AI:** scripts, configs, datapacks, packwiz, the first version of the quest file, log analysis, lookups.
