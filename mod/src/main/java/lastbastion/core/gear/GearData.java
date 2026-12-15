@@ -1,7 +1,6 @@
 package lastbastion.core.gear;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Comparator;
 import java.util.List;
@@ -62,8 +61,12 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
                 ResourceLocation.CODEC.fieldOf("attribute").forGetter(WeaponClass::attribute),
                 AttributeModifier.Operation.CODEC.optionalFieldOf("operation", AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL).forGetter(WeaponClass::operation),
                 Codec.DOUBLE.listOf().fieldOf("per_level").forGetter(WeaponClass::perLevel)
-        ).apply(i, WeaponClass::new)).validate(c -> c.perLevel().size() == WeaponData.MAX_LEVEL ? DataResult.success(c)
-                : DataResult.error(() -> "class " + c.id() + ": per_level needs " + WeaponData.MAX_LEVEL + " entries"));
+        ).apply(i, WeaponClass::new));
+
+        /** Null when fine, else what is wrong (the loader keeps the last good file). */
+        public String problem() {
+            return perLevel.size() == WeaponData.MAX_LEVEL ? null : "class " + id + ": per_level needs " + WeaponData.MAX_LEVEL + " entries";
+        }
 
         /** Cumulative percent at level 1..10, 0 for level 0. */
         public double percentAt(int level) {
@@ -114,8 +117,17 @@ public record GearData(Stats stats, Qualities qualities, Grind grind) {
                 Break.CODEC.optionalFieldOf("break", Break.DEFAULT).forGetter(Grind::brk),
                 DoubleOrNothing.CODEC.optionalFieldOf("double", DoubleOrNothing.DEFAULT).forGetter(Grind::dbl),
                 Codec.INT.optionalFieldOf("announce_from", 7).forGetter(Grind::announceFrom)
-        ).apply(i, Grind::new)).validate(g -> g.levels().size() == WeaponData.MAX_LEVEL ? DataResult.success(g)
-                : DataResult.error(() -> "grind: levels needs " + WeaponData.MAX_LEVEL + " entries"));
+        ).apply(i, Grind::new));
+
+        /** Null when fine, else what is wrong (the loader keeps the last good file). */
+        public String problem() {
+            if (levels.size() != WeaponData.MAX_LEVEL) return "levels needs " + WeaponData.MAX_LEVEL + " entries, has " + levels.size();
+            for (int n = 0; n < levels.size(); n++) {
+                Level l = levels.get(n);
+                if (l.success() + l.down() + l.brk() > 100.0001 || l.success() < 0 || l.down() < 0 || l.brk() < 0) return "level +" + (n + 1) + ": success + down + break must be 0..100";
+            }
+            return null;
+        }
 
         /** The row for target level 1..10, or null when not loaded or out of range. */
         public Level level(int target) {

@@ -1,5 +1,23 @@
 {
   "lastbastion_core.wallet.count": "%s: %s in the wallet",
   "lastbastion_core.wallet.deposit": "Scroll up: put all your coins in",
-  "lastbastion_core.wallet.withdraw": "Scroll down: take 1 out (Shift: 10)"
+  "lastbastion_core.wallet.withdraw": "Scroll down: take 1 out (Shift: 10)",
+
+  "lastbastion_core.gear.tooltip.quality": "%s quality",
+  "lastbastion_core.gear.tooltip.smith": "Forged by %s",
+  "lastbastion_core.gear.tooltip.fails": "Failstacks: %s",
+  "lastbastion_core.gear.quality.crude": "Crude",
+  "lastbastion_core.gear.quality.rough": "Rough",
+  "lastbastion_core.gear.quality.standard": "Standard",
+  "lastbastion_core.gear.quality.fine": "Fine",
+  "lastbastion_core.gear.quality.superior": "Superior",
+  "lastbastion_core.gear.quality.masterwork": "Masterwork",
+  "lastbastion_core.gear.max.title": "+10",
+  "lastbastion_core.gear.max.subtitle": "%s forged %s to +10",
+  "lastbastion_core.gear.cmd.not_weapon": "Hold a weapon in your main hand",
+  "lastbastion_core.gear.cmd.set": "%s is now +%s with %s failstacks",
+  "lastbastion_core.gear.cmd.top_empty": "No weapon has reached +10 yet",
+  "lastbastion_core.gear.cmd.top_head": "+10 weapons:",
+  "lastbastion_core.gear.cmd.top_row": "%s. %s: %s (first: %s)",
+  "lastbastion_core.gear.cmd.no_sim": "The grindstone is not loaded"
 }
