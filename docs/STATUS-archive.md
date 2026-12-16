@@ -13,3 +13,6 @@
 - S07 Danger and castle rules (2026-12-13): monsters scale with distance, quiet castle zone, 90 % fewer spawns in liberated rings, castle protected at X -111 to 175, Z -415 to 79 (`/lb castle`). User passed the test; he did not say whether the fishing rod works in the castle
 - S08 Tutorial (2026-12-13): hall with rules panel and accept button, kit once, Memory Heart (3 waves, reward once), city heart event in three sizes, no losses on death in the castle, `/lb hall`, `/lb heart`, `/lb plaza`, `/lb defense`, `/rules`. Quest hooks: advancements `lastbastion:conscripted` and `lastbastion:first_defense`. User passed the test
 - S09 Story bosses, S11 Coins and quests, R1 Review fixes (2026-12-15): Orc War Camp, Dead King and Frostmaw wired to the ledger (first kill counts once), coins with income, FTB Quests chapter 1, the R1 fixes. User passed the combined test
+- Shaders: all six stay for now, Photon is the favourite so far; user, 2026-12-13
+- Antique Transport stays, with tracks, trains and stations switched off (they ignore exploration; a player can turn them on in his own config); user, 2026-12-12
+- The Nether opens with ring 2; user, 2026-12-12
