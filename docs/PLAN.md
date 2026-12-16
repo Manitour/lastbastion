@@ -47,10 +47,10 @@ Behind schedule on Dec 20: launch with ring 1 and the Orc War Camp only. Rings 2
 S03b fails or runs over: launch without the atlas and Connector, and ask the user about the native NeoForge ports.
 
 ## After launch (January, in this order)
-1. Forge add-on v1: forging minigame and rarity roll, replacing the Apotheosis stations
-2. Appraiser, shady dealer, Quartermaster and tokens
-3. Upgrade gamble with the Anvil of Fate, sockets at the anvil
-4. Residents and refugees
-5. Herald and rumor board
-6. Airships, once tested
+1. Appraiser, shady dealer, Quartermaster and tokens
+2. Upgrade gamble with the Anvil of Fate, sockets at the anvil (check overlap with the Forge Table +N first)
+3. Residents and refugees
+4. Herald and rumor board
+5. Airships, once tested
+(Forge add-on and custom weapons dropped by the user on 2026-12-17; only the Forge Table +N stays.)
 7. Chapter 2: rings 4 and 5
